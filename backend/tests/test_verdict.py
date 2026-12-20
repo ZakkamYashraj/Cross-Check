@@ -1,20 +1,19 @@
-from app.parser import _heuristic
+from app.parser import _heuristic, _heuristic_one
 from app.verdict import check
 
 
 def run(text):
-    return check(_heuristic(text))
+    return check(_heuristic_one(text))
 
 
-def test_trend_not_supported():
+def test_trend_has_two_numbers():
     r = run("Road deaths in Tamil Nadu rose in 2019 compared to 2018")
     assert r["verdict"] in {"supported", "not_supported"}
     assert len(r["numbers"]) == 2
 
 
 def test_number_match_chennai_2019():
-    r = run("Chennai recorded 1,252 road deaths in 2019")
-    assert r["verdict"] == "supported"
+    assert run("Chennai recorded 1,252 road deaths in 2019")["verdict"] == "supported"
 
 
 def test_not_covered_without_year():
@@ -23,3 +22,21 @@ def test_not_covered_without_year():
 
 def test_unknown_place():
     assert run("Accidents on OMR doubled in 2019")["verdict"] == "not_covered"
+
+
+ARTICLE = (
+    "According to the National Crime Record Bureau's 'Accidental Deaths and Suicides in India 2019' report, "
+    "a total of 69,064 traffic accidents were registered in 53 cities during 2019. Chennai accounted for 10.2 per "
+    "cent (6,871 out of 67,228 cases) of total road accidents reported in the cities followed by Delhi with 5,349 "
+    "cases and Bengaluru with 4,684 cases."
+)
+
+
+def test_paragraph_is_split_and_title_ignored():
+    claims = _heuristic(ARTICLE)
+    results = {c["place"]: check(c) for c in claims}
+    assert results["All 53 cities"]["verdict"] == "partly_supported"  # 69,064 vs 67,228
+    assert results["Chennai"]["verdict"] == "supported"
+    assert results["Delhi"]["verdict"] == "supported"
+    assert results["Bengaluru"]["verdict"] == "supported"
+    assert all(c["metric"] == "accidents" for c in claims)

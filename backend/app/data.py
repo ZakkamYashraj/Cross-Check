@@ -16,13 +16,15 @@ ALIASES = {
     "tn": "Tamil Nadu",
     "madras": "Chennai",
     "india": "All India",
-    "national": "All India",
     "nationwide": "All India",
     "delhi ut": "Delhi",
     "bangalore": "Bengaluru",
     "bombay": "Mumbai",
     "calcutta": "Kolkata",
     "trichy": "Tiruchirappalli",
+    "53 cities": "All 53 cities",
+    "53 major cities": "All 53 cities",
+    "53 metropolitan cities": "All 53 cities",
 }
 
 
@@ -64,7 +66,7 @@ def load_series() -> pd.DataFrame:
         rows += _rows(
             sub, "name", level,
             {"accidents": "road_accidents", "killed": "died", "injured": "injured"},
-            "NCRB 2019",
+            "NCRB 2019" if level == "india" else f"NCRB 2019 ({level})",
         )
 
     # NCRB deaths by place: summing the place categories gives total deaths per year.

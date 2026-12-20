@@ -6,7 +6,7 @@ from pydantic import BaseModel
 load_dotenv()
 
 from .data import known_places, load_series  # noqa: E402
-from .parser import parse_claim  # noqa: E402
+from .parser import parse_claims  # noqa: E402
 from .verdict import check  # noqa: E402
 
 app = FastAPI(title="Cross-Check API")
@@ -26,7 +26,10 @@ def health():
 
 @app.post("/check")
 def check_claim(req: CheckRequest):
-    claim, parser_used = parse_claim(req.text)
-    result = check(claim)
-    result["parser"] = parser_used
-    return result
+    claims, parser_used = parse_claims(req.text)
+    results = []
+    for claim in claims:
+        r = check(claim)
+        r["clause"] = claim.get("clause", "")
+        results.append(r)
+    return {"parser": parser_used, "results": results}

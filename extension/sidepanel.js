@@ -14,20 +14,41 @@ async function check(text) {
   }
 }
 
-function render(r) {
-  $("out").hidden = false;
-  $("badge").textContent = LABEL[r.verdict] || r.verdict;
-  $("badge").className = r.verdict;
-  $("headline").textContent = r.headline;
-  $("nums").replaceChildren(...(r.numbers || []).map((n) => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${n.year}</td><td>${n.value.toLocaleString("en-IN")}</td>`;
-    return tr;
-  }));
-  $("quote").textContent = r.quotable || "";
-  $("quote").hidden = !r.quotable;
-  $("src").textContent = r.source ? `Source: ${r.source}` : "";
-  $("cav").replaceChildren(...(r.caveats || []).map((c) => Object.assign(document.createElement("li"), { textContent: c })));
+function card(r) {
+  const el = document.createElement("article");
+  el.className = "card";
+  const badge = Object.assign(document.createElement("span"), { className: `badge ${r.verdict}`, textContent: LABEL[r.verdict] || r.verdict });
+  const clause = Object.assign(document.createElement("p"), { className: "clause", textContent: r.clause || "" });
+  const h = Object.assign(document.createElement("h2"), { textContent: r.headline });
+  el.append(badge, clause, h);
+  if ((r.numbers || []).length) {
+    const t = document.createElement("table");
+    t.replaceChildren(...r.numbers.map((n) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${n.year}</td><td>${n.value.toLocaleString("en-IN")}</td>`;
+      return tr;
+    }));
+    el.append(t);
+  }
+  if (r.quotable) el.append(Object.assign(document.createElement("blockquote"), { textContent: r.quotable }));
+  if (r.source) el.append(Object.assign(document.createElement("p"), { className: "src", textContent: `Source: ${r.source}` }));
+  if ((r.caveats || []).length) {
+    const ul = document.createElement("ul");
+    ul.replaceChildren(...r.caveats.map((c) => Object.assign(document.createElement("li"), { textContent: c })));
+    el.append(ul);
+  }
+  return el;
+}
+
+function render(data) {
+  const out = $("out");
+  out.hidden = false;
+  const results = data.results || [];
+  const summary = Object.assign(document.createElement("p"), {
+    className: "summary",
+    textContent: results.length ? `${results.length} claim${results.length > 1 ? "s" : ""} found` : "No checkable road-accident claim found in this text.",
+  });
+  out.replaceChildren(summary, ...results.map(card));
 }
 
 $("go").onclick = () => $("claim").value.trim() && check($("claim").value.trim());
