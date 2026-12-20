@@ -86,6 +86,10 @@ async function speak(r, btn) {
 function browserVoice(text, btn) {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-IN";
+  // Prefer a voice installed on this computer: cloud voices need the internet, which defeats the 2G mode.
+  const voices = speechSynthesis.getVoices().filter((v) => v.localService && v.lang.startsWith("en"));
+  const local = voices.find((v) => v.lang === "en-IN") || voices[0];
+  if (local) u.voice = local;
   u.onend = () => { btn.textContent = "Listen"; };
   btn.textContent = "Playing (offline voice)";
   speechSynthesis.speak(u);
@@ -169,7 +173,7 @@ $("grab").onclick = async () => {
     $("claim").value = text;
     check(text);
   } catch (e) {
-    showErr("Chrome will not let the extension read this page. Copy the text and paste it in the box instead.");
+    showErr("Chrome only lets the extension read a page right after you open the panel from it. Use right-click > Cross-Check this claim, or paste the text in the box.");
   }
 };
 
