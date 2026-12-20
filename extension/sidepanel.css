@@ -25,3 +25,4 @@ select{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid #d9d2c5
 .net{font-size:12px;padding:7px 10px;border-radius:8px;margin-bottom:12px}
 .net.low{background:#e7f1ea;color:#1f5e3a}.net.full{background:#eef2f7;color:#2f4f6f}
 .netline{font-size:11px;color:#6b7a72;margin-top:12px}
+button.copy{margin:0 0 6px;padding:4px 10px;font-size:12px;background:#2f5f8a}

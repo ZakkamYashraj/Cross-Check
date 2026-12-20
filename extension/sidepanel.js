@@ -1,6 +1,6 @@
 const API = "http://localhost:8000";
 const $ = (id) => document.getElementById(id);
-const LABEL = { supported: "SUPPORTED", partly_supported: "PARTLY SUPPORTED", not_supported: "NOT SUPPORTED", not_covered: "NOT COVERED BY DATA", info: "DATA" };
+const LABEL = { supported: "SUPPORTED", partly_supported: "PARTLY SUPPORTED", not_supported: "NOT SUPPORTED", not_covered: "NOT COVERED BY DATA", info: "FIGURE ONLY" };
 
 // ---- Snowball twist: slow internet only (2G) ----------------------------------------
 // The data and verdict engine run on this laptop. Only the AI parser and the voice use the
@@ -33,18 +33,32 @@ function netLine(data) {
   const n = data.network || {};
   const used = (n.bytes_sent || 0) + (n.bytes_received || 0);
   const how = { rules: "rules parser on this laptop", cache: "cached AI parse", llm: "AI parser" }[data.parser] || data.parser;
-  return `Checked in ${n.total_ms ?? "?"} ms with the ${how}. Internet used: ${used ? kb(used) : "0 bytes"}.`;
+  // What the internet-dependent parts would cost on 2G (~35 kbps), shown so the trade-off is visible.
+  const TWO_G = 35000 / 8;  // bytes per second
+  const aiBytes = used || (data._textBytes || 0) + 1600;
+  const voiceBytes = 48000;  // ~12 s of 32 kbps speech
+  const secs = (b) => Math.max(1, Math.round(b / TWO_G));
+  const line = `Checked in ${n.total_ms ?? "?"} ms with the ${how}. Internet used: ${used ? kb(used) : "0 bytes"}.`;
+  if (data.mode === "low_bandwidth" || !used) {
+    return `${line} On 2G, the AI parser would add ~${kb(aiBytes)} (~${secs(aiBytes)} s) and one ElevenLabs read-out ~${kb(voiceBytes)} (~${secs(voiceBytes)} s).`;
+  }
+  return `${line} That is ~${secs(used)} s on a 2G connection.`;
 }
 
 async function check(text) {
   $("err").hidden = true;
   try {
     const res = await fetch(`${API}/check`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, default_place: $("place").value.trim() || null, mode: effectiveMode() }) });
-    render(await res.json());
+    if (!res.ok) {
+      const msg = res.status === 413 ? "That selection is too long. Select one or two paragraphs."
+        : `The Cross-Check server had a problem (error ${res.status}). Restart it and try again.`;
+      $("out").hidden = true;
+      return showErr(msg);
+    }
+    render(await res.json(), text);
   } catch (e) {
     $("out").hidden = true;
-    $("err").hidden = false;
-    $("err").textContent = "Cannot reach the local backend. Start it: uvicorn app.main:app --port 8000";
+    showErr("Cannot reach the Cross-Check server. Open PowerShell in the Cross-Check\\backend folder and run: python -m uvicorn app.main:app --port 8000 (keep that window open).");
   }
 }
 
@@ -90,12 +104,26 @@ function card(r) {
     const t = document.createElement("table");
     t.replaceChildren(...r.numbers.map((n) => {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${n.year}</td><td>${n.value.toLocaleString("en-IN")}</td>`;
+      const a = Object.assign(document.createElement("td"), { textContent: String(n.year) });
+      const b = Object.assign(document.createElement("td"), { textContent: Number(n.value).toLocaleString("en-IN") });
+      tr.append(a, b);
       return tr;
     }));
     el.append(t);
   }
-  if (r.quotable) el.append(Object.assign(document.createElement("blockquote"), { textContent: r.quotable }));
+  if (r.quotable) {
+    el.append(Object.assign(document.createElement("blockquote"), { textContent: r.quotable }));
+    const copy = Object.assign(document.createElement("button"), { className: "copy", textContent: "Copy for story" });
+    copy.onclick = async () => {
+      const cite = r.source ? ` (Source: ${r.source}, Government of India data, GODL-India licence)` : "";
+      try {
+        await navigator.clipboard.writeText(r.quotable.replace(/\s*\(source:[^)]*\)\.?$/i, ".") + cite);
+        copy.textContent = "Copied";
+      } catch (e) { copy.textContent = "Select the text above to copy"; }
+      setTimeout(() => { copy.textContent = "Copy for story"; }, 2000);
+    };
+    el.append(copy);
+  }
   if (r.source) el.append(Object.assign(document.createElement("p"), { className: "src", textContent: `Source: ${r.source}` }));
   if ((r.caveats || []).length) {
     const ul = document.createElement("ul");
@@ -105,14 +133,17 @@ function card(r) {
   return el;
 }
 
-function render(data) {
+function render(data, text = "") {
   const out = $("out");
   out.hidden = false;
   const results = data.results || [];
   const summary = Object.assign(document.createElement("p"), {
     className: "summary",
-    textContent: results.length ? `${results.length} claim${results.length > 1 ? "s" : ""} found` : "No checkable road-accident claim found in this text.",
+    textContent: results.length ? `${results.length} claim${results.length > 1 ? "s" : ""} found`
+      : "No claim to check found. Try a place, what was counted, a year and a number, for example: "
+        + "\"Chennai recorded 1,252 road deaths in 2019\". Comparing or ranking places is not supported yet.",
   });
+  data._textBytes = new Blob([text]).size;
   const foot = Object.assign(document.createElement("p"), { className: "netline", textContent: netLine(data) });
   out.replaceChildren(summary, ...results.map(card), foot);
 }
