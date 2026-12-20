@@ -22,6 +22,12 @@ ALIASES = {
     "bombay": "Mumbai",
     "calcutta": "Kolkata",
     "trichy": "Tiruchirappalli",
+    "tiruchi": "Tiruchirappalli",
+    "kovai": "Coimbatore",
+    "tamilnadu": "Tamil Nadu",
+    "greater chennai": "Chennai",
+    "the country": "All India",
+    "country's": "All India",
     "53 cities": "All 53 cities",
     "53 major cities": "All 53 cities",
     "53 metropolitan cities": "All 53 cities",
@@ -53,7 +59,9 @@ def load_series() -> pd.DataFrame:
 
     st = pd.read_csv(DATA_DIR / "india_states_2017_2020.csv")
     rows += _rows(
-        st, "state", "state", {"accidents": "accidents", "killed": "killed", "injured": "injured"},
+        st, "state", "state", {"accidents": "accidents", "killed": "killed", "injured": "injured",
+                               "accidents_per_lakh": "accidents_per_lakh_population",
+                               "killed_per_lakh": "killed_per_lakh_population"},
         "MoRTH (earlier reports) 2017-2020",
     )
 

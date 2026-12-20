@@ -207,3 +207,119 @@ def test_speak_in_low_bandwidth_mode_uses_offline_voice(monkeypatch):
     res = TestClient(m.app).post("/speak", json={"result": run("Chennai recorded 1,252 road deaths in 2019"),
                                                  "mode": "low_bandwidth"})
     assert res.status_code == 204
+
+
+# ---- Findings from the journalist red-team (senior / mid-level / beginner) ----------------
+
+def P(text, beat=None):
+    from app.parser import parse_claims
+    return [check(c) for c in parse_claims(text, beat, "low_bandwidth")[0]]
+
+
+def test_negation_flips_trend_claims():
+    assert P("Contrary to reports, road deaths in Tamil Nadu did not fall in 2019.")[0]["verdict"] == "not_supported"
+    assert P("Road deaths in Tamil Nadu did not rise between 2018 and 2019.")[0]["verdict"] == "supported"
+
+
+def test_lakh_and_crore():
+    r = P("India recorded 1.51 lakh road deaths in 2019.")[0]
+    assert r["verdict"] == "supported", r["headline"]
+
+
+def test_publication_name_is_not_a_place():
+    r = P("Speaking to The Times of India, officials said 1,252 people died in road accidents in Chennai in 2019.")[0]
+    assert r["claim"]["place"] == "Chennai" and r["verdict"] == "supported"
+
+
+def test_place_nearest_the_number():
+    r = P("Unlike Coimbatore, Chennai recorded 1,252 road deaths in 2019.")[0]
+    assert r["claim"]["place"] == "Chennai" and r["verdict"] == "supported"
+
+
+def test_tamil_spellings():
+    assert P("Kovai recorded 132 road deaths in 2019.", "Chennai")[0]["claim"]["place"] == "Coimbatore"
+
+
+def test_street_is_not_checked_against_the_city():
+    r = P("Anna Salai saw 50 accidents in 2019", "Chennai")[0]
+    assert r["verdict"] == "not_covered" and "Anna Salai" in r["headline"]
+
+
+def test_year_range_phone_and_rupees_ignored():
+    r = P("In 2019-20, the city saw 1,252 road deaths.", "Chennai")
+    assert r[0]["verdict"] == "supported"
+    noise = P("Families got Rs 5,00,000 compensation; call 9840012345 for help.", "Chennai")
+    assert noise == []
+
+
+def test_no_cherry_picking_sources():
+    r = P("India recorded 4,65,000 road accidents in 2019.")[0]
+    assert r["verdict"] != "supported"
+    r = P("Tamil Nadu recorded 57,228 road accidents in 2019.")[0]
+    assert r["verdict"] == "partly_supported" and "Depends on the source" in r["headline"]
+
+
+def test_wrong_year_figure_is_flagged():
+    r = P("India recorded 1,51,417 road deaths in 2019.")[0]
+    assert r["verdict"] != "supported"
+    assert any("2018 figure" in c for c in r["caveats"])
+
+
+def test_ncrb_breakdown_used_when_cited():
+    r = P("Over-speeding caused 59.6% of road accidents in India in 2019, NCRB data show.")[0]
+    assert r["verdict"] == "supported", r["headline"]
+
+
+def test_rates_are_not_compared_with_counts():
+    r = P("Tamil Nadu recorded 81 accidents per lakh population in 2019.")[0]
+    assert r["verdict"] == "supported", r["headline"]
+    r = P("The fatality rate in Tamil Nadu was 18 deaths per 100 accidents in 2019.")[0]
+    assert r["verdict"] == "not_covered"
+
+
+def test_country_is_national_not_the_beat():
+    r = P("1,51,113 people died on the country's roads in 2019.", "Chennai")[0]
+    assert r["claim"]["place"] == "All India" and r["verdict"] == "supported"
+
+
+def test_compared_with_figures_are_checked_too():
+    rs = P("Chennai recorded 1,252 road deaths in 2019, compared with 768 in Bengaluru.")
+    assert [r["verdict"] for r in rs] == ["supported", "supported"]
+
+
+def test_flat_but_opposite_trend_is_not_supported():
+    assert P("Road deaths in Chennai rose in 2019 compared to 2018")[0]["verdict"] == "not_supported"
+
+
+def test_qualifiers():
+    assert P("Over 1.5 lakh people died in road accidents in India in 2019.")[0]["verdict"] == "supported"
+    assert P("Nearly 2 lakh people died in road accidents in India in 2019.")[0]["verdict"] == "partly_supported"
+
+
+def test_last_year_is_explained():
+    r = P("The city saw 1,300 deaths last year", "Chennai")[0]
+    assert r["verdict"] == "not_covered" and "recent" in r["headline"]
+
+
+def test_long_paste_is_capped_and_deduplicated():
+    rs = P(" ".join(["Chennai recorded 1,252 road deaths in 2019."] * 300))
+    assert len(rs) == 1
+
+
+def test_websites_cannot_call_the_backend_but_the_extension_can():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    c = TestClient(app)
+    body = {"text": "Chennai recorded 1,252 road deaths in 2019"}
+    assert c.post("/check", json=body, headers={"Origin": "https://evil.example"}).status_code == 403
+    ok = c.post("/check", json=body, headers={"Origin": "chrome-extension://" + "a" * 32})
+    assert ok.status_code == 200
+    assert c.post("/check", json={"text": "x" * 25_000}).status_code == 413
+
+
+def test_speak_survives_bad_input():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    res = TestClient(app).post("/speak", json={"result": {"headline": 123, "quotable": "line\nbreak தமிழ்", "caveats": [1]},
+                                               "mode": "low_bandwidth"})
+    assert res.status_code == 204 and "\n" not in res.headers["X-Script"]

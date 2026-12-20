@@ -96,6 +96,10 @@ def check_share(claim: dict) -> dict:
     claim = {**claim, "place": place}
 
     # ---- A. share of a breakdown (by cause, road user, junction...) -------------------------
+    if dim == "violation" and claim.get("names_ncrb") and cat in ("Over-speeding", "Drunk driving / drugs"):
+        dim, cat = "cause", {"Over-speeding": "Over-speeding",
+                             "Drunk driving / drugs": "Driving under influence of drugs / alcohol"}[cat]
+        claim = {**claim, "dimension": dim, "category": cat}
     if dim:
         bd = load_breakdown()
         about_a_city = claim.get("local") or bool(re.search(r"\b(?:the|this|our) city\b", str(claim.get("clause") or "").lower()))
@@ -182,7 +186,52 @@ def check_share(claim: dict) -> dict:
     return _grade(pct, share, claim, f"{place}'s share of {label}", nums, src, quote, [])
 
 
+SOURCE_PRIORITY = ["MoRTH 2023 report", "MoRTH (earlier reports)", "NCRB 2019", "NCRB 2017-2019",
+                   "Tamil Nadu series"]
+
+
+def _priority(src: str) -> int:
+    for i, p in enumerate(SOURCE_PRIORITY):
+        if src.startswith(p):
+            return i
+    return len(SOURCE_PRIORITY)
+
+
+def _tolerance(claimed: float, val: float) -> float:
+    """Allowed gap: rounding of the number as written (65,000 -> +-500), at least 0.1% of the true value."""
+    n = int(round(claimed))
+    zeros = len(str(n)) - len(str(n).rstrip("0")) if n else 0
+    return max(10 ** zeros / 2, 0.001 * val, 0.5)
+
+
+def _grade_count(claimed, val, qualifier):
+    """'supported' | 'partly_supported' | 'not_supported' for a count, honouring over/nearly."""
+    if qualifier == "at_least":
+        if val >= claimed - _tolerance(claimed, val):
+            return "supported" if val <= claimed * 1.25 else "partly_supported"
+        return "not_supported"
+    if qualifier == "at_most":
+        if val <= claimed + _tolerance(claimed, val):
+            return "supported" if val >= claimed * 0.85 else "partly_supported"
+        return "not_supported"
+    gap = abs(claimed - val)
+    if gap <= _tolerance(claimed, val):
+        return "supported"
+    return "partly_supported" if gap <= 0.05 * val else "not_supported"
+
+
 def check(claim: dict) -> dict:
+    if claim.get("unknown_place"):
+        name = claim["unknown_place"]
+        return _result("not_covered", f"No figures for '{name}'. The smallest areas covered are whole cities.", claim,
+                       caveats=["Official tables cover India, states, UTs and about 50 big cities, not streets, "
+                                "suburbs or smaller towns."])
+    if claim.get("relative_year") and not claim.get("year"):
+        return _result("not_covered", "The claim is about a recent period ('last year', 'this year'). "
+                       "Our official data is not that recent.", claim,
+                       caveats=["City figures end in 2019; state accident totals end in 2023."])
+    if claim.get("claimed_rate") is not None:
+        return check_rate(claim)
     # "accidents went up by 5 per cent" is a trend claim with a size, not a share.
     if (claim.get("claimed_percent") is not None and not claim.get("dimension")
             and claim.get("direction") in ("increase", "decrease")):
@@ -229,48 +278,99 @@ def check(claim: dict) -> dict:
         nums = [{"year": y0, "value": int(a)}, {"year": year, "value": int(b)}]
         text = f"{place}: {label} went from {int(a):,} in {y0} to {int(b):,} in {year} ({change:+.1f}%), per {src}."
         tp = claim.get("trend_percent")
+        if claim.get("negated"):
+            # "did not rise": true if it fell or stayed flat
+            if went != direction or abs(change) < 1:
+                v, h = "supported", f"Supported: {label} did not {'rise' if direction == 'increase' else 'fall'} ({change:+.1f}%)"
+            else:
+                v, h = "not_supported", f"Not supported: {label} actually went {'up' if b > a else 'down'} ({change:+.1f}%)"
+            cav = _cross_source(by_source, src, [y0, year])
+            return _result(v, h, claim, numbers=nums, source=src, quotable=text, caveats=cav)
         if tp is not None and went == direction:
             gap = abs(abs(change) - tp)
-            if gap <= 1:
+            if gap <= max(0.5, 0.15 * tp):
                 v, h = "supported", f"Supported: {label} changed {change:+.1f}% (claim: {tp:g}%)"
-            elif gap <= 3:
+            elif gap <= max(2, 0.4 * tp):
                 v, h = "partly_supported", f"Right direction, but the change was {change:+.1f}% (claim: {tp:g}%)"
             else:
                 v, h = "not_supported", f"Right direction, wrong size: {change:+.1f}% (claim: {tp:g}%)"
         elif went == direction and abs(change) >= 1:
             v, h = "supported", f"Supported: {label} did {direction} ({change:+.1f}%)"
+        elif abs(change) < 1 and went == direction:
+            v, h = "partly_supported", f"Only a tiny {direction} ({change:+.1f}%), essentially flat"
         elif abs(change) < 1:
-            v, h = "partly_supported", f"Roughly flat ({change:+.1f}%), not a clear {direction}"
+            v, h = "not_supported", f"Not supported: essentially flat and slightly the other way ({change:+.1f}%)"
         else:
             v, h = "not_supported", f"Not supported: {label} actually went {'up' if b > a else 'down'} ({change:+.1f}%)"
         cav = _cross_source(by_source, src, [y0, year])
         return _result(v, h, claim, numbers=nums, source=src, quotable=text, caveats=cav)
 
     # --- single-year number ------------------------------------------------
-    src, d = _pick_source(by_source, [year])
-    if not src:
-        have = {s: sorted(v) for s, v in by_source.items()}
+    cands = sorted([(s_, dd) for s_, dd in by_source.items() if year in dd], key=lambda sd: _priority(sd[0]))
+    if not cands:
+        have = ", ".join(f"{s_.split(' (')[0]}: {min(v)}-{max(v)}" for s_, v in by_source.items())
         return _result("not_covered", f"No {label} figure for {place} in {year}.", claim,
-                       caveats=[f"Years available: {have}"])
-    if claimed:
-        # Several official sources can cover the same year: judge the claim against the closest one.
-        cands = [(s, dd) for s, dd in by_source.items() if year in dd]
-        src, d = min(cands, key=lambda sd: abs(sd[1][year] - claimed))
+                       caveats=[f"Years we have for {place}: {have}."])
+    if claim.get("names_ncrb"):
+        cands.sort(key=lambda sd: (not sd[0].startswith("NCRB"), _priority(sd[0])))
+    if claim.get("about_cities"):
+        cands.sort(key=lambda sd: "(city)" not in sd[0])  # Delhi city, not Delhi UT, when the text is about cities
+    src, d = cands[0]  # the main source: latest MoRTH revision first, or NCRB if the text cites NCRB
     val = d[year]
     nums = [{"year": year, "value": int(val)}]
-    text = f"{place} recorded {int(val):,} {label} in {year} (source: {src})."
-    cav = _cross_source(by_source, src, [year])
+    text = f"{place} recorded {int(val):,} {label} in {year}, according to {src.split(' (')[0].replace(' 2017-2019', '')}."
+    cav = assumed_note + _cross_source(by_source, src, [year])
+    if claimed and claim.get("negated"):
+        return _result("not_covered", "The claim is phrased as a negative; check it by hand.", claim, numbers=nums,
+                       source=src, quotable=text, caveats=cav)
     if claimed:
-        gap = abs(claimed - val) / val * 100 if val else 100
-        if gap <= 2:
-            v, h = "supported", f"Supported: {int(val):,} matches the claimed {int(claimed):,}"
-        elif gap <= 10:
-            v, h = "partly_supported", f"Close, but data says {int(val):,} (claim: {int(claimed):,}, {gap:.0f}% off)"
+        grade = _grade_count(claimed, val, claim.get("qualifier"))
+        q = {"at_least": "over ", "at_most": "nearly "}.get(claim.get("qualifier"), "")
+        others = [(s_, dd[year]) for s_, dd in cands[1:] if _grade_count(claimed, dd[year], claim.get("qualifier")) == "supported"]
+        if grade == "supported":
+            v, h = "supported", f"Supported: {int(val):,} matches the claimed {q}{int(claimed):,}"
+        elif others:
+            s2, v2 = others[0]
+            v, h = "partly_supported", (f"Depends on the source: {s2.split(' (')[0]} says {int(v2):,}, "
+                                        f"but the main figure ({src.split(' (')[0]}) is {int(val):,}")
+        elif grade == "partly_supported":
+            v, h = "partly_supported", f"Close, but the figure is {int(val):,} (claim: {q}{int(claimed):,})"
         else:
-            v, h = "not_supported", f"Not supported: data says {int(val):,}, claim says {int(claimed):,}"
+            v, h = "not_supported", f"Not supported: the figure is {int(val):,}, the claim says {q}{int(claimed):,}"
+        if v != "supported":
+            for y2, v2 in sorted(d.items()):
+                if y2 != year and abs(v2 - claimed) <= 0.002 * v2:
+                    cav = [f"{int(claimed):,} is the {y2} figure, not {year}."] + cav
+                    break
         return _result(v, h, claim, numbers=nums, source=src, quotable=text, caveats=cav)
     return _result("info", f"{int(val):,} {label} in {place}, {year}", claim, numbers=nums, source=src,
                    quotable=text, caveats=cav)
+
+
+def check_rate(claim: dict) -> dict:
+    """'81 accidents per lakh population': compare with the official per-lakh columns, never with counts."""
+    place = normalise_place(claim.get("place"))
+    claim = {**claim, "place": place}
+    if claim.get("rate_kind") != "per_lakh":
+        return _result("not_covered", "Rates such as 'per 100 accidents' are not checked yet.", claim)
+    metric = "killed_per_lakh" if claim.get("metric") == "killed" else "accidents_per_lakh"
+    what = "road deaths" if metric == "killed_per_lakh" else "road accidents"
+    by_source = lookup(place, metric) if place else {}
+    year = claim.get("year")
+    if not by_source:
+        return _result("not_covered", f"No per-lakh {what} rate for {place or 'this place'}.", claim,
+                       caveats=["Per-lakh rates exist for states, UTs and all-India, 2017-2020."])
+    src, d = next(iter(by_source.items()))
+    if year not in d:
+        return _result("not_covered", f"No per-lakh rate for {place} in {year}.", claim,
+                       caveats=[f"Rates available for {min(d)}-{max(d)}."])
+    val, cr = d[year], claim["claimed_rate"]
+    gap = abs(val - cr)
+    v = "supported" if gap <= 0.5 else "partly_supported" if gap <= 0.1 * val else "not_supported"
+    head = {"supported": "Supported", "partly_supported": "Close", "not_supported": "Not supported"}[v]
+    text = f"{place} had {val:g} {what} per lakh population in {year}, according to MoRTH."
+    return _result(v, f"{head}: {val:g} {what} per lakh people (claim: {cr:g})", claim,
+                   numbers=[{"year": f"{year} (per lakh)", "value": val}], source=src, quotable=text)
 
 
 def _cross_source(by_source, chosen, years):
@@ -278,6 +378,8 @@ def _cross_source(by_source, chosen, years):
     for s, d in by_source.items():
         if s == chosen or not all(y in d for y in years):
             continue
+        if all(abs(d[y] - by_source[chosen][y]) < 1 for y in years):
+            continue  # same figure: nothing to warn about
         notes.append(f"{s} reports " + ", ".join(f"{y}: {int(d[y]):,}" for y in years)
                      + ". Official sources count slightly differently or were revised later.")
     return notes

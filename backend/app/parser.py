@@ -18,6 +18,8 @@ METRIC_WORDS = {
     "injured": ["injur", "hurt", "wounded"],
     "accidents": ["accident", "crash", "collision", "mishap", "cases"],
 }
+MAX_CLAIMS = 25  # a long paste should not flood the panel
+
 UP = ["rose", "rise", "risen", "increase", "went up", "jump", "surge", "spike", "higher", "grew"]
 DOWN = ["fell", "fall", "drop", "decline", "decrease", "went down", "lower", "reduc", "fewer"]
 
@@ -77,14 +79,57 @@ def _strip_titles(text: str) -> str:
     return re.sub(r"[‘“\"'][^’”\"']{8,}[’”\"']", " ", text)
 
 
+PUBLICATIONS = r"times of india|hindustan times|indian express|the hindu|deccan chronicle|dt next|india today|news18|ndtv|the new indian express|press trust of india|pti"
+NEGATION = re.compile(r"\b(?:did not|didn't|does not|doesn't|has not|hasn't|have not|haven't|was not|wasn't|were not|weren't|not|no longer|never)\b")
+QUALIFIERS = [("at_least", r"\b(?:over|more than|above|at least|upwards of|exceeding|in excess of)\s+$"),
+              ("at_most", r"\b(?:nearly|almost|close to|under|less than|below|fewer than|up to)\s+$")]
+STOP_NAMES = {"The", "In", "On", "At", "As", "A", "An", "According", "Road", "Police", "Data", "This", "That",
+              "These", "Speaking", "Contrary", "Over", "Nearly", "About", "Around", "Unlike", "Also", "However",
+              "Officials", "Traffic", "Accidents", "Deaths", "January", "February", "March", "April", "May", "June",
+              "July", "August", "September", "October", "November", "December", "Sunday", "Monday", "Saturday",
+              "NCRB", "MoRTH", "National", "Ministry", "Bureau", "Crime", "Records", "Record", "Union", "State"}
+
+
+def _normalise_numbers(text: str) -> str:
+    """'1.51 lakh' -> '1,51,000', '2 crore' -> '2,00,00,000', '1.2 thousand' -> '1,200';
+    '2019-20' -> '2019'; drop Rs amounts and phone numbers so they are never read as claims."""
+    def lakh(m):
+        n = round(float(m.group(1)) * {"lakh": 1e5, "lakhs": 1e5, "crore": 1e7, "crores": 1e7,
+                                         "thousand": 1e3, "million": 1e6}[m.group(2).lower()])
+        return f"{n:,}"
+    text = re.sub(r"(?:rs\.?|inr|₹)\s*[\d,]+(?:\.\d+)?(?:\s*(?:lakh|crore)s?)?", " ", text, flags=re.I)
+    text = re.sub(r"\b\d+(?:\.\d+)?\s*(?:lakh|crore)s?\s+(?:rupees|compensation)", " ", text, flags=re.I)
+    text = re.sub(r"(\d+(?:\.\d+)?)\s*(lakhs?|crores?|thousand|million)\b", lakh, text, flags=re.I)
+    text = re.sub(r"\b(?:\+91[\s-]?)?[6-9]\d{9}\b", " ", text)          # phone numbers
+    text = re.sub(r"\b(19[89]\d|20[0-3]\d)\s*[-–/]\s*(\d{2})\b", r"\1", text)  # 2019-20 -> 2019
+    text = re.sub(r"\b(?:section|sec\.?)\s+\d+\w*", " ", text, flags=re.I)
+    return text
+
+
+def _unknown_place(text: str, known: str | None):
+    """A capitalised place-like name we have no data for (a street, suburb or unknown town)."""
+    if known:
+        return None
+    clean = re.sub(PUBLICATIONS, " ", text, flags=re.I)
+    m = re.search(r"\b(?:in|on|at|near|along|from)\s+((?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+){0,2})", clean)
+    if not m:
+        m = re.match(r"\s*((?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+){0,2})\s+(?:saw|recorded|reported|had|registered|witnessed)\b", clean)
+    if not m:
+        return None
+    words = [w for w in m.group(1).split() if w not in STOP_NAMES]
+    return " ".join(words) if words else None
+
+
 def _split_clauses(text: str) -> list[str]:
-    text = _strip_titles(text)
+    text = _strip_titles(_normalise_numbers(text))
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip())
     out = []
     for s in sentences:
-        for part in re.split(r"\s+followed by\s+|;\s+|,?\s+while\s+|,?\s+and\s+(?=[A-Z])", s):
+        parts = re.split(r"\s+followed by\s+|;\s+|,?\s+while\s+|,?\s+and\s+(?=[A-Z])|"
+                         r",?\s+(?:compared (?:with|to)|as against|against|versus|vs\.?)\s+(?=[\d,]*\d)", s)
+        for i, part in enumerate(parts):
             if part.strip():
-                out.append(part.strip())
+                out.append(("\u2063" if i else "") + part.strip())  # invisible mark: same sentence as previous
     return out
 
 
@@ -120,18 +165,22 @@ def _metric_near_number(t: str):
 
 
 def _heuristic_one(text: str) -> dict:
-    t = text.lower()
+    text = text.lstrip("\u2063")
+    t = re.sub(PUBLICATIONS, lambda m: " " * len(m.group()), text.lower())  # "Times of India" is not a place
     names = {p.lower(): p for p in known_places()}
     for a, canon in ALIASES.items():
         names[a] = canon
-    best = None  # (position, -length, place)
+    hits = []  # (position, -length, place)
     for key, canon in names.items():
-        m = re.search(rf"\b{re.escape(key)}\b", t)
-        if m:
-            cand = (m.start(), -len(key), canon)
-            if best is None or cand < best:
-                best = cand
-    place = best[2] if best else None
+        for m in re.finditer(rf"\b{re.escape(key)}\b", t):
+            hits.append((m.start(), -len(key), canon))
+    # drop matches inside a longer match (e.g. 'india' inside 'all india')
+    hits = [h for h in hits if not any(o != h and o[0] <= h[0] < o[0] - o[1] and -o[1] > -h[1] for o in hits)]
+    numpos = re.search(r"\b\d{1,3}(?:,\d{2,3})+\b|\b(?!19[89]\d\b|20[0-3]\d\b)\d{2,}\b", t)
+    if hits and numpos:
+        place = min(hits, key=lambda h: (abs(h[0] - numpos.start()), h[1]))[2]  # the place nearest the figure
+    else:
+        place = min(hits)[2] if hits else None
 
     metric = _metric_near_number(t)
 
@@ -152,6 +201,23 @@ def _heuristic_one(text: str) -> dict:
         if n >= 20:
             number = n
             break
+    # rate claims ("81 accidents per lakh population", "18 deaths per 100 accidents")
+    rate = re.search(r"(\d+(?:\.\d+)?)\s*(?:\w+\s+){0,2}per\s+(lakh|1,00,000|100,000|100|thousand|1,000)\b", t)
+    claimed_rate = rate_kind = None
+    if rate:
+        claimed_rate = float(rate.group(1))
+        rate_kind = "per_lakh" if rate.group(2) in ("lakh", "1,00,000", "100,000") else "other"
+        number = None
+    qualifier = None
+    if number is not None:
+        m_num = re.search(rf"\b{number:,}\b|\b{number}\b".replace(",", ",?"), t)
+        if m_num:
+            before = t[max(0, m_num.start() - 25):m_num.start()]
+            for q, pat in QUALIFIERS:
+                if re.search(pat, before):
+                    qualifier = q
+    negated = bool(NEGATION.search(t))
+    relative_year = bool(re.search(r"\b(?:last|this|past|previous|current) year\b|\blast \d+ (?:months|years)\b", t))
     pct = re.search(r"(\d+(?:\.\d+)?)\s*(?:per\s*cent|percent|%)", t)
     claimed_percent = float(pct.group(1)) if pct else None
     dimension = category = None
@@ -168,7 +234,10 @@ def _heuristic_one(text: str) -> dict:
     return dict(clause=text, place=place, metric=metric, year=year, compare_year=compare,
                 direction=direction, claimed_number=number, claimed_percent=claimed_percent,
                 dimension=dimension, category=category, superlative=superlative,
-                parent_hint=_parent_hint(t))
+                parent_hint=_parent_hint(t), qualifier=qualifier, negated=negated,
+                claimed_rate=claimed_rate, rate_kind=rate_kind, relative_year=relative_year,
+                unknown_place=_unknown_place(text, place),
+                names_ncrb="ncrb" in t or "crime records" in t)
 
 
 def _parent_hint(t: str):
@@ -182,8 +251,18 @@ def _parent_hint(t: str):
 def _heuristic(text: str) -> list[dict]:
     claims, ctx_year, ctx_metric = [], None, None
     local = False  # once the text says "the city", later clauses are about that city too
+    ctx_place = None
+    seen = set()
+    cites_ncrb = about_cities = False
     for clause in _split_clauses(text):
+        same_sentence = clause.startswith("\u2063")
         c = _heuristic_one(clause)
+        if c["place"] is None and same_sentence and ctx_place and not c["unknown_place"]:
+            c["place"] = ctx_place
+        ctx_place = c["place"] or (ctx_place if same_sentence else None)
+        cites_ncrb = cites_ncrb or c["names_ncrb"]
+        about_cities = about_cities or c["parent_hint"] == "All 53 cities" or "cities" in clause.lower()
+        c["names_ncrb"], c["about_cities"] = cites_ncrb, about_cities
         local = local or bool(re.search(r"\b(?:the|this|our) city\b", clause.lower()))
         c["local"] = local
         if c["year"] is None:
@@ -193,9 +272,14 @@ def _heuristic(text: str) -> list[dict]:
         ctx_year = c["year"] or ctx_year
         ctx_metric = c["metric"] or ctx_metric
         # keep only clauses that actually say something checkable
-        checkable = c["claimed_number"] or c["claimed_percent"] or c["dimension"] or (c["place"] and c["direction"] != "none")
-        if checkable:
+        checkable = (c["claimed_number"] or c["claimed_percent"] or c["dimension"] or c["claimed_rate"]
+                     or (c["place"] and c["direction"] != "none"))
+        key = (c["place"], c["metric"], c["year"], c["claimed_number"], c["claimed_percent"], c["category"])
+        if checkable and key not in seen:
+            seen.add(key)
             claims.append(c)
+        if len(claims) >= MAX_CLAIMS:
+            break
     return claims
 
 
@@ -271,10 +355,15 @@ def _llm(text: str) -> tuple[list[dict] | None, dict]:
 
 
 def _apply_default_place(claims: list[dict], default_place: str | None) -> list[dict]:
+    for c in claims:
+        if not c.get("place") and c.get("parent_hint") == "All India":
+            c["place"] = "All India"
     if not default_place:
         return claims
     for c in claims:
-        if not c.get("place"):
+        if not c.get("place") and c.get("parent_hint") == "All India":
+            c["place"] = "All India"  # "the country's roads": national, never the beat
+        if not c.get("place") and not c.get("unknown_place"):
             c["place"] = default_place
             c["place_assumed"] = True
     return claims

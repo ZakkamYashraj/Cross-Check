@@ -1,7 +1,7 @@
 import time
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel
@@ -16,7 +16,11 @@ from .voice import spoken_text, synthesize  # noqa: E402
 app = FastAPI(title="Cross-Check API")
 # Local-only tool: the extension calls this from a chrome-extension:// origin.
 app.add_middleware(GZipMiddleware, minimum_size=500)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# Only the Chrome extension (and local tools) may call this backend. A random website the journalist
+# visits cannot use it, so it cannot burn the ElevenLabs credits or flood the machine.
+app.add_middleware(CORSMiddleware, allow_origin_regex=r"^chrome-extension://[a-p]{32}$",
+                   allow_methods=["POST", "GET"], allow_headers=["Content-Type"], expose_headers=["X-Voice", "X-Script"])
+MAX_TEXT = 20_000  # characters; about 8 pages of news copy
 
 
 class CheckRequest(BaseModel):
@@ -31,8 +35,20 @@ def health():
     return {"ok": True, "rows": len(df), "places": len(known_places())}
 
 
+@app.middleware("http")
+async def block_websites(request: Request, call_next):
+    origin = request.headers.get("origin", "")
+    if origin and not origin.startswith("chrome-extension://"):
+        return Response("Only the Cross-Check extension may use this server.", status_code=403)
+    return await call_next(request)
+
+
 @app.post("/check")
 def check_claim(req: CheckRequest):
+    if len(req.text) > MAX_TEXT:
+        raise HTTPException(413, f"Text too long: select at most {MAX_TEXT:,} characters.")
+    if req.mode not in ("auto", "full", "low_bandwidth"):
+        req.mode = "low_bandwidth"
     t0 = time.time()
     claims, parser_used, net = parse_claims(req.text, req.default_place, req.mode)
     results = []
@@ -56,8 +72,11 @@ class SpeakRequest(BaseModel):
 @app.post("/speak")
 def speak(req: SpeakRequest):
     """MP3 from ElevenLabs. 204 + the script in a header means: use the browser's own voice instead."""
-    text = spoken_text(req.result)
+    r = req.result
+    clean = {k: (str(r[k]) if r.get(k) is not None else None) for k in ("verdict", "headline", "quotable", "source")}
+    clean["caveats"] = [str(c) for c in r.get("caveats") or [] if c is not None][:3]
+    text = spoken_text(clean)
     audio = None if req.mode == "low_bandwidth" else synthesize(text)
     if audio:
         return Response(content=audio, media_type="audio/mpeg", headers={"X-Voice": "elevenlabs"})
-    return Response(status_code=204, headers={"X-Voice": "browser", "X-Script": text.encode("ascii", "ignore").decode()})
+    return Response(status_code=204, headers={"X-Voice": "browser", "X-Script": " ".join(text.encode("ascii", "ignore").decode().split())[:900]})
