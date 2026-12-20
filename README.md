@@ -85,3 +85,9 @@ Zakkam Yashraj ([@ZakkamYashraj](https://github.com/ZakkamYashraj)) - solo.
 
 ## Demo
 ![Cross-Check checking a news paragraph](docs/demo.png)
+
+*Full mode: a real DT Next paragraph checked claim by claim. The first card catches the article's 69,064 against the official 67,228.*
+
+![Low-bandwidth mode: verdicts computed on the laptop with no internet](docs/demo-low-bandwidth.png)
+
+*Low-bandwidth mode (the 2G twist): the same checks run entirely on the laptop, with zero bytes of internet.*
