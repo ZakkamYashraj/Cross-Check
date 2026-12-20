@@ -152,3 +152,12 @@ def load_breakdown() -> pd.DataFrame:
     df = pd.concat(parts, ignore_index=True)
     df["year"] = df["year"].astype(int)
     return df
+
+
+# City -> state, so a missing city breakdown can fall back to state-level context.
+CITY_STATE = {
+    "Chennai": "Tamil Nadu", "Coimbatore": "Tamil Nadu", "Madurai": "Tamil Nadu", "Tiruchirappalli": "Tamil Nadu",
+    "Bengaluru": "Karnataka", "Hyderabad": "Telangana", "Kochi": "Kerala", "Kozhikode": "Kerala",
+    "Jaipur": "Rajasthan", "Lucknow": "Uttar Pradesh", "Kanpur": "Uttar Pradesh", "Indore": "Madhya Pradesh",
+    "Bhopal": "Madhya Pradesh", "Ahmedabad": "Gujarat", "Mumbai": "Maharashtra", "Kolkata": "West Bengal",
+}

@@ -20,6 +20,8 @@ DOWN = ["fell", "fall", "drop", "decline", "decrease", "went down", "lower", "re
 
 # (regex, dimension, category) - first match wins, so specific phrases come first.
 CATEGORY_PATTERNS = [
+    (r"fatigue|drowsy|sleepy", "cause", "Driver fatigue"),
+    (r"poor visibility|low visibility", "cause", "Weather: poor visibility"),
     (r"pedestrian crossing|zebra crossing", "place", "At pedestrian crossing"),
     (r"near (?:a |the )?(?:school|college)", "place", "Near school / college"),
     (r"near (?:a |the )?homes?|residential", "place", "Near homes"),
@@ -77,7 +79,7 @@ def _split_clauses(text: str) -> list[str]:
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip())
     out = []
     for s in sentences:
-        for part in re.split(r"\s+followed by\s+|;\s+|,?\s+and\s+(?=[A-Z])", s):
+        for part in re.split(r"\s+followed by\s+|;\s+|,?\s+while\s+|,?\s+and\s+(?=[A-Z])", s):
             if part.strip():
                 out.append(part.strip())
     return out

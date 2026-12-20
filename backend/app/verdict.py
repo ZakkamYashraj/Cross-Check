@@ -1,5 +1,5 @@
 """Deterministic fact-check. All numbers come from the tables, never from an LLM."""
-from .data import latest_year, load_breakdown, lookup, normalise_place
+from .data import CITY_STATE, latest_year, load_breakdown, lookup, normalise_place
 
 METRIC_LABEL = {"accidents": "road accidents", "killed": "road deaths", "injured": "people injured"}
 
@@ -41,6 +41,33 @@ DIM_COVERAGE = {
 }
 
 
+def _context(place, dim, cat, metric):
+    """When a city has no breakdown, show the state (or all-India) figure, clearly labelled."""
+    parent = "All India" if dim == "cause" else CITY_STATE.get(place)
+    if not parent or parent == place:
+        return []
+    sub = load_breakdown()
+    sub = sub[(sub.place == parent) & (sub.dimension == dim)]
+    if sub.empty:
+        return []
+    metric = metric if metric in ("accidents", "killed") and not sub[metric].isna().all() else (
+        "accidents" if not sub["accidents"].isna().all() else "killed")
+    year = int(sub.year.max())
+    sub = sub[sub.year == year]
+    totals = sub.groupby("category")[metric].sum().sort_values(ascending=False)
+    total = float(totals.sum())
+    if total == 0:
+        return []
+    what = "deaths" if metric == "killed" else "accidents"
+    top = ", ".join(f"{k} {v / total * 100:.1f}%" for k, v in totals.head(3).items())
+    out = []
+    if cat in totals.index:
+        out.append(f"For context only (not a check of {place}): in {parent}, {cat} was "
+                   f"{totals[cat] / total * 100:.1f}% of {what} in {year}.")
+    out.append(f"Largest categories in {parent}, {year}: {top}.")
+    return out
+
+
 def _share_tolerance(claimed: float):
     return 0.6, 2.0  # percentage points: 'supported' within rounding, 'partly' within 2 points
 
@@ -78,7 +105,7 @@ def check_share(claim: dict) -> dict:
         sub = bd[(bd.place == place) & (bd.dimension == dim)]
         if sub.empty:
             return _result("not_covered", f"No breakdown by {DIM_LABEL.get(dim, dim)} for {place} in our data.",
-                           claim, caveats=assumed + [DIM_COVERAGE.get(dim, "")])
+                           claim, caveats=assumed + [DIM_COVERAGE.get(dim, "")] + _context(place, dim, cat, metric))
         if metric not in ("accidents", "killed"):
             metric = "killed" if sub["accidents"].isna().all() else "accidents"
         if sub[metric].isna().all():

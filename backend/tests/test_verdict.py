@@ -84,3 +84,20 @@ def test_city_count_claim_without_city_data_is_not_covered():
 def test_no_place_never_falls_back_to_india():
     r = check(_heuristic_one("Two-wheeler riders made up 37 per cent of deaths in 2019"))
     assert r["verdict"] == "not_covered"
+
+
+CHENNAI_CAUSES = (
+    "The city also topped road accidents caused due to speeding with 3,043 accidents and 668 fatalities. "
+    "The weather condition, including poor visibility, accounts for the second-highest cause of accidents in the city "
+    "with 1,315 cases and 104 deaths while the physical fatigue of drivers led to 937 accidents and 216 fatalities."
+)
+
+
+def test_missing_city_breakdown_gives_state_context_and_splits_while():
+    from app.parser import parse_claims
+    claims, _ = parse_claims(CHENNAI_CAUSES, "Chennai")
+    assert len(claims) == 3
+    results = [check(c) for c in claims]
+    assert all(r["verdict"] == "not_covered" for r in results)
+    assert any("Tamil Nadu" in line for line in results[0]["caveats"])      # state context for speeding
+    assert any("All India" in line for line in results[2]["caveats"])        # national context for fatigue
