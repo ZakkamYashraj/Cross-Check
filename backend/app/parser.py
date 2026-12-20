@@ -238,6 +238,8 @@ def _heuristic_one(text: str) -> dict:
     relative_year = bool(re.search(r"\b(?:last|this|past|previous|current) year\b|\blast \d+ (?:months|years)\b", t))
     pct = re.search(r"(\d+(?:\.\d+)?)\s*(?:per\s*cent|percent|%)", t)
     claimed_percent = float(pct.group(1)) if pct else None
+    if "respectively" in t and len(re.findall(r"\d+(?:\.\d+)?\s*(?:per\s*cent|percent|%)", t)) > 1:
+        claimed_percent = None  # "9.5 and 8.5 per cent respectively": can't tell whose is whose, check the counts
     dimension = category = None
     for pattern, dim, cat in CATEGORY_PATTERNS:
         if re.search(pattern, t):
@@ -292,10 +294,25 @@ def _heuristic(text: str) -> list[dict]:
     local = False  # once the text says "the city", later clauses are about that city too
     ctx_place = None
     seen = set()
-    cites_ncrb = about_cities = False
-    for clause in _split_clauses(text):
+    low = text.lower()
+    cites_ncrb = "ncrb" in low or "crime records" in low          # applies to the whole paragraph
+    about_cities = bool(re.search(r"\bcities\b", low))
+    clauses = _split_clauses(text)
+    # A year written at the END of a sentence applies to every part of it:
+    # "Delhi (1,400 deaths) followed by Chennai (1,252 deaths) ... during 2019."
+    sent_year, later_year = None, [None] * len(clauses)
+    for i in range(len(clauses) - 1, -1, -1):
+        ys = re.findall(r"\b(?:19[89]\d|20[0-3]\d)\b", clauses[i])
+        if ys:
+            sent_year = int(ys[0])
+        later_year[i] = sent_year
+        if not clauses[i].startswith("\u2063"):
+            sent_year = None  # sentence boundary: stop the backward fill here
+    for i, clause in enumerate(clauses):
         same_sentence = clause.startswith("\u2063")
         c = _heuristic_one(clause)
+        if c["year"] is None and later_year[i]:
+            c["year"] = later_year[i]
         if c["place"] is None and same_sentence and ctx_place and not c["unknown_place"]:
             c["place"] = ctx_place
         ctx_place = c["place"] or (ctx_place if same_sentence else None)

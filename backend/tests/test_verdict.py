@@ -432,3 +432,12 @@ def test_gemini_path_parses_claims(monkeypatch):
     assert used == "llm" and net["provider"] == "gemini" and check(claims[0])["verdict"] == "supported"
     assert len(calls) == 2 and Pm._gemini["model"] == "gemini-3.8-flash"   # fell back past the 404, then remembered
     Pm._state["llm_down_until"] = 0
+
+
+def test_year_at_end_of_sentence_applies_to_earlier_parts():
+    t = ("However, the large number of fatal road accidents were reported in Delhi (1,400 deaths) followed by "
+         "Chennai (1,252 deaths), accounting for 9.5 per cent and 8.5 per cent of total deaths due to road "
+         "accidents in the cities respectively during 2019.")
+    rs = P(t, "Chennai")
+    assert rs and all(r["claim"]["year"] == 2019 for r in rs), [r["headline"] for r in rs]
+    assert all(r["verdict"] in ("supported", "partly_supported") for r in rs), [r["headline"] for r in rs]
