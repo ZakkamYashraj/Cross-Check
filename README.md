@@ -27,16 +27,26 @@ highlight text -> right-click "Cross-Check this claim"
 - Honest limits: no streets/localities, no "this year", data ends 2018-2023 depending on table
 
 ## Run it (about 5 minutes)
-```bash
-git clone <this repo> && cd cross-check/backend
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp ../.env.example ../.env                          # optional: add ANTHROPIC_API_KEY
-uvicorn app.main:app --port 8000
-pytest                                              # optional
+**Windows (PowerShell)**
+```powershell
+git clone https://github.com/ZakkamYashraj/Cross-Check.git
+cd Cross-Check\backend
+python -m pip install -r requirements.txt
+copy ..\.env.example ..\.env        # optional: add ANTHROPIC_API_KEY
+python -m uvicorn app.main:app --port 8000
 ```
+**macOS / Linux**
+```bash
+git clone https://github.com/ZakkamYashraj/Cross-Check.git && cd Cross-Check/backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp ../.env.example ../.env            # optional: add ANTHROPIC_API_KEY
+python -m uvicorn app.main:app --port 8000
+```
+Check it: open http://localhost:8000/health. Run the tests with `python -m pytest`.
+
 Load the extension: open `chrome://extensions` -> turn on **Developer mode** -> **Load unpacked** -> choose the `extension/` folder.
-Then highlight a sentence on any page, right-click, **Cross-Check this claim**.
+Then highlight a sentence or paragraph on any news page, right-click, **Cross-Check this claim**. Set "Your beat" in the panel (default: Chennai) for articles that say "the city".
 
 ## Tech stack
 Chrome extension (Manifest V3, side panel) · Python, FastAPI, pandas · Anthropic API for claim parsing (optional) · pytest
