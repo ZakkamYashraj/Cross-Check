@@ -52,3 +52,6 @@ India publishes counts, not individual crashes, so claims about specific roads, 
 
 ## Team
 Zakkam Yashraj ([@ZakkamYashraj](https://github.com/ZakkamYashraj)) - solo.
+
+## Demo
+![Cross-Check checking a news paragraph](docs/demo.png)
