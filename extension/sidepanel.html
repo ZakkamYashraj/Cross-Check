@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cross-Check</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header><h1>Cross-Check</h1><p>Road-accident claims vs official MoRTH / NCRB data</p></header>
+  <section>
+    <label for="claim">Claim (highlight text on a page, right-click, or type here)</label>
+    <textarea id="claim" rows="3" placeholder="e.g. Chennai recorded 1,252 road deaths in 2019"></textarea>
+    <button id="go">Check claim</button>
+  </section>
+  <section id="out" hidden>
+    <div id="badge"></div>
+    <h2 id="headline"></h2>
+    <table id="nums"></table>
+    <blockquote id="quote"></blockquote>
+    <p class="src" id="src"></p>
+    <ul id="cav"></ul>
+  </section>
+  <p id="err" hidden></p>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
