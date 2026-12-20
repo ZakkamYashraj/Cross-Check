@@ -7,7 +7,14 @@
 </head>
 <body>
   <header><h1>Cross-Check</h1><p>Road-accident claims vs official MoRTH / NCRB data</p></header>
+  <div id="net" class="net"></div>
   <section>
+    <label for="mode">Connection mode</label>
+    <select id="mode">
+      <option value="auto">Auto (detect slow connection)</option>
+      <option value="low_bandwidth">Low bandwidth: no internet used</option>
+      <option value="full">Full: use AI parser and ElevenLabs voice</option>
+    </select>
     <label for="place">Your beat (used when the text does not name a place)</label>
     <input id="place" type="text" value="Chennai" />
     <button id="grab" class="alt">Use highlighted text from the page</button>

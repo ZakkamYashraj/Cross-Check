@@ -19,3 +19,9 @@ blockquote{margin:10px 0;padding:8px 10px;background:#faf7f2;border-left:3px sol
 button.alt{margin:0 0 10px;background:#1d2b24}
 
 input{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid #d9d2c5;border-radius:8px;font:inherit;margin-bottom:10px}
+
+button.listen{float:right;margin:0;padding:3px 10px;font-size:12px;background:#1d2b24}
+select{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid #d9d2c5;border-radius:8px;font:inherit;margin-bottom:10px;background:#fff}
+.net{font-size:12px;padding:7px 10px;border-radius:8px;margin-bottom:12px}
+.net.low{background:#e7f1ea;color:#1f5e3a}.net.full{background:#eef2f7;color:#2f4f6f}
+.netline{font-size:11px;color:#6b7a72;margin-top:12px}
