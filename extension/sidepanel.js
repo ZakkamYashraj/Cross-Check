@@ -40,7 +40,8 @@ function netLine(data) {
   const voiceBytes = 48000;  // ~12 s of 32 kbps speech
   const secs = (b) => Math.max(1, Math.round(b / TWO_G));
   const why = n.error ? ` (AI parser ${n.error}, so it fell back to the rules parser)` : "";
-  const line = `Checked in ${n.total_ms ?? "?"} ms with the ${how}${why}. Internet used: ${used ? kb(used) : "0 bytes"}.`;
+  const mode = data.mode === "low_bandwidth" ? "Low-bandwidth mode" : "Full mode";
+  const line = `${mode}: checked in ${n.total_ms ?? "?"} ms with the ${how}${why}. Internet used: ${used ? kb(used) : "0 bytes"}.`;
   if (data.mode === "low_bandwidth" || !used) {
     return `${line} On 2G, the AI parser would add ~${kb(aiBytes)} (~${secs(aiBytes)} s) and one ElevenLabs read-out ~${kb(voiceBytes)} (~${secs(voiceBytes)} s).`;
   }
@@ -49,6 +50,7 @@ function netLine(data) {
 
 async function check(text) {
   $("err").hidden = true;
+  showNet();  // decide the mode once, at the moment of the check, so the banner and the request agree
   try {
     const res = await fetch(`${API}/check`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, default_place: $("place").value.trim() || null, mode: effectiveMode() }) });
     if (!res.ok) {
