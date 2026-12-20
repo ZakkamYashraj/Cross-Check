@@ -39,7 +39,8 @@ function netLine(data) {
   const aiBytes = used || (data._textBytes || 0) + 1600;
   const voiceBytes = 48000;  // ~12 s of 32 kbps speech
   const secs = (b) => Math.max(1, Math.round(b / TWO_G));
-  const line = `Checked in ${n.total_ms ?? "?"} ms with the ${how}. Internet used: ${used ? kb(used) : "0 bytes"}.`;
+  const why = n.error ? ` (AI parser ${n.error}, so it fell back to the rules parser)` : "";
+  const line = `Checked in ${n.total_ms ?? "?"} ms with the ${how}${why}. Internet used: ${used ? kb(used) : "0 bytes"}.`;
   if (data.mode === "low_bandwidth" || !used) {
     return `${line} On 2G, the AI parser would add ~${kb(aiBytes)} (~${secs(aiBytes)} s) and one ElevenLabs read-out ~${kb(voiceBytes)} (~${secs(voiceBytes)} s).`;
   }

@@ -441,3 +441,27 @@ def test_year_at_end_of_sentence_applies_to_earlier_parts():
     rs = P(t, "Chennai")
     assert rs and all(r["claim"]["year"] == 2019 for r in rs), [r["headline"] for r in rs]
     assert all(r["verdict"] in ("supported", "partly_supported") for r in rs), [r["headline"] for r in rs]
+
+
+def test_llm_has_a_hard_wall_clock_limit(monkeypatch):
+    import time as _t
+    import app.parser as Pm
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setattr(Pm, "LLM_TIMEOUT", 0.5)
+    monkeypatch.setattr(Pm, "CACHE_FILE", Pm.Path("/tmp/cc-slow-cache.json"))
+    Pm.CACHE_FILE.unlink(missing_ok=True)
+    Pm._state["llm_down_until"] = 0
+    monkeypatch.setattr(Pm, "_ask_gemini", lambda *a: _t.sleep(3) or "[]")
+    t0 = _t.time()
+    claims, used, net = Pm.parse_claims("Chennai recorded 1,252 road deaths in 2019")
+    assert _t.time() - t0 < 1.5 and used == "rules" and "timed out" in net["error"]
+    _, _, net2 = Pm.parse_claims("Tamil Nadu had 57,228 accidents in 2019")
+    assert "paused" in net2["error"]
+    Pm._state["llm_down_until"] = 0
+
+
+def test_duplicate_alternative_figures_said_once():
+    r = P("Delhi recorded 5,349 road accidents in 2019, according to NCRB data on cities.")[0]
+    vals = [c for c in r["caveats"] if "5,610" in c]
+    assert len(vals) <= 1, r["caveats"]

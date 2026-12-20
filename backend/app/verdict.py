@@ -505,11 +505,16 @@ def check_rate(claim: dict) -> dict:
 
 def _cross_source(by_source, chosen, years):
     notes = []
+    seen_vals = set()
     for s, d in by_source.items():
         if s == chosen or not all(y in d for y in years):
             continue
         if all(abs(d[y] - by_source[chosen][y]) < 1 for y in years):
             continue  # same figure: nothing to warn about
+        key = tuple(round(d[y]) for y in years)
+        if key in seen_vals:
+            continue  # same alternative figure from another table: say it once
+        seen_vals.add(key)
         if s.startswith("MoRTH 2023") and chosen.startswith("MoRTH"):
             notes.append("MoRTH's 2023 report later revised this to " + ", ".join(f"{_n(d[y])} ({y})" for y in years) + ".")
         else:

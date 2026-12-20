@@ -9,6 +9,8 @@ import json
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FuturesTimeout
 from pathlib import Path
 
 from .data import ALIASES, known_places, normalise_place
@@ -378,6 +380,25 @@ GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", 
 _gemini = {"model": None}  # the first model name that worked, remembered so later calls skip the probing
 
 
+_POOL = ThreadPoolExecutor(max_workers=2)
+
+
+def _short_error(exc: Exception) -> str:
+    """A reason a journalist (and the developer) can read in the panel footer."""
+    import httpx
+    if isinstance(exc, (TimeoutError, FuturesTimeout, httpx.TimeoutException)):
+        return f"timed out after {LLM_TIMEOUT:g} s"
+    if isinstance(exc, httpx.HTTPStatusError):
+        code = exc.response.status_code
+        return {400: "rejected the request (400)", 401: "key not accepted (401)", 403: "key not allowed (403)",
+                429: "free-tier limit reached (429)"}.get(code, f"error {code}")
+    if isinstance(exc, httpx.ConnectError):
+        return "no connection"
+    if isinstance(exc, (ValueError, KeyError, IndexError)):
+        return "unreadable answer"
+    return type(exc).__name__
+
+
 def _ask_anthropic(key: str, content: str) -> str:
     import anthropic
 
@@ -416,21 +437,31 @@ def _ask_gemini(key: str, content: str, deadline: float) -> str:
         res.raise_for_status()
         _gemini["model"] = name
         return res.json()["candidates"][0]["content"]["parts"][0]["text"]
-    raise TimeoutError("no Gemini model answered in time")
+    raise RuntimeError("no Gemini model name was found for this key (all 404)")
 
 
 def _llm(text: str) -> tuple[list[dict] | None, dict]:
     """Returns (claims or None, network info). Uses Anthropic if its key is set, else Gemini."""
     info = {"bytes_sent": 0, "bytes_received": 0, "ms": 0}
     a_key, g_key = os.getenv("ANTHROPIC_API_KEY"), os.getenv("GEMINI_API_KEY")
-    if not (a_key or g_key) or time.time() < _state["llm_down_until"]:
+    if not (a_key or g_key):
+        return None, info
+    if time.time() < _state["llm_down_until"]:
+        info["error"] = f"paused for 2 min after: {_state.get('last_error', 'a failed call')}"
         return None, info
     content = f"Places: {', '.join(_places_in(text)) or 'none'}\n\nText: {text}"
     info["bytes_sent"] = len((SYSTEM + content).encode("utf-8")) + 200  # + request overhead
     info["provider"] = "anthropic" if a_key else "gemini"
     start = time.time()
     try:
-        raw = _ask_anthropic(a_key, content) if a_key else _ask_gemini(g_key, content, start + LLM_TIMEOUT)
+        # Hard wall-clock limit: HTTP timeouts apply per step (connect, read...), so on a weak link a call can
+        # run several times longer. The thread gives up after LLM_TIMEOUT no matter what.
+        call = (lambda: _ask_anthropic(a_key, content)) if a_key else (lambda: _ask_gemini(g_key, content, start + LLM_TIMEOUT))
+        future = _POOL.submit(call)
+        try:
+            raw = future.result(timeout=LLM_TIMEOUT)
+        except FuturesTimeout:
+            raise TimeoutError(f"no answer within {LLM_TIMEOUT:g} s")
         info["bytes_received"] = len(raw.encode("utf-8")) + 300
         info["ms"] = int((time.time() - start) * 1000)
         data = json.loads(raw[raw.index("["): raw.rindex("]") + 1])
@@ -442,9 +473,11 @@ def _llm(text: str) -> tuple[list[dict] | None, dict]:
             item["parent_hint"] = _parent_hint(str(item.get("clause") or "").lower())
             out.append(item)
         return out, info
-    except Exception:
+    except Exception as exc:
         info["ms"] = int((time.time() - start) * 1000)
+        info["error"] = _short_error(exc)
         _state["llm_down_until"] = time.time() + BACKOFF_SECONDS  # slow or offline: stop trying for a while
+        _state["last_error"] = info["error"]
         return None, info
 
 
