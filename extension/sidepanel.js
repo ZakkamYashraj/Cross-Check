@@ -115,9 +115,12 @@ function card(r) {
     el.append(Object.assign(document.createElement("blockquote"), { textContent: r.quotable }));
     const copy = Object.assign(document.createElement("button"), { className: "copy", textContent: "Copy for story" });
     copy.onclick = async () => {
-      const cite = r.source ? ` (Source: ${r.source}, Government of India data, GODL-India licence)` : "";
+      // One clean sentence with the full report name, e.g.
+      // "Chennai recorded 1,252 road deaths in 2019, according to NCRB, Accidental Deaths & Suicides in India 2019."
+      const base = r.quotable.replace(/,?\s*according to [^.]*\.?\s*$/i, "");
+      const text = r.citation ? `${base}, according to ${r.citation}.` : r.quotable;
       try {
-        await navigator.clipboard.writeText(r.quotable.replace(/\s*\(source:[^)]*\)\.?$/i, ".") + cite);
+        await navigator.clipboard.writeText(text);
         copy.textContent = "Copied";
       } catch (e) { copy.textContent = "Select the text above to copy"; }
       setTimeout(() => { copy.textContent = "Copy for story"; }, 2000);
