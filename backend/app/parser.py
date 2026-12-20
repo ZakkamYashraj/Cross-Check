@@ -376,7 +376,10 @@ def _places_in(text: str) -> list[str]:
     return sorted({c for k, c in names.items() if re.search(rf"\b{re.escape(k)}\b", t)})
 
 
-GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
+# Fastest first: "lite" models answer in about a second. Thinking is switched off below: parsing one
+# sentence into JSON needs no reasoning, and thinking can take several seconds on its own.
+GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-3.8-flash",
+                 "gemini-3.7-flash", "gemini-2.5-flash"]
 _gemini = {"model": None}  # the first model name that worked, remembered so later calls skip the probing
 
 
@@ -419,7 +422,8 @@ def _ask_gemini(key: str, content: str, deadline: float) -> str:
     body = {
         "systemInstruction": {"parts": [{"text": SYSTEM}]},
         "contents": [{"role": "user", "parts": [{"text": content}]}],
-        "generationConfig": {"temperature": 0, "maxOutputTokens": 700, "responseMimeType": "application/json"},
+        "generationConfig": {"temperature": 0, "maxOutputTokens": 700, "responseMimeType": "application/json",
+                             "thinkingConfig": {"thinkingBudget": 0}},
     }
     names = [os.getenv("GEMINI_MODEL")] if os.getenv("GEMINI_MODEL") else []
     names += [_gemini["model"]] if _gemini["model"] else GEMINI_MODELS
@@ -434,6 +438,16 @@ def _ask_gemini(key: str, content: str, deadline: float) -> str:
         )
         if res.status_code == 404:
             continue  # model name not available on this key: try the next one
+        if res.status_code == 400 and "thinkingConfig" in body["generationConfig"]:
+            body["generationConfig"].pop("thinkingConfig")  # a model that can't switch thinking off: retry plainly
+            left = deadline - time.time()
+            if left <= 0.2:
+                break
+            res = httpx.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{name}:generateContent",
+                headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                json=body, timeout=left,
+            )
         res.raise_for_status()
         _gemini["model"] = name
         return res.json()["candidates"][0]["content"]["parts"][0]["text"]

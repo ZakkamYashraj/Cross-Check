@@ -422,7 +422,7 @@ def test_gemini_path_parses_claims(monkeypatch):
 
     def fake_post(url, **kw):
         calls.append(url)
-        if "gemini-flash-latest" in url:
+        if "gemini-flash-lite-latest" in url:
             return httpx.Response(404, request=httpx.Request("POST", url))
         body = {"candidates": [{"content": {"parts": [{"text": _json.dumps(answer)}]}}]}
         return httpx.Response(200, json=body, request=httpx.Request("POST", url))
@@ -430,7 +430,7 @@ def test_gemini_path_parses_claims(monkeypatch):
     monkeypatch.setattr(httpx, "post", fake_post)
     claims, used, net = Pm.parse_claims("Chennai recorded 1,252 road deaths in 2019")
     assert used == "llm" and net["provider"] == "gemini" and check(claims[0])["verdict"] == "supported"
-    assert len(calls) == 2 and Pm._gemini["model"] == "gemini-3.8-flash"   # fell back past the 404, then remembered
+    assert len(calls) == 2 and Pm._gemini["model"] == "gemini-2.5-flash-lite"   # fell back past the 404, then remembered
     Pm._state["llm_down_until"] = 0
 
 
