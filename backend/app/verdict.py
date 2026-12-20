@@ -134,7 +134,8 @@ def check_share(claim: dict) -> dict:
         rank = list(totals.index).index(cat) + 1
         top = ", ".join(f"{k} {v / total * 100:.1f}%" for k, v in totals.head(3).items())
         nums = [{"year": f"{cat} ({year})", "value": int(val)}, {"year": "All categories", "value": int(total)}]
-        quote = f"In {place}, {cat.lower()} accounted for {share:.1f}% of road {what} in {year} ({int(val):,} of {int(total):,}; {src})."
+        quote = (f"In {_where(place)}, {_plain(cat)} accounted for {share:.1f}% of road {what} in {year} "
+                 f"({int(val):,} of {int(total):,}), according to {_src(src)}.")
         cav = assumed + [f"Largest categories: {top}."]
         if dim == "place":
             cav.append("'Other' covers most deaths, so place-based shares are small by construction.")
@@ -182,7 +183,7 @@ def check_share(claim: dict) -> dict:
     share = a / b * 100
     label = METRIC_LABEL[metric]
     nums = [{"year": f"{place} ({y})", "value": int(a)}, {"year": f"{parent} ({y})", "value": int(b)}]
-    quote = f"{place} had {int(a):,} of {int(b):,} {label} in {parent} in {y}, a {share:.1f}% share ({src})."
+    quote = f"{place} had {int(a):,} of the {int(b):,} {label} in {_where(parent)} in {y}, a {share:.1f}% share, according to {_src(src)}."
     return _grade(pct, share, claim, f"{place}'s share of {label}", nums, src, quote, [])
 
 
@@ -195,6 +196,43 @@ def _priority(src: str) -> int:
         if src.startswith(p):
             return i
     return len(SOURCE_PRIORITY)
+
+
+PLAIN_CATEGORY = {
+    "Pedestrian": "pedestrians", "Two-wheeler": "two-wheeler riders", "Bicycle": "cyclists",
+    "Car, taxi, van or LMV": "car, taxi and van occupants", "Truck or lorry": "truck and lorry occupants",
+    "Bus": "bus occupants", "Auto-rickshaw": "auto-rickshaw occupants",
+    "Weather: poor visibility": "poor visibility", "Poor Visibility Due to Weather": "poor visibility",
+    "Driving under influence of drugs / alcohol": "drunk or drugged driving", "Drunk driving / drugs": "drunk or drugged driving",
+    "Near homes": "places near homes", "Near school / college": "places near schools and colleges",
+    "At pedestrian crossing": "pedestrian crossings", "Uncontrolled": "uncontrolled junctions",
+    "Traffic light": "junctions with traffic lights", "Rainy": "rainy weather", "Foggy / misty": "fog or mist",
+}
+
+
+def _plain(cat: str) -> str:
+    if cat in PLAIN_CATEGORY:
+        return PLAIN_CATEGORY[cat]
+    if cat in ("T-Junction", "Y-Junction"):
+        return cat.replace("Junction", "junctions")
+    if cat.endswith("Junction"):
+        return cat.replace(" Junction", " junctions").replace("Round about", "roundabout").replace("Four arm", "four-arm")
+    return cat[0].lower() + cat[1:]
+
+
+def _where(place: str) -> str:
+    return {"All India": "India", "All 53 cities": "India's 53 largest cities"}.get(place, place)
+
+
+def _src(src: str) -> str:
+    """'NCRB 2017-2019 (deaths by place, summed)' -> 'NCRB'; 'MoRTH 2023 report 2019-2023' -> 'MoRTH (2023 report)'."""
+    if src.startswith("MoRTH 2023"):
+        return "MoRTH (2023 report)"
+    if src.startswith("MoRTH"):
+        return "MoRTH"
+    if src.startswith("NCRB"):
+        return "NCRB"
+    return src.split(" (")[0]
 
 
 def _tolerance(claimed: float, val: float) -> float:
@@ -276,7 +314,8 @@ def check(claim: dict) -> dict:
         change = _pct(a, b)
         went = "increase" if b > a else "decrease" if b < a else "none"
         nums = [{"year": y0, "value": int(a)}, {"year": year, "value": int(b)}]
-        text = f"{place}: {label} went from {int(a):,} in {y0} to {int(b):,} in {year} ({change:+.1f}%), per {src}."
+        text = (f"In {_where(place)}, {label} went from {int(a):,} in {y0} to {int(b):,} in {year} "
+                f"({change:+.1f}%), according to {_src(src)}.")
         tp = claim.get("trend_percent")
         if claim.get("negated"):
             # "did not rise": true if it fell or stayed flat
@@ -318,7 +357,7 @@ def check(claim: dict) -> dict:
     src, d = cands[0]  # the main source: latest MoRTH revision first, or NCRB if the text cites NCRB
     val = d[year]
     nums = [{"year": year, "value": int(val)}]
-    text = f"{place} recorded {int(val):,} {label} in {year}, according to {src.split(' (')[0].replace(' 2017-2019', '')}."
+    text = f"{_where(place)} recorded {int(val):,} {label} in {year}, according to {_src(src)}."
     cav = assumed_note + _cross_source(by_source, src, [year])
     if claimed and claim.get("negated"):
         return _result("not_covered", "The claim is phrased as a negative; check it by hand.", claim, numbers=nums,
@@ -368,7 +407,7 @@ def check_rate(claim: dict) -> dict:
     gap = abs(val - cr)
     v = "supported" if gap <= 0.5 else "partly_supported" if gap <= 0.1 * val else "not_supported"
     head = {"supported": "Supported", "partly_supported": "Close", "not_supported": "Not supported"}[v]
-    text = f"{place} had {val:g} {what} per lakh population in {year}, according to MoRTH."
+    text = f"{_where(place)} had {val:g} {what} per lakh population in {year}, according to MoRTH."
     return _result(v, f"{head}: {val:g} {what} per lakh people (claim: {cr:g})", claim,
                    numbers=[{"year": f"{year} (per lakh)", "value": val}], source=src, quotable=text)
 
