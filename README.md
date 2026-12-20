@@ -54,6 +54,9 @@ Chrome extension (Manifest V3, side panel) · Python, FastAPI, pandas · Anthrop
 ## Dataset credit and licence
 Official statistics from the Ministry of Road Transport & Highways (MoRTH, *Road Accidents in India*) and the National Crime Records Bureau (NCRB, *Accidental Deaths & Suicides in India*), released under the **Government Open Data License - India (GODL-India)**. Tables were supplied by the Blind Build organisers (reshaped from public Kaggle copies); see [`data/DATASET_README.md`](data/DATASET_README.md) for the full source list and column notes. Code is MIT-licensed (see `LICENSE`).
 
+## Insights from the data
+Six findings a Chennai journalist could use, computed from the dataset: [`docs/insights.md`](docs/insights.md).
+
 ## How the twist and format shaped the design
 See [`docs/twist-and-format.md`](docs/twist-and-format.md).
 
