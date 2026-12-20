@@ -393,3 +393,15 @@ def test_speak_missing_fields_do_not_crash():
     c = TestClient(app)
     assert c.post("/speak", json={"result": {}, "mode": "low_bandwidth"}).status_code == 204
     assert c.post("/speak", json={"result": {"headline": "x", "caveats": 5}, "mode": "low_bandwidth"}).status_code == 204
+
+
+# ---- Findings from the judge agent ---------------------------------------------------------
+
+def test_ranking_among_53_cities_does_not_crash():
+    r = P("Chennai had the highest number of road accidents among 53 cities in 2019")[0]
+    assert r["verdict"] == "supported" and r["claim"]["place"] == "Chennai", r["headline"]
+
+
+def test_majority_means_more_than_half():
+    r = P("The majority of road deaths in Tamil Nadu in 2019 were two-wheeler riders")[0]
+    assert r["verdict"] == "partly_supported", r["headline"]

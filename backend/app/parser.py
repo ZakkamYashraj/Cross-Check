@@ -192,7 +192,7 @@ def _heuristic_one(text: str) -> dict:
             hits.append((m.start(), -len(key), canon))
     # drop matches inside a longer match (e.g. 'india' inside 'all india')
     hits = [h for h in hits if not any(o != h and o[0] <= h[0] < o[0] - o[1] and -o[1] > -h[1] for o in hits)]
-    numpos = re.search(r"\b\d{1,3}(?:,\d{2,3})+\b|\b(?!19[89]\d\b|20[0-3]\d\b)\d{2,}\b", t)
+    numpos = re.search(r"\b\d{1,3}(?:,\d{2,3})+\b|\b(?!19[89]\d\b|20[0-3]\d\b)\d{2,}\b(?!\s+(?:major\s+|metropolitan\s+)?cities)", t)
     if hits and numpos:
         place = min(hits, key=lambda h: (abs(h[0] - numpos.start()), h[1]))[2]  # the place nearest the figure
     else:

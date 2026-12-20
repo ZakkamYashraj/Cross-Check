@@ -155,6 +155,14 @@ def check_share(claim: dict) -> dict:
         if pct is not None:
             return _grade(pct, share, claim, head.split(":")[0] + f" share of {what}", nums, src, quote, cav)
         if claim.get("superlative"):
+            if "majorit" in str(claim.get("clause") or "").lower():
+                if share > 50:
+                    v, h = "supported", f"Supported: {_plain(cat)} were a majority ({share:.1f}% of {what})"
+                elif rank == 1:
+                    v, h = "partly_supported", f"Largest category, but not a majority: {share:.1f}% of {what}"
+                else:
+                    v, h = "not_supported", f"Not supported: only {share:.1f}% of {what}, not a majority"
+                return _result(v, h, claim, numbers=nums, source=src, quotable=quote, caveats=cav)
             if rank == 1:
                 v, h = "supported", f"Supported: {cat} is the largest category ({share:.1f}% of {what})"
             else:
@@ -444,6 +452,8 @@ def check_ranking(claim: dict, place: str, metric: str, year: int) -> dict:
     mine = df[(df.place == place) & (df.metric == metric) & (df.year == year)]
     if mine.empty:
         return _result("not_covered", f"No {METRIC_LABEL[metric]} figure for {place} in {year} to rank.", claim)
+    if place.startswith("All "):
+        return _result("not_covered", "Could not tell which place the ranking is about.", claim)
     level = mine.level.iloc[0]
     src = sorted(mine.source.unique(), key=_priority)[0]
     peers = df[(df.metric == metric) & (df.year == year) & (df.source == src) & (df.level == level)]
@@ -451,6 +461,8 @@ def check_ranking(claim: dict, place: str, metric: str, year: int) -> dict:
     if len(peers) < 3:
         return _result("not_covered", "Not enough comparable places to rank.", claim)
     order = list(peers.place)
+    if place not in order:
+        return _result("not_covered", f"{place} is not in the comparable {_src(src)} table, so it cannot be ranked.", claim)
     rank = order.index(place) + 1
     lead = order[0]
     group = {"city": "big cities", "state": "states and UTs", "union territory": "union territories"}.get(level, "places")
