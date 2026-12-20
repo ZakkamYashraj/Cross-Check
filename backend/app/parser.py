@@ -90,6 +90,32 @@ def _first_pos(t: str, words: list[str]):
     return min(pos) if pos else None
 
 
+def _metric_near_number(t: str):
+    """Pick the metric word closest to the claimed count, so 'accidents killed 1,51,113 people' -> killed
+    and '3,043 accidents and 668 fatalities' -> accidents. Falls back to the first metric word."""
+    hits = []
+    for m, words in METRIC_WORDS.items():
+        for w in words:
+            for mm in re.finditer(re.escape(w), t):
+                hits.append((mm.start(), m))
+    if not hits:
+        return None
+    plain = re.sub(r"\d+(?:\.\d+)?\s*(?:per\s*cent|percent|%)", lambda x: " " * len(x.group()), t)
+    num = None
+    for mm in re.finditer(r"\b\d{1,3}(?:,\d{2,3})+\b|\b\d+\b", plain):
+        raw = mm.group()
+        n = int(raw.replace(",", ""))
+        if ("," in raw or not 1900 <= n <= 2100) and n >= 20:
+            num = (mm.start(), mm.end())
+            break
+    if num is None:
+        return min(hits)[1]
+    def dist(h):
+        pos = h[0]
+        return pos - num[1] if pos >= num[1] else (num[0] - pos) * 1.5  # slight preference for words after the number
+    return min(hits, key=dist)[1]
+
+
 def _heuristic_one(text: str) -> dict:
     t = text.lower()
     names = {p.lower(): p for p in known_places()}
@@ -104,11 +130,7 @@ def _heuristic_one(text: str) -> dict:
                 best = cand
     place = best[2] if best else None
 
-    metric, mpos = None, None
-    for m, words in METRIC_WORDS.items():
-        pos = _first_pos(t, words)
-        if pos is not None and (mpos is None or pos < mpos):
-            metric, mpos = m, pos
+    metric = _metric_near_number(t)
 
     years = [int(y) for y in re.findall(r"\b(19[89]\d|20[0-3]\d)\b", t)]
     direction = "none"
@@ -156,8 +178,11 @@ def _parent_hint(t: str):
 
 def _heuristic(text: str) -> list[dict]:
     claims, ctx_year, ctx_metric = [], None, None
+    local = False  # once the text says "the city", later clauses are about that city too
     for clause in _split_clauses(text):
         c = _heuristic_one(clause)
+        local = local or bool(re.search(r"\b(?:the|this|our) city\b", clause.lower()))
+        c["local"] = local
         if c["year"] is None:
             c["year"] = ctx_year
         if c["metric"] is None:

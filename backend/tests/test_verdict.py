@@ -101,3 +101,22 @@ def test_missing_city_breakdown_gives_state_context_and_splits_while():
     assert all(r["verdict"] == "not_covered" for r in results)
     assert any("Tamil Nadu" in line for line in results[0]["caveats"])      # state context for speeding
     assert any("All India" in line for line in results[2]["caveats"])        # national context for fatigue
+
+
+def test_metric_follows_the_number():
+    assert _heuristic_one("Road accidents in India killed 1,51,113 people in 2019")["metric"] == "killed"
+    assert _heuristic_one("Speeding caused 3,043 accidents and 668 fatalities")["metric"] == "accidents"
+    assert run("Road accidents in India killed 1,51,113 people in 2019")["verdict"] == "supported"
+
+
+def test_percent_change_is_a_trend_claim():
+    r = run("Road accidents in Tamil Nadu rose by 15 per cent in 2022 compared to 2021")
+    assert len(r["numbers"]) == 2          # 55,682 -> 64,105 is +15.1%
+    assert r["verdict"] == "supported"
+    assert run("Road accidents in Tamil Nadu rose by 40 per cent in 2022 compared to 2021")["verdict"] == "not_supported"
+
+
+def test_the_city_without_beat_is_never_all_india():
+    from app.parser import parse_claims
+    claims, _ = parse_claims(CHENNAI_CAUSES, None)
+    assert all(check(c)["verdict"] == "not_covered" for c in claims)

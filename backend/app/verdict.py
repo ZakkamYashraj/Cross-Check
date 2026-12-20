@@ -1,3 +1,5 @@
+import re
+
 """Deterministic fact-check. All numbers come from the tables, never from an LLM."""
 from .data import CITY_STATE, latest_year, load_breakdown, lookup, normalise_place
 
@@ -96,7 +98,8 @@ def check_share(claim: dict) -> dict:
     # ---- A. share of a breakdown (by cause, road user, junction...) -------------------------
     if dim:
         bd = load_breakdown()
-        if not place and (claim.get("parent_hint") == "All India" or dim == "cause"):
+        about_a_city = claim.get("local") or bool(re.search(r"\b(?:the|this|our) city\b", str(claim.get("clause") or "").lower()))
+        if not place and not about_a_city and (claim.get("parent_hint") == "All India" or dim == "cause"):
             place = "All India"
         if not place:
             return _result("not_covered", "No place recognised, so the claim cannot be checked.", claim,
@@ -180,6 +183,10 @@ def check_share(claim: dict) -> dict:
 
 
 def check(claim: dict) -> dict:
+    # "accidents went up by 5 per cent" is a trend claim with a size, not a share.
+    if (claim.get("claimed_percent") is not None and not claim.get("dimension")
+            and claim.get("direction") in ("increase", "decrease")):
+        return check(dict(claim, claimed_percent=None, trend_percent=claim["claimed_percent"]))
     if claim.get("dimension") or claim.get("claimed_percent") is not None:
         return check_share(claim)
     place = normalise_place(claim.get("place"))
@@ -221,7 +228,16 @@ def check(claim: dict) -> dict:
         went = "increase" if b > a else "decrease" if b < a else "none"
         nums = [{"year": y0, "value": int(a)}, {"year": year, "value": int(b)}]
         text = f"{place}: {label} went from {int(a):,} in {y0} to {int(b):,} in {year} ({change:+.1f}%), per {src}."
-        if went == direction and abs(change) >= 1:
+        tp = claim.get("trend_percent")
+        if tp is not None and went == direction:
+            gap = abs(abs(change) - tp)
+            if gap <= 1:
+                v, h = "supported", f"Supported: {label} changed {change:+.1f}% (claim: {tp:g}%)"
+            elif gap <= 3:
+                v, h = "partly_supported", f"Right direction, but the change was {change:+.1f}% (claim: {tp:g}%)"
+            else:
+                v, h = "not_supported", f"Right direction, wrong size: {change:+.1f}% (claim: {tp:g}%)"
+        elif went == direction and abs(change) >= 1:
             v, h = "supported", f"Supported: {label} did {direction} ({change:+.1f}%)"
         elif abs(change) < 1:
             v, h = "partly_supported", f"Roughly flat ({change:+.1f}%), not a clear {direction}"
