@@ -357,26 +357,63 @@ def _places_in(text: str) -> list[str]:
     return sorted({c for k, c in names.items() if re.search(rf"\b{re.escape(k)}\b", t)})
 
 
+GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
+_gemini = {"model": None}  # the first model name that worked, remembered so later calls skip the probing
+
+
+def _ask_anthropic(key: str, content: str) -> str:
+    import anthropic
+
+    client = anthropic.Anthropic(api_key=key, timeout=LLM_TIMEOUT, max_retries=0)
+    msg = client.messages.create(
+        model=os.getenv("CLAIM_MODEL", "claude-haiku-5-5"),
+        max_tokens=700,
+        system=SYSTEM,
+        messages=[{"role": "user", "content": content}],
+    )
+    return msg.content[0].text
+
+
+def _ask_gemini(key: str, content: str, deadline: float) -> str:
+    """Google Gemini (free tier) over plain HTTPS, same time box as the Anthropic path."""
+    import httpx
+
+    body = {
+        "systemInstruction": {"parts": [{"text": SYSTEM}]},
+        "contents": [{"role": "user", "parts": [{"text": content}]}],
+        "generationConfig": {"temperature": 0, "maxOutputTokens": 700, "responseMimeType": "application/json"},
+    }
+    names = [os.getenv("GEMINI_MODEL")] if os.getenv("GEMINI_MODEL") else []
+    names += [_gemini["model"]] if _gemini["model"] else GEMINI_MODELS
+    for name in names:
+        left = deadline - time.time()
+        if left <= 0.2:
+            break
+        res = httpx.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{name}:generateContent",
+            headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+            json=body, timeout=left,
+        )
+        if res.status_code == 404:
+            continue  # model name not available on this key: try the next one
+        res.raise_for_status()
+        _gemini["model"] = name
+        return res.json()["candidates"][0]["content"]["parts"][0]["text"]
+    raise TimeoutError("no Gemini model answered in time")
+
+
 def _llm(text: str) -> tuple[list[dict] | None, dict]:
-    """Returns (claims or None, network info)."""
+    """Returns (claims or None, network info). Uses Anthropic if its key is set, else Gemini."""
     info = {"bytes_sent": 0, "bytes_received": 0, "ms": 0}
-    key = os.getenv("ANTHROPIC_API_KEY")
-    if not key or time.time() < _state["llm_down_until"]:
+    a_key, g_key = os.getenv("ANTHROPIC_API_KEY"), os.getenv("GEMINI_API_KEY")
+    if not (a_key or g_key) or time.time() < _state["llm_down_until"]:
         return None, info
     content = f"Places: {', '.join(_places_in(text)) or 'none'}\n\nText: {text}"
     info["bytes_sent"] = len((SYSTEM + content).encode("utf-8")) + 200  # + request overhead
+    info["provider"] = "anthropic" if a_key else "gemini"
     start = time.time()
     try:
-        import anthropic
-
-        client = anthropic.Anthropic(api_key=key, timeout=LLM_TIMEOUT, max_retries=0)
-        msg = client.messages.create(
-            model=os.getenv("CLAIM_MODEL", "claude-haiku-5-5"),
-            max_tokens=700,
-            system=SYSTEM,
-            messages=[{"role": "user", "content": content}],
-        )
-        raw = msg.content[0].text
+        raw = _ask_anthropic(a_key, content) if a_key else _ask_gemini(g_key, content, start + LLM_TIMEOUT)
         info["bytes_received"] = len(raw.encode("utf-8")) + 300
         info["ms"] = int((time.time() - start) * 1000)
         data = json.loads(raw[raw.index("["): raw.rindex("]") + 1])

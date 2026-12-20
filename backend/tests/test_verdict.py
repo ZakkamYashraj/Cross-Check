@@ -405,3 +405,30 @@ def test_ranking_among_53_cities_does_not_crash():
 def test_majority_means_more_than_half():
     r = P("The majority of road deaths in Tamil Nadu in 2019 were two-wheeler riders")[0]
     assert r["verdict"] == "partly_supported", r["headline"]
+
+
+def test_gemini_path_parses_claims(monkeypatch):
+    import httpx, json as _json
+    import app.parser as Pm
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setattr(Pm, "CACHE_FILE", Pm.Path("/tmp/cc-gem-cache.json"))
+    Pm.CACHE_FILE.unlink(missing_ok=True)
+    Pm._state["llm_down_until"] = 0
+    Pm._gemini["model"] = None
+    calls = []
+    answer = [{"clause": "Chennai recorded 1,252 road deaths in 2019", "place": "Chennai", "metric": "killed",
+               "year": 2019, "compare_year": None, "direction": "none", "claimed_number": 1252}]
+
+    def fake_post(url, **kw):
+        calls.append(url)
+        if "gemini-flash-latest" in url:
+            return httpx.Response(404, request=httpx.Request("POST", url))
+        body = {"candidates": [{"content": {"parts": [{"text": _json.dumps(answer)}]}}]}
+        return httpx.Response(200, json=body, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    claims, used, net = Pm.parse_claims("Chennai recorded 1,252 road deaths in 2019")
+    assert used == "llm" and net["provider"] == "gemini" and check(claims[0])["verdict"] == "supported"
+    assert len(calls) == 2 and Pm._gemini["model"] == "gemini-3.8-flash"   # fell back past the 404, then remembered
+    Pm._state["llm_down_until"] = 0

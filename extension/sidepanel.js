@@ -32,7 +32,8 @@ function kb(n) { return n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`; }
 function netLine(data) {
   const n = data.network || {};
   const used = (n.bytes_sent || 0) + (n.bytes_received || 0);
-  const how = { rules: "rules parser on this laptop", cache: "cached AI parse", llm: "AI parser" }[data.parser] || data.parser;
+  const ai = n.provider === "gemini" ? "AI parser (Gemini)" : n.provider === "anthropic" ? "AI parser (Claude)" : "AI parser";
+  const how = { rules: "rules parser on this laptop", cache: "cached AI parse", llm: ai }[data.parser] || data.parser;
   // What the internet-dependent parts would cost on 2G (~35 kbps), shown so the trade-off is visible.
   const TWO_G = 35000 / 8;  // bytes per second
   const aiBytes = used || (data._textBytes || 0) + 1600;
