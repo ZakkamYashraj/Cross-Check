@@ -11,7 +11,7 @@ def _pick_source(by_source: dict, years: list[int]):
     ok = [(s, d) for s, d in by_source.items() if all(y in d for y in years)]
     if not ok:
         return None, None
-    ok.sort(key=lambda sd: len(sd[1]), reverse=True)
+    ok.sort(key=lambda sd: (_priority(sd[0]), -len(sd[1])))  # first-published MoRTH figures first
     return ok[0]
 
 
@@ -292,7 +292,7 @@ def _grade_count(claimed, val, qualifier):
         return "not_supported"
     if qualifier == "at_most":
         if val <= claimed * 1.001:
-            return "supported" if val >= claimed * 0.85 else "partly_supported"
+            return "supported" if val >= claimed * 0.95 else "partly_supported"
         return "not_supported"
     gap = abs(claimed - val)
     if gap <= _tolerance(claimed, val):
@@ -385,6 +385,9 @@ def check(claim: dict) -> dict:
         else:
             v, h = "not_supported", f"Not supported: {label} actually went {'up' if b > a else 'down'} ({change:+.1f}%)"
         cav = _cross_source(by_source, src, [y0, year])
+        if re.search(r"\b(?:due to|because of|caused by|thanks to|after the|owing to|as a result of)\b",
+                     str(claim.get("clause") or "").lower()):
+            cav = ["Cross-Check checked the numbers only, not the reason given for the change."] + cav
         return _result(v, h, claim, numbers=nums, source=src, quotable=text, caveats=cav)
 
     if claim.get("ranking") and not claimed and not claim.get("claimed_range"):
@@ -515,7 +518,10 @@ def _cross_source(by_source, chosen, years):
         if key in seen_vals:
             continue  # same alternative figure from another table: say it once
         seen_vals.add(key)
-        if s.startswith("MoRTH 2023") and chosen.startswith("MoRTH"):
+        if s.startswith("MoRTH (earlier") and chosen.startswith("MoRTH 2023"):
+            notes.append("MoRTH first published " + ", ".join(f"{_n(d[y])} ({y})" for y in years)
+                         + "; its 2023 report revised these.")
+        elif s.startswith("MoRTH 2023") and chosen.startswith("MoRTH"):
             notes.append("MoRTH's 2023 report later revised this to " + ", ".join(f"{_n(d[y])} ({y})" for y in years) + ".")
         else:
             notes.append(f"{_src(s)} gives " + ", ".join(f"{_n(d[y])} ({y})" for y in years)

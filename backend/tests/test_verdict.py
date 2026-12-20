@@ -465,3 +465,20 @@ def test_duplicate_alternative_figures_said_once():
     r = P("Delhi recorded 5,349 road accidents in 2019, according to NCRB data on cities.")[0]
     vals = [c for c in r["caveats"] if "5,610" in c]
     assert len(vals) <= 1, r["caveats"]
+
+
+def test_trend_uses_first_published_figures_and_flags_causes():
+    r = P("Road accidents in Tamil Nadu fell by 10% in 2020")[0]
+    assert [n["value"] for n in r["numbers"]] == [57228, 45484], r["numbers"]
+    assert not any("two agencies" in c for c in r["caveats"])
+    r = P("Road deaths in Tamil Nadu dropped in 2020 due to lockdown")[0]
+    assert any("not the reason" in c for c in r["caveats"])
+
+
+def test_nearly_is_tight():
+    assert P("Nearly 12,000 people were killed in road accidents in Tamil Nadu in 2019")[0]["verdict"] != "supported"
+
+
+def test_locality_trend_is_not_covered_not_silent():
+    r = P("Accidents on Anna Salai rose sharply last year", "Chennai")
+    assert r and r[0]["verdict"] == "not_covered"

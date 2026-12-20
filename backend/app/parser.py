@@ -78,7 +78,7 @@ SYSTEM = (
 
 def _strip_titles(text: str) -> str:
     """Drop quoted titles like 'Accidental Deaths and Suicides in India 2019'."""
-    return re.sub(r"[‘“\"'][^’”\"']{8,}[’”\"']", " ", text)
+    return re.sub(r"\s{2,}", " ", re.sub(r"[‘“\"'][^’”\"']{8,}[’”\"']", " ", text))
 
 
 PUBLICATIONS = r"times of india|hindustan times|indian express|the hindu|deccan chronicle|dt next|india today|news18|ndtv|the new indian express|press trust of india|pti"
@@ -332,7 +332,8 @@ def _heuristic(text: str) -> list[dict]:
         # keep only clauses that actually say something checkable
         checkable = (c["claimed_number"] or c["claimed_percent"] or c["dimension"] or c["claimed_rate"]
                      or c["claimed_range"] or (c["ranking"] and c["place"])
-                     or (c["place"] and c["direction"] != "none"))
+                     or (c["place"] and c["direction"] != "none")
+                     or (c["unknown_place"] and (c["direction"] != "none" or c["relative_year"] or c["metric"])))
         key = (c["place"], c["metric"], c["year"], c["claimed_number"], c["claimed_percent"], c["category"])
         if checkable and key not in seen:
             seen.add(key)
