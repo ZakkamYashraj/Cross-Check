@@ -18,11 +18,49 @@ METRIC_WORDS = {
 UP = ["rose", "rise", "risen", "increase", "went up", "up by", "jump", "surge", "spike", "higher", "grew"]
 DOWN = ["fell", "fall", "drop", "decline", "decrease", "went down", "down by", "lower", "reduc", "fewer"]
 
+# (regex, dimension, category) - first match wins, so specific phrases come first.
+CATEGORY_PATTERNS = [
+    (r"pedestrian crossing|zebra crossing", "place", "At pedestrian crossing"),
+    (r"near (?:a |the )?(?:school|college)", "place", "Near school / college"),
+    (r"near (?:a |the )?homes?|residential", "place", "Near homes"),
+    (r"near (?:a |the )?(?:religious|temple|mosque|church)", "place", "Near religious place"),
+    (r"t[- ]junction", "junction", "T-Junction"),
+    (r"y[- ]junction", "junction", "Y-Junction"),
+    (r"four[- ]arm", "junction", "Four arm Junction"),
+    (r"round ?about", "junction", "Round about Junction"),
+    (r"staggered", "junction", "Staggered Junction"),
+    (r"over-?speed|speeding", "violation", "Over-speeding"),
+    (r"drunk|drink|alcohol", "violation", "Drunk driving / drugs"),
+    (r"wrong side", "violation", "Driving on wrong side"),
+    (r"red[- ]light", "violation", "Jumping red light"),
+    (r"mobile phone|using (?:a )?phone", "violation", "Using mobile phone"),
+    (r"\brain|\brainy", "weather", "Rainy"),
+    (r"\bfog|\bmist", "weather", "Foggy / misty"),
+    (r"traffic light|traffic signal", "traffic_control", "Traffic light"),
+    (r"uncontrolled", "traffic_control", "Uncontrolled"),
+    (r"pedestrian", "road_user", "Pedestrian"),
+    (r"two[- ]?wheeler|motorcycl|\bbikes?\b|scooter", "road_user", "Two-wheeler"),
+    (r"cyclist|bicycle", "road_user", "Bicycle"),
+    (r"auto[- ]?rickshaw", "road_user", "Auto-rickshaw"),
+    (r"truck|lorry", "road_user", "Truck or lorry"),
+    (r"\bbus(?:es)?\b", "road_user", "Bus"),
+    (r"\bcars?\b|\btaxi", "road_user", "Car, taxi, van or LMV"),
+]
+SUPERLATIVES = ["most", "majority", "largest", "biggest", "highest share", "leading", "top cause", "main cause", "chief"]
+
 SYSTEM = (
     "You extract every checkable road-accident claim from news text into a JSON ARRAY. "
     "Each item has keys: clause (the exact words of that claim), place (string or null), "
     "metric (accidents|killed|injured|null), year (int or null), compare_year (int or null), "
-    "direction (increase|decrease|none), claimed_number (number or null). "
+    "direction (increase|decrease|none), claimed_number (number or null), "
+    "claimed_percent (number or null: the % figure in the claim), superlative (true if it says most/majority/leading), "
+    "dimension and category when the claim is about a share of a breakdown, else null. "
+    "Dimensions and categories: road_user (Pedestrian, Two-wheeler, Bicycle, Auto-rickshaw, Truck or lorry, Bus, Car, taxi, van or LMV), "
+    "violation (Over-speeding, Drunk driving / drugs, Driving on wrong side, Jumping red light, Using mobile phone), "
+    "weather (Rainy, Foggy / misty), traffic_control (Traffic light, Uncontrolled), "
+    "junction (T-Junction, Y-Junction, Four arm Junction, Round about Junction, Staggered Junction), "
+    "place (Near school / college, Near homes, At pedestrian crossing, Near religious place). "
+    "A claimed_number is a count, never a percentage. "
     "Ignore names of reports and publications. Carry the year and metric from earlier in the "
     "text to later claims that omit them. Percentages are not claimed_number. "
     "Use ONLY place names from the provided list. Never invent numbers. Output ONLY the JSON array."
@@ -87,13 +125,31 @@ def _heuristic_one(text: str) -> dict:
         if n >= 20:
             number = n
             break
+    pct = re.search(r"(\d+(?:\.\d+)?)\s*(?:per\s*cent|percent|%)", t)
+    claimed_percent = float(pct.group(1)) if pct else None
+    dimension = category = None
+    for pattern, dim, cat in CATEGORY_PATTERNS:
+        if re.search(pattern, t):
+            dimension, category = dim, cat
+            break
+    superlative = any(w in t for w in SUPERLATIVES)
     year = compare = None
     if len(years) >= 2:
         compare, year = sorted(years)[:2]
     elif len(years) == 1:
         year = years[0]
     return dict(clause=text, place=place, metric=metric, year=year, compare_year=compare,
-                direction=direction, claimed_number=number)
+                direction=direction, claimed_number=number, claimed_percent=claimed_percent,
+                dimension=dimension, category=category, superlative=superlative,
+                parent_hint=_parent_hint(t))
+
+
+def _parent_hint(t: str):
+    if re.search(r"\bcities\b", t):
+        return "All 53 cities"
+    if re.search(r"\bindia\b|\bcountry\b|\bnation", t):
+        return "All India"
+    return None
 
 
 def _heuristic(text: str) -> list[dict]:
@@ -107,7 +163,7 @@ def _heuristic(text: str) -> list[dict]:
         ctx_year = c["year"] or ctx_year
         ctx_metric = c["metric"] or ctx_metric
         # keep only clauses that actually say something checkable
-        if c["place"] or c["claimed_number"] or c["direction"] != "none":
+        if c["place"] or c["claimed_number"] or c["direction"] != "none" or c["dimension"] or c["claimed_percent"]:
             claims.append(c)
     return claims
 
@@ -128,8 +184,14 @@ def _llm(text: str) -> list[dict] | None:
         )
         raw = msg.content[0].text
         data = json.loads(raw[raw.index("["): raw.rindex("]") + 1])
-        keys = ("clause", "place", "metric", "year", "compare_year", "direction", "claimed_number")
-        return [{k: c.get(k) for k in keys} | {"direction": c.get("direction") or "none"} for c in data]
+        keys = ("clause", "place", "metric", "year", "compare_year", "direction", "claimed_number",
+                "claimed_percent", "superlative", "dimension", "category")
+        out = []
+        for c in data:
+            item = {k: c.get(k) for k in keys} | {"direction": c.get("direction") or "none"}
+            item["parent_hint"] = _parent_hint(str(item.get("clause") or "").lower())
+            out.append(item)
+        return out
     except Exception:
         return None
 

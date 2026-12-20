@@ -1,5 +1,5 @@
 """Deterministic fact-check. All numbers come from the tables, never from an LLM."""
-from .data import latest_year, lookup, normalise_place
+from .data import latest_year, load_breakdown, lookup, normalise_place
 
 METRIC_LABEL = {"accidents": "road accidents", "killed": "road deaths", "injured": "people injured"}
 
@@ -23,7 +23,115 @@ def _result(verdict, headline, claim, **kw):
             "quotable": kw.get("quotable"), "caveats": kw.get("caveats", [])}
 
 
+DIM_LABEL = {
+    "road_user": "road user", "violation": "traffic violation", "weather": "weather",
+    "traffic_control": "traffic control", "junction": "junction type", "place": "location",
+    "cause": "cause",
+}
+
+
+def _share_tolerance(claimed: float):
+    return 0.6, 2.0  # percentage points: 'supported' within rounding, 'partly' within 2 points
+
+
+def _grade(claimed, actual, claim, headline_ok, numbers, source, quotable, caveats):
+    gap = abs(claimed - actual)
+    ok, near = _share_tolerance(claimed)
+    if gap <= ok:
+        v, h = "supported", f"Supported: {headline_ok} is {actual:.1f}% (claim: {claimed:g}%)"
+    elif gap <= near:
+        v, h = "partly_supported", f"Close: {headline_ok} is {actual:.1f}%, claim says {claimed:g}%"
+    else:
+        v, h = "not_supported", f"Not supported: {headline_ok} is {actual:.1f}%, claim says {claimed:g}%"
+    return _result(v, h, claim, numbers=numbers, source=source, quotable=quotable, caveats=caveats)
+
+
+def check_share(claim: dict) -> dict:
+    """Claims about a share: '30% of deaths were pedestrians', 'Chennai is 10.2% of city accidents'."""
+    place = normalise_place(claim.get("place"))
+    dim, cat = claim.get("dimension"), claim.get("category")
+    metric = claim.get("metric")
+    year = claim.get("year")
+    pct = claim.get("claimed_percent")
+    claim = {**claim, "place": place}
+
+    # ---- A. share of a breakdown (by cause, road user, junction...) -------------------------
+    if dim:
+        bd = load_breakdown()
+        place = place or "All India"
+        sub = bd[(bd.place == place) & (bd.dimension == dim)]
+        if sub.empty and dim == "cause":
+            return _result("not_covered", f"No breakdown by {DIM_LABEL.get(dim, dim)} for {place}.", claim)
+        if sub.empty:
+            where = "cities" if dim == "junction" else "states, UTs and cities"
+            return _result("not_covered", f"No breakdown by {DIM_LABEL.get(dim, dim)} for {place} in our data.",
+                           claim, caveats=[f"This breakdown exists for {where} only."])
+        if metric not in ("accidents", "killed"):
+            metric = "killed" if sub["accidents"].isna().all() else "accidents"
+        if sub[metric].isna().all():
+            metric = "killed" if metric == "accidents" else "accidents"
+        yrs = sorted(sub.year.unique())
+        year = year if year in yrs else (None if year else yrs[-1])
+        if year is None:
+            return _result("not_covered", f"No {DIM_LABEL[dim]} breakdown for {place} in the year asked.", claim,
+                           caveats=[f"Years available: {[int(y) for y in yrs]}"])
+        sub = sub[sub.year == year]
+        src = sub.source.iloc[0]
+        totals = sub.groupby("category")[metric].sum().sort_values(ascending=False)
+        total = float(totals.sum())
+        if total == 0 or cat not in totals.index:
+            return _result("not_covered", f"No {cat} figures for {place}, {year}.", claim)
+        val = float(totals[cat])
+        share = val / total * 100
+        what = "deaths" if metric == "killed" else "accidents"
+        rank = list(totals.index).index(cat) + 1
+        top = ", ".join(f"{k} {v / total * 100:.1f}%" for k, v in totals.head(3).items())
+        nums = [{"year": f"{cat} ({year})", "value": int(val)}, {"year": "All categories", "value": int(total)}]
+        quote = f"In {place}, {cat.lower()} accounted for {share:.1f}% of road {what} in {year} ({int(val):,} of {int(total):,}; {src})."
+        cav = [f"Largest categories: {top}."]
+        if dim == "place":
+            cav.append("'Other' covers most deaths, so place-based shares are small by construction.")
+        head = f"{cat}: {share:.1f}% of {what} in {place}, {year}"
+        if pct is not None:
+            return _grade(pct, share, claim, head.split(":")[0] + f" share of {what}", nums, src, quote, cav)
+        if claim.get("superlative"):
+            if rank == 1:
+                v, h = "supported", f"Supported: {cat} is the largest category ({share:.1f}% of {what})"
+            else:
+                lead = totals.index[0]
+                v, h = "not_supported", f"Not supported: {cat} ranks #{rank} ({share:.1f}%); {lead} leads"
+            return _result(v, h, claim, numbers=nums, source=src, quotable=quote, caveats=cav)
+        return _result("info", head, claim, numbers=nums, source=src, quotable=quote, caveats=cav)
+
+    # ---- B. a place's share of a bigger total ('Chennai is 10.2% of city accidents') --------
+    parent = claim.get("parent_hint")
+    if not place or not parent:
+        return _result("not_covered", "A percentage was claimed but not what it is a share of.", claim,
+                       caveats=["Say what the percentage is of (for example 'of all road accidents in India')."])
+    if metric not in METRIC_LABEL:
+        return _result("not_covered", "Could not tell what is being counted (accidents, deaths or injuries).", claim)
+    mine, big = lookup(place, metric), lookup(parent, metric)
+    cands = []
+    for src, d in mine.items():
+        base = src.replace(" (city)", "").replace(" (state)", "").replace(" (union territory)", "")
+        for src2, d2 in big.items():
+            if src2.startswith(base) or src == src2:
+                for y in d:
+                    if y in d2 and (year is None or y == year):
+                        cands.append((y, src, d[y], d2[y]))
+    if not cands:
+        return _result("not_covered", f"No source gives both {place} and {parent} for this measure/year.", claim)
+    y, src, a, b = sorted(cands, reverse=True)[0]
+    share = a / b * 100
+    label = METRIC_LABEL[metric]
+    nums = [{"year": f"{place} ({y})", "value": int(a)}, {"year": f"{parent} ({y})", "value": int(b)}]
+    quote = f"{place} had {int(a):,} of {int(b):,} {label} in {parent} in {y}, a {share:.1f}% share ({src})."
+    return _grade(pct, share, claim, f"{place}'s share of {label}", nums, src, quote, [])
+
+
 def check(claim: dict) -> dict:
+    if claim.get("dimension") or claim.get("claimed_percent") is not None:
+        return check_share(claim)
     place = normalise_place(claim.get("place"))
     metric = claim.get("metric")
     year, cmp_year = claim.get("year"), claim.get("compare_year")

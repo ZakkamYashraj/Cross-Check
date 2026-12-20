@@ -109,3 +109,46 @@ def lookup(place: str, metric: str) -> dict[str, dict[int, float]]:
     for src, g in sub.groupby("source"):
         out[src] = {int(y): float(v) for y, v in zip(g.year, g.value)}
     return out
+
+
+# --------------------------------------------------------------------------
+# Breakdown tables: how a place's accidents / deaths split by cause, road user...
+# --------------------------------------------------------------------------
+@lru_cache(maxsize=1)
+def load_breakdown() -> pd.DataFrame:
+    """Rows: place, year, dimension, category, accidents, killed, source."""
+    parts = []
+
+    def add(df, place_col, dim, cat_col, acc, kil, source, drop=("Total",)):
+        d = df[~df[cat_col].isin(drop)]
+        out = pd.DataFrame({
+            "place": d[place_col].str.strip(),
+            "year": d["year"] if "year" in d else 2019,
+            "dimension": dim,
+            "category": d[cat_col].str.strip(),
+            "accidents": d[acc] if acc else float("nan"),
+            "killed": d[kil] if kil else float("nan"),
+            "source": source,
+        })
+        parts.append(out)
+
+    ru = pd.read_csv(DATA_DIR / "india_states_by_road_user_2019.csv")
+    add(ru, "state", "road_user", "road_user", "accidents", "killed", "MoRTH 2019 (by road user)")
+    vi = pd.read_csv(DATA_DIR / "india_states_by_violation_2019.csv")
+    add(vi, "state", "violation", "violation", "accidents", "killed", "MoRTH 2019 (by violation)")
+    we = pd.read_csv(DATA_DIR / "india_states_by_weather_2019.csv")
+    add(we, "state", "weather", "weather", "accidents", "killed", "MoRTH 2019 (by weather)")
+    tc = pd.read_csv(DATA_DIR / "india_states_by_traffic_control_2019.csv")
+    add(tc, "state", "traffic_control", "traffic_control", "accidents", "killed", "MoRTH 2019 (by traffic control)")
+    ju = pd.read_csv(DATA_DIR / "india_cities_by_junction_2019.csv")
+    ju["year"] = 2019
+    add(ju, "city", "junction", "junction_type", "accidents", "killed", "MoRTH 2019 (cities, by junction type)")
+    dp = pd.read_csv(DATA_DIR / "india_states_cities_deaths_by_place_2017_2019.csv")
+    add(dp, "name", "place", "place", None, "died", "NCRB 2017-2019 (deaths by place)")
+    ca = pd.read_csv(DATA_DIR / "india_by_cause_2017_2019.csv")
+    ca["place"] = "All India"
+    add(ca, "place", "cause", "cause", "cases", "died", "NCRB 2017-2019 (by cause, all India)")
+
+    df = pd.concat(parts, ignore_index=True)
+    df["year"] = df["year"].astype(int)
+    return df

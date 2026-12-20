@@ -40,3 +40,21 @@ def test_paragraph_is_split_and_title_ignored():
     assert results["Delhi"]["verdict"] == "supported"
     assert results["Bengaluru"]["verdict"] == "supported"
     assert all(c["metric"] == "accidents" for c in claims)
+
+
+def test_percentage_of_cities_is_checked():
+    claims = _heuristic(ARTICLE)
+    chennai = [c for c in claims if c["place"] == "Chennai"][0]
+    r = check(chennai)
+    assert r["verdict"] == "supported"  # 6,871 / 67,228 = 10.2%
+    assert "10.2%" in r["headline"]
+
+
+def test_breakdown_share_and_superlative():
+    r = check(_heuristic_one("Over-speeding caused 71 per cent of road accidents in India in 2019"))
+    assert r["verdict"] in {"supported", "partly_supported", "not_supported"}
+    assert r["numbers"][0]["year"].startswith("Over-speeding")
+    r2 = check(_heuristic_one("Over-speeding is the leading cause of accidents in India in 2019"))
+    assert r2["verdict"] == "supported"
+    r3 = check(_heuristic_one("Most road accident deaths in Tamil Nadu in 2019 were drunk driving"))
+    assert r3["verdict"] == "not_supported"
