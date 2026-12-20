@@ -255,8 +255,11 @@ def test_year_range_phone_and_rupees_ignored():
 def test_no_cherry_picking_sources():
     r = P("India recorded 4,65,000 road accidents in 2019.")[0]
     assert r["verdict"] != "supported"
-    r = P("Tamil Nadu recorded 57,228 road accidents in 2019.")[0]
-    assert r["verdict"] == "partly_supported" and "Depends on the source" in r["headline"]
+    r = P("Tamil Nadu recorded 57,228 road accidents in 2019.")[0]   # the figure MoRTH first published
+    assert r["verdict"] == "supported" and any("revised" in c for c in r["caveats"])
+    r = P("Tamil Nadu recorded 62,685 road accidents in 2019.")[0]   # the 2023-report revision
+    assert r["verdict"] == "partly_supported" and "revised figure" in r["headline"]
+    assert P("India recorded 4,49,002 road accidents in 2019.")[0]["verdict"] == "supported"
 
 
 def test_wrong_year_figure_is_flagged():
@@ -323,3 +326,70 @@ def test_speak_survives_bad_input():
     res = TestClient(app).post("/speak", json={"result": {"headline": 123, "quotable": "line\nbreak தமிழ்", "caveats": [1]},
                                                "mode": "low_bandwidth"})
     assert res.status_code == 204 and "\n" not in res.headers["X-Script"]
+
+
+
+# ---- Findings from the second red-team round ---------------------------------------------
+
+def test_compared_to_year_is_used():
+    r = P("Tamil Nadu accidents increased by 35% in 2023 compared to 2020")[0]
+    assert [n["year"] for n in r["numbers"]] == [2020, 2023] and r["verdict"] == "supported", r["headline"]
+    assert [n["year"] for n in P("Chennai road deaths fell in 2019 compared to 2017")[0]["numbers"]] == [2017, 2019]
+
+
+def test_over_means_over():
+    assert P("Chennai had over 7000 accidents in 2019")[0]["verdict"] == "not_supported"
+    assert P("Chennai had over 6,000 accidents in 2019")[0]["verdict"] == "supported"
+
+
+def test_each_figure_gets_its_own_year():
+    rs = P("Tamil Nadu recorded 10,525 deaths in 2019, down from 12,216 in 2018.")
+    assert [r["verdict"] for r in rs] == ["supported", "supported"], [r["headline"] for r in rs]
+
+
+def test_ranges():
+    assert P("Tamil Nadu saw between 55,000 and 60,000 road accidents in 2019")[0]["verdict"] == "supported"
+    assert P("India saw between 4,60,000 and 4,70,000 road accidents in 2019")[0]["verdict"] == "not_supported"
+
+
+def test_neighbourhoods_and_roads_not_checked_against_city():
+    for t in ["In Velachery, 45 people died in road accidents in 2019.",
+              "On OMR, 120 people were killed in 2019.",
+              "Tambaram police said 30 people died in 2019."]:
+        assert P(t, "Chennai")[0]["verdict"] == "not_covered", t
+    assert P("Chennai Police said 1,252 people died in road accidents in 2019.")[0]["verdict"] == "supported"
+
+
+def test_words_ending_in_rs_are_not_rupees():
+    assert P("Police told reporters 1,252 people died in Chennai in 2019.")[0]["verdict"] == "supported"
+
+
+def test_landline_and_order_numbers_ignored():
+    assert P("Helpline: 044-23452345. G.O. No. 1234 was issued.", "Chennai") == []
+
+
+def test_huge_numbers_are_fast_and_safe():
+    import time
+    t0 = time.time()
+    P("Chennai recorded " + "9" * 5000 + " road deaths in 2019.")
+    P("1.5e400 lakh people died in India in 2019")
+    assert time.time() - t0 < 2
+
+
+def test_rankings():
+    assert P("Chennai recorded the most road accidents among Indian cities in 2019")[0]["verdict"] == "supported"
+    r = P("Coimbatore recorded the highest number of road accidents among cities in 2019")[0]
+    assert r["verdict"] == "not_supported" and "Chennai" in r["headline"]
+
+
+def test_indian_number_format_and_citation():
+    r = P("India recorded 1.51 lakh road deaths in 2019.")[0]
+    assert "1,51,113" in r["quotable"] and r["citation"] == "MoRTH, Road Accidents in India 2019"
+
+
+def test_speak_missing_fields_do_not_crash():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    c = TestClient(app)
+    assert c.post("/speak", json={"result": {}, "mode": "low_bandwidth"}).status_code == 204
+    assert c.post("/speak", json={"result": {"headline": "x", "caveats": 5}, "mode": "low_bandwidth"}).status_code == 204

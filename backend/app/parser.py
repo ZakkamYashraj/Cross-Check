@@ -11,7 +11,7 @@ import re
 import time
 from pathlib import Path
 
-from .data import ALIASES, known_places
+from .data import ALIASES, known_places, normalise_place
 
 METRIC_WORDS = {
     "killed": ["death", "died", "dead", "killed", "fatal", "fatalit", "toll", "lives"],
@@ -94,12 +94,20 @@ def _normalise_numbers(text: str) -> str:
     """'1.51 lakh' -> '1,51,000', '2 crore' -> '2,00,00,000', '1.2 thousand' -> '1,200';
     '2019-20' -> '2019'; drop Rs amounts and phone numbers so they are never read as claims."""
     def lakh(m):
-        n = round(float(m.group(1)) * {"lakh": 1e5, "lakhs": 1e5, "crore": 1e7, "crores": 1e7,
-                                         "thousand": 1e3, "million": 1e6}[m.group(2).lower()])
-        return f"{n:,}"
-    text = re.sub(r"(?:rs\.?|inr|₹)\s*[\d,]+(?:\.\d+)?(?:\s*(?:lakh|crore)s?)?", " ", text, flags=re.I)
+        try:
+            n = round(float(m.group(1)) * {"lakh": 1e5, "lakhs": 1e5, "crore": 1e7, "crores": 1e7,
+                                             "thousand": 1e3, "million": 1e6}[m.group(2).lower()])
+        except (OverflowError, ValueError):
+            return " "
+        return f"{n:,}" if n < 10 ** 12 else " "
+    text = re.sub(r"\d{13,}", " ", text)  # absurdly long numbers: never a real figure, and slow to parse
+    text = re.sub(r"(?:\brs\.?|\binr\b|₹)\s*[\d,]+(?:\.\d+)?(?:\s*(?:lakh|crore)s?)?", " ", text, flags=re.I)
+    text = re.sub(r"\b0\d{2,4}[-\s]\d{6,8}\b", " ", text)                                   # landlines
+    text = re.sub(r"\b(?:helpline|toll[- ]free|call|dial|ph(?:one)?\.?|tel\.?)\s*(?:no\.?|number)?\s*:?\s*[\d-]{3,}",
+                  " ", text, flags=re.I)
+    text = re.sub(r"\b(?:G\.?\s?O\.?(?:\s*\(\w+\))?\s*(?:No\.?|Ms\.?)?|No\.|Ref\.?)\s*\d+", " ", text, flags=re.I)
     text = re.sub(r"\b\d+(?:\.\d+)?\s*(?:lakh|crore)s?\s+(?:rupees|compensation)", " ", text, flags=re.I)
-    text = re.sub(r"(\d+(?:\.\d+)?)\s*(lakhs?|crores?|thousand|million)\b", lakh, text, flags=re.I)
+    text = re.sub(r"(\d{1,9}(?:\.\d{1,4})?)\s*(lakhs?|crores?|thousand|million)\b", lakh, text, flags=re.I)
     text = re.sub(r"\b(?:\+91[\s-]?)?[6-9]\d{9}\b", " ", text)          # phone numbers
     text = re.sub(r"\b(19[89]\d|20[0-3]\d)\s*[-–/]\s*(\d{2})\b", r"\1", text)  # 2019-20 -> 2019
     text = re.sub(r"\b(?:section|sec\.?)\s+\d+\w*", " ", text, flags=re.I)
@@ -111,13 +119,20 @@ def _unknown_place(text: str, known: str | None):
     if known:
         return None
     clean = re.sub(PUBLICATIONS, " ", text, flags=re.I)
-    m = re.search(r"\b(?:in|on|at|near|along|from)\s+((?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+){0,2})", clean)
+    m = re.search(r"\b(?:[Ii]n|[Oo]n|[Aa]t|[Nn]ear|[Aa]long|[Ff]rom)\s+(?:neighbouring\s+|nearby\s+)?"
+                  r"((?:[A-Z][A-Za-z]{1,30})(?:\s+[A-Z][A-Za-z]{1,30}){0,2})", clean)
+    if not m:
+        m = re.search(r"\b([A-Z][A-Za-z]{2,30}(?:\s+[A-Z][A-Za-z]{2,30})?)\s+(?:district|taluk|zone|police|flyover|"
+                      r"junction|bridge|high road|road|salai|nagar|bypass)\b", clean)
     if not m:
         m = re.match(r"\s*((?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+){0,2})\s+(?:saw|recorded|reported|had|registered|witnessed)\b", clean)
     if not m:
         return None
     words = [w for w in m.group(1).split() if w not in STOP_NAMES]
-    return " ".join(words) if words else None
+    name = " ".join(words)
+    if not name or normalise_place(name):
+        return None
+    return name
 
 
 def _split_clauses(text: str) -> list[str]:
@@ -126,7 +141,8 @@ def _split_clauses(text: str) -> list[str]:
     out = []
     for s in sentences:
         parts = re.split(r"\s+followed by\s+|;\s+|,?\s+while\s+|,?\s+and\s+(?=[A-Z])|"
-                         r",?\s+(?:compared (?:with|to)|as against|against|versus|vs\.?)\s+(?=[\d,]*\d)", s)
+                         r",?\s+(?:compared (?:with|to)|as against|against|versus|vs\.?|(?:down|up) from)\s+(?!(?:19[89]\d|20[0-3]\d)\b)(?=\d)|"
+                         r",?\s+and\s+(?=[\d,]{3,}\s+in\s+(?:19[89]\d|20[0-3]\d)\b)", s)
         for i, part in enumerate(parts):
             if part.strip():
                 out.append(("\u2063" if i else "") + part.strip())  # invisible mark: same sentence as previous
@@ -188,6 +204,8 @@ def _heuristic_one(text: str) -> dict:
     direction = "none"
     up = any(w in t for w in UP)
     down = any(w in t for w in DOWN)
+    up = up or bool(re.search(r"\bup\s+(?:by\s+)?\d", t))
+    down = down or bool(re.search(r"\bdown\s+(?:by\s+)?\d", t))
     if up != down:
         direction = "increase" if up else "decrease"
 
@@ -202,7 +220,7 @@ def _heuristic_one(text: str) -> dict:
             number = n
             break
     # rate claims ("81 accidents per lakh population", "18 deaths per 100 accidents")
-    rate = re.search(r"(\d+(?:\.\d+)?)\s*(?:\w+\s+){0,2}per\s+(lakh|1,00,000|100,000|100|thousand|1,000)\b", t)
+    rate = re.search(r"(\d{1,6}(?:\.\d{1,3})?)\s{0,3}(?:\w{1,20}\s{1,3}){0,2}per\s+(lakh|1,00,000|100,000|100|thousand|1,000)\b", t)
     claimed_rate = rate_kind = None
     if rate:
         claimed_rate = float(rate.group(1))
@@ -227,16 +245,37 @@ def _heuristic_one(text: str) -> dict:
             break
     superlative = any(w in t for w in SUPERLATIVES)
     year = compare = None
-    if len(years) >= 2:
-        compare, year = sorted(years)[:2]
-    elif len(years) == 1:
+    if direction != "none" and len(years) >= 2:
+        m_cmp = re.search(r"\b(?:compared (?:with|to)|from|since|over|than in|against)\s+(?:the\s+)?(?:year\s+)?(19[89]\d|20[0-3]\d)\b", t)
+        compare = int(m_cmp.group(1)) if m_cmp else min(years)
+        others = [y for y in years if y != compare]
+        year = max(others) if others else max(years)
+    elif len(years) >= 2 and number is not None:
+        # several years: use the one written closest to the claimed figure
+        npos = re.search(rf"{number:,}|{number}".replace(",", ",?"), t)
+        ypos = [(m.start(), int(m.group())) for m in re.finditer(r"\b(?:19[89]\d|20[0-3]\d)\b", t)]
+        year = min(ypos, key=lambda p: abs(p[0] - (npos.start() if npos else 0)))[1] if ypos else years[0]
+    elif years:
         year = years[0]
+    claimed_range = None
+    rng = re.search(r"\bbetween\s+([\d,]{2,})\s+and\s+([\d,]{2,})|\b([\d,]{3,})\s*(?:to|-|–)\s*([\d,]{3,})\b", t)
+    if rng:
+        lo, hi = [int(x.replace(",", "")) for x in (rng.group(1) or rng.group(3), rng.group(2) or rng.group(4))]
+        if lo < hi and not (1900 <= lo <= 2100 and 1900 <= hi <= 2100):
+            claimed_range = (lo, hi)
+            number = None
+    ranking = None
+    if re.search(r"\b(?:highest|most|maximum|largest|topped|tops|top|first|number one|no\.? ?1)\b", t) and \
+            re.search(r"\b(?:among|in the country|in india|of all|nationally|ranked|ranks|state|states|cities|city)\b", t):
+        ranking = "top"
+    elif re.search(r"\b(?:lowest|least|fewest|minimum)\b", t):
+        ranking = "bottom"
     return dict(clause=text, place=place, metric=metric, year=year, compare_year=compare,
                 direction=direction, claimed_number=number, claimed_percent=claimed_percent,
                 dimension=dimension, category=category, superlative=superlative,
                 parent_hint=_parent_hint(t), qualifier=qualifier, negated=negated,
                 claimed_rate=claimed_rate, rate_kind=rate_kind, relative_year=relative_year,
-                unknown_place=_unknown_place(text, place),
+                unknown_place=_unknown_place(text, place), claimed_range=claimed_range, ranking=ranking,
                 names_ncrb="ncrb" in t or "crime records" in t)
 
 
@@ -273,6 +312,7 @@ def _heuristic(text: str) -> list[dict]:
         ctx_metric = c["metric"] or ctx_metric
         # keep only clauses that actually say something checkable
         checkable = (c["claimed_number"] or c["claimed_percent"] or c["dimension"] or c["claimed_rate"]
+                     or c["claimed_range"] or (c["ranking"] and c["place"])
                      or (c["place"] and c["direction"] != "none"))
         key = (c["place"], c["metric"], c["year"], c["claimed_number"], c["claimed_percent"], c["category"])
         if checkable and key not in seen:
@@ -376,6 +416,7 @@ def parse_claims(text: str, default_place: str | None = None, mode: str = "auto"
     mode="auto"/"full":   cache first, then the LLM within LLM_TIMEOUT, else rules.
     """
     net = {"bytes_sent": 0, "bytes_received": 0, "ms": 0}
+    default_place = (normalise_place(default_place) or (default_place or "").strip() or None) if default_place else None
     if mode != "low_bandwidth" and text.strip():
         key = hashlib.sha1(text.strip().encode("utf-8")).hexdigest()
         cached = _cache_load().get(key)

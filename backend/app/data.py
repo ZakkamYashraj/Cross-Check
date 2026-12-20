@@ -28,6 +28,7 @@ ALIASES = {
     "greater chennai": "Chennai",
     "the country": "All India",
     "country's": "All India",
+    "indian roads": "All India",
     "53 cities": "All 53 cities",
     "53 major cities": "All 53 cities",
     "53 metropolitan cities": "All 53 cities",

@@ -73,8 +73,9 @@ class SpeakRequest(BaseModel):
 def speak(req: SpeakRequest):
     """MP3 from ElevenLabs. 204 + the script in a header means: use the browser's own voice instead."""
     r = req.result
-    clean = {k: (str(r[k]) if r.get(k) is not None else None) for k in ("verdict", "headline", "quotable", "source")}
-    clean["caveats"] = [str(c) for c in r.get("caveats") or [] if c is not None][:3]
+    clean = {k: str(r.get(k) or "") for k in ("verdict", "headline", "quotable", "source")}
+    cav = r.get("caveats")
+    clean["caveats"] = [str(c) for c in cav if c is not None][:3] if isinstance(cav, list) else []
     text = spoken_text(clean)
     audio = None if req.mode == "low_bandwidth" else synthesize(text)
     if audio:
