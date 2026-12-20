@@ -66,7 +66,19 @@ Six findings a Chennai journalist could use, computed from the dataset: [`docs/i
 See [`docs/twist-and-format.md`](docs/twist-and-format.md).
 
 ## Limitations
-India publishes counts, not individual crashes, so claims about specific roads, areas or recent months cannot be verified. Some years differ between sources; the tool shows both.
+- **Counts, not crashes.** India publishes aggregated tables, so claims about a street, suburb or road (Anna Salai, OMR, Velachery) are answered "not covered", never with the city total.
+- **Old city data.** City figures stop at 2019; state accident totals reach 2023. "Last year" claims are explained, not guessed.
+- **Two agencies disagree.** MoRTH and NCRB count differently, and MoRTH revised 2019-20 in its 2023 report. Cross-Check uses the figure first published as the main source and shows the others.
+- **Breakdowns stop at state level.** Cause, violation, weather and road-user tables exist for states and India only; Chennai claims on those get Tamil Nadu context, clearly labelled.
+- **Not checked yet:** comparisons between two places ("Delhi had more deaths than Chennai"), "deaths per 100 accidents" rates, time-of-day claims, and trends that state both endpoints ("fell to 1,100 from 1,260").
+- **Official counts are a floor.** Survey-based estimates put road deaths well above the official figures, so a "supported" verdict means "matches the official record", not "the true number".
+
+## Next steps
+1. **No Python server:** bundle the tables (about 300 KB compressed) and the verdict code inside the extension, so it installs in one click and works fully offline.
+2. **On-device AI parser:** use Chrome's built-in model (Gemini Nano, Prompt API) as an offline replacement for the cloud LLM, keeping the rules parser as the fallback.
+3. **Newer and finer data:** add data.gov.in releases for 2021 onwards and push for district-level iRAD/eDAR aggregates, so locality claims stop being "not covered".
+4. **More claim types:** two-place comparisons, per-100 fatality rates and time-of-day shares, all computable from tables we already have.
+5. **Newsroom output:** Tamil and Telugu read-outs, ClaimReview/JSON export for a newsroom CMS, and an Edge/Firefox build.
 
 ## Team
 Zakkam Yashraj ([@ZakkamYashraj](https://github.com/ZakkamYashraj)) - solo.
