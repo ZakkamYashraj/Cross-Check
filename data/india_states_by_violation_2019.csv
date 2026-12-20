@@ -1,0 +1,223 @@
+state,year,violation,accidents,killed,grievously_injured,minor_injured,injured
+Andhra Pradesh,2019,Over-speeding,15382,5530,4806,12038,16844
+Andhra Pradesh,2019,Drunk driving / drugs,127,43,48,96,144
+Andhra Pradesh,2019,Driving on wrong side,509,155,277,361,638
+Andhra Pradesh,2019,Jumping red light,37,22,11,13,24
+Andhra Pradesh,2019,Using mobile phone,96,29,26,108,134
+Andhra Pradesh,2019,Other,5841,2205,1122,5713,6835
+Arunachal Pradesh,2019,Over-speeding,76,41,50,39,89
+Arunachal Pradesh,2019,Drunk driving / drugs,46,27,34,36,70
+Arunachal Pradesh,2019,Driving on wrong side,57,28,42,35,77
+Arunachal Pradesh,2019,Jumping red light,0,0,0,0,0
+Arunachal Pradesh,2019,Using mobile phone,43,23,36,31,67
+Arunachal Pradesh,2019,Other,15,8,4,2,6
+Assam,2019,Over-speeding,6322,2426,5225,800,6025
+Assam,2019,Drunk driving / drugs,279,74,273,33,306
+Assam,2019,Driving on wrong side,929,363,528,97,625
+Assam,2019,Jumping red light,136,29,110,18,128
+Assam,2019,Using mobile phone,99,40,69,30,99
+Assam,2019,Other,585,276,249,41,290
+Bihar,2019,Over-speeding,5130,3815,3684,163,3847
+Bihar,2019,Drunk driving / drugs,0,0,0,0,0
+Bihar,2019,Driving on wrong side,1465,1034,1029,57,1086
+Bihar,2019,Jumping red light,0,0,0,0,0
+Bihar,2019,Using mobile phone,182,149,125,5,130
+Bihar,2019,Other,3230,2207,2034,109,2143
+Chhattisgarh,2019,Over-speeding,12139,4440,2131,9501,11632
+Chhattisgarh,2019,Drunk driving / drugs,134,34,51,61,112
+Chhattisgarh,2019,Driving on wrong side,760,197,287,499,786
+Chhattisgarh,2019,Jumping red light,22,2,4,14,18
+Chhattisgarh,2019,Using mobile phone,24,9,5,5,10
+Chhattisgarh,2019,Other,820,321,73,459,532
+Goa,2019,Over-speeding,2979,233,211,1017,1228
+Goa,2019,Drunk driving / drugs,6,1,0,0,0
+Goa,2019,Driving on wrong side,100,19,37,85,122
+Goa,2019,Jumping red light,0,0,0,0,0
+Goa,2019,Using mobile phone,0,0,0,0,0
+Goa,2019,Other,355,44,17,81,98
+Gujarat,2019,Over-speeding,14464,6343,7894,5504,13398
+Gujarat,2019,Drunk driving / drugs,47,17,18,16,34
+Gujarat,2019,Driving on wrong side,607,225,412,300,712
+Gujarat,2019,Jumping red light,8,4,2,2,4
+Gujarat,2019,Using mobile phone,122,40,64,54,118
+Gujarat,2019,Other,1798,761,1117,875,1992
+Haryana,2019,Over-speeding,7224,3640,1604,4345,5949
+Haryana,2019,Drunk driving / drugs,299,132,115,165,280
+Haryana,2019,Driving on wrong side,959,418,512,510,1022
+Haryana,2019,Jumping red light,257,142,261,136,397
+Haryana,2019,Using mobile phone,539,243,332,86,418
+Haryana,2019,Other,1666,482,75,1221,1296
+Himachal Pradesh,2019,Over-speeding,1932,673,818,2085,2903
+Himachal Pradesh,2019,Drunk driving / drugs,75,24,31,75,106
+Himachal Pradesh,2019,Driving on wrong side,715,341,397,1134,1531
+Himachal Pradesh,2019,Jumping red light,0,0,0,0,0
+Himachal Pradesh,2019,Using mobile phone,18,3,11,16,27
+Himachal Pradesh,2019,Other,133,105,75,262,337
+Jammu & Kashmir,2019,Over-speeding,5699,980,4093,3308,7401
+Jammu & Kashmir,2019,Drunk driving / drugs,25,5,44,0,44
+Jammu & Kashmir,2019,Driving on wrong side,72,11,87,0,87
+Jammu & Kashmir,2019,Jumping red light,0,0,0,0,0
+Jammu & Kashmir,2019,Using mobile phone,0,0,0,0,0
+Jammu & Kashmir,2019,Other,0,0,0,0,0
+Jharkhand,2019,Over-speeding,3035,2195,1586,393,1979
+Jharkhand,2019,Drunk driving / drugs,686,578,305,77,382
+Jharkhand,2019,Driving on wrong side,343,234,201,78,279
+Jharkhand,2019,Jumping red light,74,33,78,29,107
+Jharkhand,2019,Using mobile phone,128,80,86,21,107
+Jharkhand,2019,Other,951,681,748,216,964
+Karnataka,2019,Over-speeding,33012,9140,20992,17422,38414
+Karnataka,2019,Drunk driving / drugs,132,37,62,104,166
+Karnataka,2019,Driving on wrong side,1131,248,765,755,1520
+Karnataka,2019,Jumping red light,59,7,33,27,60
+Karnataka,2019,Using mobile phone,31,2,15,35,50
+Karnataka,2019,Other,6293,1524,5088,5149,10237
+Kerala,2019,Over-speeding,29281,2928,23559,9775,33334
+Kerala,2019,Drunk driving / drugs,104,20,46,57,103
+Kerala,2019,Driving on wrong side,1449,131,1120,671,1791
+Kerala,2019,Jumping red light,70,5,51,35,86
+Kerala,2019,Using mobile phone,27,0,26,2,28
+Kerala,2019,Other,10180,1356,7768,2945,10713
+Madhya Pradesh,2019,Over-speeding,40066,9341,5947,36095,42042
+Madhya Pradesh,2019,Drunk driving / drugs,1030,241,152,887,1039
+Madhya Pradesh,2019,Driving on wrong side,2814,555,606,2346,2952
+Madhya Pradesh,2019,Jumping red light,113,12,11,107,118
+Madhya Pradesh,2019,Using mobile phone,896,181,63,909,972
+Madhya Pradesh,2019,Other,5750,919,532,5161,5693
+Maharashtra,2019,Over-speeding,20045,8175,11947,5365,17312
+Maharashtra,2019,Drunk driving / drugs,258,53,128,152,280
+Maharashtra,2019,Driving on wrong side,553,154,388,183,571
+Maharashtra,2019,Jumping red light,48,4,35,11,46
+Maharashtra,2019,Using mobile phone,100,13,67,33,100
+Maharashtra,2019,Other,11921,4389,6587,3732,10319
+Manipur,2019,Over-speeding,378,97,146,451,597
+Manipur,2019,Drunk driving / drugs,81,12,15,131,146
+Manipur,2019,Driving on wrong side,23,7,1,32,33
+Manipur,2019,Jumping red light,8,0,0,15,15
+Manipur,2019,Using mobile phone,37,2,4,62,66
+Manipur,2019,Other,145,38,118,80,198
+Meghalaya,2019,Over-speeding,172,61,49,33,82
+Meghalaya,2019,Drunk driving / drugs,23,4,4,11,15
+Meghalaya,2019,Driving on wrong side,26,13,5,7,12
+Meghalaya,2019,Jumping red light,11,7,2,1,3
+Meghalaya,2019,Using mobile phone,19,10,3,5,8
+Meghalaya,2019,Other,231,84,54,48,102
+Mizoram,2019,Over-speeding,32,27,4,27,31
+Mizoram,2019,Drunk driving / drugs,17,12,4,6,10
+Mizoram,2019,Driving on wrong side,5,5,1,1,2
+Mizoram,2019,Jumping red light,0,0,0,0,0
+Mizoram,2019,Using mobile phone,0,0,0,0,0
+Mizoram,2019,Other,8,4,2,11,13
+Nagaland,2019,Over-speeding,131,12,44,69,113
+Nagaland,2019,Drunk driving / drugs,132,7,32,57,89
+Nagaland,2019,Driving on wrong side,82,7,14,23,37
+Nagaland,2019,Jumping red light,0,0,0,0,0
+Nagaland,2019,Using mobile phone,13,0,0,7,7
+Nagaland,2019,Other,0,0,0,0,0
+Odisha,2019,Over-speeding,7632,3808,4364,3367,7731
+Odisha,2019,Drunk driving / drugs,1068,507,620,378,998
+Odisha,2019,Driving on wrong side,1040,445,581,654,1235
+Odisha,2019,Jumping red light,97,32,58,42,100
+Odisha,2019,Using mobile phone,492,205,339,222,561
+Odisha,2019,Other,735,336,353,199,552
+Punjab,2019,Over-speeding,1211,905,598,231,829
+Punjab,2019,Drunk driving / drugs,1290,889,694,365,1059
+Punjab,2019,Driving on wrong side,1455,987,637,347,984
+Punjab,2019,Jumping red light,1079,846,587,159,746
+Punjab,2019,Using mobile phone,1296,881,139,55,194
+Punjab,2019,Other,17,17,0,0,0
+Rajasthan,2019,Over-speeding,19889,9050,5438,13343,18781
+Rajasthan,2019,Drunk driving / drugs,262,83,75,238,313
+Rajasthan,2019,Driving on wrong side,1130,478,339,800,1139
+Rajasthan,2019,Jumping red light,32,13,21,14,35
+Rajasthan,2019,Using mobile phone,158,63,54,163,217
+Rajasthan,2019,Other,2009,876,774,1720,2494
+Sikkim,2019,Over-speeding,77,32,57,40,97
+Sikkim,2019,Drunk driving / drugs,19,7,8,11,19
+Sikkim,2019,Driving on wrong side,19,3,9,52,61
+Sikkim,2019,Jumping red light,0,0,0,0,0
+Sikkim,2019,Using mobile phone,0,0,0,0,0
+Sikkim,2019,Other,47,31,60,81,141
+Tamil Nadu,2019,Over-speeding,46878,8832,3136,52279,55415
+Tamil Nadu,2019,Drunk driving / drugs,1047,157,221,1025,1246
+Tamil Nadu,2019,Driving on wrong side,2325,402,273,2364,2637
+Tamil Nadu,2019,Jumping red light,1068,226,292,762,1054
+Tamil Nadu,2019,Using mobile phone,1047,165,188,1045,1233
+Tamil Nadu,2019,Other,4863,743,766,4786,5552
+Telangana,2019,Over-speeding,20669,6739,2584,18737,21321
+Telangana,2019,Drunk driving / drugs,246,68,9,206,215
+Telangana,2019,Driving on wrong side,119,23,5,135,140
+Telangana,2019,Jumping red light,32,2,0,19,19
+Telangana,2019,Using mobile phone,7,1,0,6,6
+Telangana,2019,Other,497,131,280,18,298
+Tripura,2019,Over-speeding,588,209,729,6,735
+Tripura,2019,Drunk driving / drugs,19,3,27,2,29
+Tripura,2019,Driving on wrong side,28,15,36,1,37
+Tripura,2019,Jumping red light,0,0,0,0,0
+Tripura,2019,Using mobile phone,0,0,0,0,0
+Tripura,2019,Other,20,12,15,0,15
+Uttarakhand,2019,Over-speeding,983,591,737,195,932
+Uttarakhand,2019,Drunk driving / drugs,25,17,18,6,24
+Uttarakhand,2019,Driving on wrong side,102,52,90,17,107
+Uttarakhand,2019,Jumping red light,0,0,0,0,0
+Uttarakhand,2019,Using mobile phone,51,50,92,6,98
+Uttarakhand,2019,Other,191,157,259,37,296
+Uttar Pradesh,2019,Over-speeding,15934,8398,6613,3694,10307
+Uttar Pradesh,2019,Drunk driving / drugs,4496,2224,1979,1091,3070
+Uttar Pradesh,2019,Driving on wrong side,4988,2517,2240,1366,3606
+Uttar Pradesh,2019,Jumping red light,874,297,388,292,680
+Uttar Pradesh,2019,Using mobile phone,4882,2699,2179,1126,3305
+Uttar Pradesh,2019,Other,11398,6520,5104,2860,7964
+West Bengal,2019,Over-speeding,3862,2050,3341,562,3903
+West Bengal,2019,Drunk driving / drugs,8,3,6,0,6
+West Bengal,2019,Driving on wrong side,114,44,137,21,158
+West Bengal,2019,Jumping red light,18,10,15,0,15
+West Bengal,2019,Using mobile phone,14,4,10,3,13
+West Bengal,2019,Other,6142,3389,4876,786,5662
+Andaman & Nicobar Islands,2019,Over-speeding,40,3,17,21,38
+Andaman & Nicobar Islands,2019,Drunk driving / drugs,41,1,12,24,36
+Andaman & Nicobar Islands,2019,Driving on wrong side,6,0,6,2,8
+Andaman & Nicobar Islands,2019,Jumping red light,0,0,0,0,0
+Andaman & Nicobar Islands,2019,Using mobile phone,0,0,0,0,0
+Andaman & Nicobar Islands,2019,Other,143,16,39,86,125
+Chandigarh,2019,Over-speeding,282,99,17,242,259
+Chandigarh,2019,Drunk driving / drugs,8,0,0,8,8
+Chandigarh,2019,Driving on wrong side,3,1,0,2,2
+Chandigarh,2019,Jumping red light,12,4,0,6,6
+Chandigarh,2019,Using mobile phone,0,0,0,0,0
+Chandigarh,2019,Other,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Over-speeding,67,49,90,15,105
+Dadra & Nagar Haveli,2019,Drunk driving / drugs,1,0,0,0,0
+Dadra & Nagar Haveli,2019,Driving on wrong side,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Jumping red light,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Using mobile phone,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Other,0,0,0,0,0
+Daman & Diu,2019,Over-speeding,61,27,42,24,66
+Daman & Diu,2019,Drunk driving / drugs,4,0,2,2,4
+Daman & Diu,2019,Driving on wrong side,2,1,1,0,1
+Daman & Diu,2019,Jumping red light,0,0,0,0,0
+Daman & Diu,2019,Using mobile phone,2,0,3,0,3
+Daman & Diu,2019,Other,0,0,0,0,0
+Delhi,2019,Over-speeding,2448,713,287,1806,2093
+Delhi,2019,Drunk driving / drugs,215,45,29,173,202
+Delhi,2019,Driving on wrong side,369,69,42,417,459
+Delhi,2019,Jumping red light,371,100,51,269,320
+Delhi,2019,Using mobile phone,199,53,15,158,173
+Delhi,2019,Other,2008,483,354,1551,1905
+Lakshadweep,2019,Over-speeding,0,0,0,0,0
+Lakshadweep,2019,Drunk driving / drugs,0,0,0,0,0
+Lakshadweep,2019,Driving on wrong side,0,0,0,0,0
+Lakshadweep,2019,Jumping red light,0,0,0,0,0
+Lakshadweep,2019,Using mobile phone,0,0,0,0,0
+Lakshadweep,2019,Other,1,0,1,0,1
+Puducherry,2019,Over-speeding,908,121,336,682,1018
+Puducherry,2019,Drunk driving / drugs,6,0,3,6,9
+Puducherry,2019,Driving on wrong side,132,19,60,111,171
+Puducherry,2019,Jumping red light,17,0,10,15,25
+Puducherry,2019,Using mobile phone,0,0,0,0,0
+Puducherry,2019,Other,329,7,215,181,396
+All India,2019,Over-speeding,319028,101723,123176,203674,326850
+All India,2019,Drunk driving / drugs,12256,5325,5065,5499,10564
+All India,2019,Driving on wrong side,24431,9201,11165,13463,24628
+All India,2019,Jumping red light,4443,1797,2020,1986,4006
+All India,2019,Using mobile phone,10522,4945,3951,4193,8144
+All India,2019,Other,78322,28122,38759,38410,77169

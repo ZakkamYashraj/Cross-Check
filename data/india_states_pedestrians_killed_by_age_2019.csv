@@ -1,0 +1,260 @@
+state,year,age_group,killed_male,killed_female
+Andhra Pradesh,2019,Under 18,63,26
+Andhra Pradesh,2019,18-25,124,41
+Andhra Pradesh,2019,25-35,261,58
+Andhra Pradesh,2019,35-45,302,71
+Andhra Pradesh,2019,45-60,333,105
+Andhra Pradesh,2019,60+,231,84
+Andhra Pradesh,2019,Age not known,17,7
+Arunachal Pradesh,2019,Under 18,0,0
+Arunachal Pradesh,2019,18-25,0,0
+Arunachal Pradesh,2019,25-35,3,1
+Arunachal Pradesh,2019,35-45,3,1
+Arunachal Pradesh,2019,45-60,0,0
+Arunachal Pradesh,2019,60+,0,0
+Arunachal Pradesh,2019,Age not known,0,0
+Assam,2019,Under 18,59,14
+Assam,2019,18-25,117,26
+Assam,2019,25-35,145,29
+Assam,2019,35-45,130,26
+Assam,2019,45-60,100,23
+Assam,2019,60+,30,6
+Assam,2019,Age not known,12,1
+Bihar,2019,Under 18,138,47
+Bihar,2019,18-25,171,33
+Bihar,2019,25-35,209,42
+Bihar,2019,35-45,209,65
+Bihar,2019,45-60,185,53
+Bihar,2019,60+,88,19
+Bihar,2019,Age not known,0,0
+Chhattisgarh,2019,Under 18,28,14
+Chhattisgarh,2019,18-25,84,14
+Chhattisgarh,2019,25-35,108,22
+Chhattisgarh,2019,35-45,119,29
+Chhattisgarh,2019,45-60,65,19
+Chhattisgarh,2019,60+,42,20
+Chhattisgarh,2019,Age not known,10,4
+Goa,2019,Under 18,1,1
+Goa,2019,18-25,2,1
+Goa,2019,25-35,5,2
+Goa,2019,35-45,3,2
+Goa,2019,45-60,10,4
+Goa,2019,60+,9,10
+Goa,2019,Age not known,0,0
+Gujarat,2019,Under 18,48,19
+Gujarat,2019,18-25,115,25
+Gujarat,2019,25-35,278,59
+Gujarat,2019,35-45,257,54
+Gujarat,2019,45-60,223,52
+Gujarat,2019,60+,85,54
+Gujarat,2019,Age not known,17,5
+Haryana,2019,Under 18,59,14
+Haryana,2019,18-25,216,24
+Haryana,2019,25-35,285,20
+Haryana,2019,35-45,233,21
+Haryana,2019,45-60,172,30
+Haryana,2019,60+,57,13
+Haryana,2019,Age not known,466,63
+Himachal Pradesh,2019,Under 18,13,6
+Himachal Pradesh,2019,18-25,15,5
+Himachal Pradesh,2019,25-35,22,3
+Himachal Pradesh,2019,35-45,36,5
+Himachal Pradesh,2019,45-60,26,13
+Himachal Pradesh,2019,60+,34,14
+Himachal Pradesh,2019,Age not known,0,0
+Jammu & Kashmir,2019,Under 18,0,0
+Jammu & Kashmir,2019,18-25,20,0
+Jammu & Kashmir,2019,25-35,42,2
+Jammu & Kashmir,2019,35-45,3,3
+Jammu & Kashmir,2019,45-60,15,3
+Jammu & Kashmir,2019,60+,0,0
+Jammu & Kashmir,2019,Age not known,0,0
+Jharkhand,2019,Under 18,45,9
+Jharkhand,2019,18-25,11,13
+Jharkhand,2019,25-35,46,11
+Jharkhand,2019,35-45,69,19
+Jharkhand,2019,45-60,70,12
+Jharkhand,2019,60+,7,9
+Jharkhand,2019,Age not known,54,11
+Karnataka,2019,Under 18,67,31
+Karnataka,2019,18-25,171,17
+Karnataka,2019,25-35,273,39
+Karnataka,2019,35-45,375,66
+Karnataka,2019,45-60,418,97
+Karnataka,2019,60+,248,78
+Karnataka,2019,Age not known,0,0
+Kerala,2019,Under 18,21,9
+Kerala,2019,18-25,10,6
+Kerala,2019,25-35,39,7
+Kerala,2019,35-45,70,13
+Kerala,2019,45-60,284,80
+Kerala,2019,60+,531,166
+Kerala,2019,Age not known,20,1
+Madhya Pradesh,2019,Under 18,123,54
+Madhya Pradesh,2019,18-25,230,34
+Madhya Pradesh,2019,25-35,291,51
+Madhya Pradesh,2019,35-45,258,50
+Madhya Pradesh,2019,45-60,190,57
+Madhya Pradesh,2019,60+,107,32
+Madhya Pradesh,2019,Age not known,79,13
+Maharashtra,2019,Under 18,92,42
+Maharashtra,2019,18-25,318,37
+Maharashtra,2019,25-35,542,110
+Maharashtra,2019,35-45,616,106
+Maharashtra,2019,45-60,467,122
+Maharashtra,2019,60+,227,74
+Maharashtra,2019,Age not known,82,14
+Manipur,2019,Under 18,5,4
+Manipur,2019,18-25,2,0
+Manipur,2019,25-35,3,2
+Manipur,2019,35-45,3,2
+Manipur,2019,45-60,3,2
+Manipur,2019,60+,1,2
+Manipur,2019,Age not known,2,1
+Meghalaya,2019,Under 18,0,0
+Meghalaya,2019,18-25,4,2
+Meghalaya,2019,25-35,5,3
+Meghalaya,2019,35-45,2,2
+Meghalaya,2019,45-60,1,0
+Meghalaya,2019,60+,0,0
+Meghalaya,2019,Age not known,0,0
+Mizoram,2019,Under 18,2,0
+Mizoram,2019,18-25,0,0
+Mizoram,2019,25-35,1,0
+Mizoram,2019,35-45,5,0
+Mizoram,2019,45-60,5,0
+Mizoram,2019,60+,0,0
+Mizoram,2019,Age not known,0,0
+Nagaland,2019,Under 18,0,0
+Nagaland,2019,18-25,1,0
+Nagaland,2019,25-35,0,0
+Nagaland,2019,35-45,0,0
+Nagaland,2019,45-60,0,0
+Nagaland,2019,60+,1,0
+Nagaland,2019,Age not known,0,0
+Odisha,2019,Under 18,20,8
+Odisha,2019,18-25,102,31
+Odisha,2019,25-35,111,24
+Odisha,2019,35-45,85,29
+Odisha,2019,45-60,135,22
+Odisha,2019,60+,41,9
+Odisha,2019,Age not known,6,1
+Punjab,2019,Under 18,55,25
+Punjab,2019,18-25,25,12
+Punjab,2019,25-35,88,38
+Punjab,2019,35-45,51,31
+Punjab,2019,45-60,45,29
+Punjab,2019,60+,36,16
+Punjab,2019,Age not known,0,0
+Rajasthan,2019,Under 18,77,23
+Rajasthan,2019,18-25,261,71
+Rajasthan,2019,25-35,373,79
+Rajasthan,2019,35-45,271,55
+Rajasthan,2019,45-60,160,29
+Rajasthan,2019,60+,28,12
+Rajasthan,2019,Age not known,4,0
+Sikkim,2019,Under 18,0,0
+Sikkim,2019,18-25,0,0
+Sikkim,2019,25-35,1,0
+Sikkim,2019,35-45,0,0
+Sikkim,2019,45-60,1,0
+Sikkim,2019,60+,1,1
+Sikkim,2019,Age not known,0,0
+Tamil Nadu,2019,Under 18,16,12
+Tamil Nadu,2019,18-25,53,42
+Tamil Nadu,2019,25-35,86,45
+Tamil Nadu,2019,35-45,127,91
+Tamil Nadu,2019,45-60,208,119
+Tamil Nadu,2019,60+,142,103
+Tamil Nadu,2019,Age not known,0,0
+Telangana,2019,Under 18,49,28
+Telangana,2019,18-25,98,23
+Telangana,2019,25-35,208,53
+Telangana,2019,35-45,215,70
+Telangana,2019,45-60,242,77
+Telangana,2019,60+,144,41
+Telangana,2019,Age not known,1,0
+Tripura,2019,Under 18,4,0
+Tripura,2019,18-25,12,5
+Tripura,2019,25-35,15,2
+Tripura,2019,35-45,10,3
+Tripura,2019,45-60,7,1
+Tripura,2019,60+,5,1
+Tripura,2019,Age not known,0,0
+Uttarakhand,2019,Under 18,9,8
+Uttarakhand,2019,18-25,30,3
+Uttarakhand,2019,25-35,41,10
+Uttarakhand,2019,35-45,50,7
+Uttarakhand,2019,45-60,27,5
+Uttarakhand,2019,60+,7,6
+Uttarakhand,2019,Age not known,3,0
+Uttar Pradesh,2019,Under 18,162,59
+Uttar Pradesh,2019,18-25,342,80
+Uttar Pradesh,2019,25-35,321,73
+Uttar Pradesh,2019,35-45,255,60
+Uttar Pradesh,2019,45-60,190,41
+Uttar Pradesh,2019,60+,96,23
+Uttar Pradesh,2019,Age not known,59,11
+West Bengal,2019,Under 18,150,75
+West Bengal,2019,18-25,275,20
+West Bengal,2019,25-35,485,47
+West Bengal,2019,35-45,558,94
+West Bengal,2019,45-60,717,153
+West Bengal,2019,60+,211,83
+West Bengal,2019,Age not known,54,11
+Andaman & Nicobar Islands,2019,Under 18,0,0
+Andaman & Nicobar Islands,2019,18-25,0,0
+Andaman & Nicobar Islands,2019,25-35,2,0
+Andaman & Nicobar Islands,2019,35-45,1,0
+Andaman & Nicobar Islands,2019,45-60,2,0
+Andaman & Nicobar Islands,2019,60+,1,0
+Andaman & Nicobar Islands,2019,Age not known,0,0
+Chandigarh,2019,Under 18,1,5
+Chandigarh,2019,18-25,1,1
+Chandigarh,2019,25-35,3,1
+Chandigarh,2019,35-45,3,1
+Chandigarh,2019,45-60,8,0
+Chandigarh,2019,60+,9,3
+Chandigarh,2019,Age not known,0,0
+Dadra & Nagar Haveli,2019,Under 18,2,0
+Dadra & Nagar Haveli,2019,18-25,1,0
+Dadra & Nagar Haveli,2019,25-35,1,0
+Dadra & Nagar Haveli,2019,35-45,0,1
+Dadra & Nagar Haveli,2019,45-60,2,1
+Dadra & Nagar Haveli,2019,60+,5,2
+Dadra & Nagar Haveli,2019,Age not known,0,0
+Daman & Diu,2019,Under 18,2,0
+Daman & Diu,2019,18-25,2,0
+Daman & Diu,2019,25-35,1,1
+Daman & Diu,2019,35-45,0,2
+Daman & Diu,2019,45-60,1,0
+Daman & Diu,2019,60+,1,0
+Daman & Diu,2019,Age not known,0,0
+Delhi,2019,Under 18,19,12
+Delhi,2019,18-25,67,13
+Delhi,2019,25-35,65,14
+Delhi,2019,35-45,55,11
+Delhi,2019,45-60,45,14
+Delhi,2019,60+,24,11
+Delhi,2019,Age not known,13,1
+Lakshadweep,2019,Under 18,0,0
+Lakshadweep,2019,18-25,0,0
+Lakshadweep,2019,25-35,0,0
+Lakshadweep,2019,35-45,0,0
+Lakshadweep,2019,45-60,0,0
+Lakshadweep,2019,60+,0,0
+Lakshadweep,2019,Age not known,0,0
+Puducherry,2019,Under 18,3,1
+Puducherry,2019,18-25,9,5
+Puducherry,2019,25-35,7,2
+Puducherry,2019,35-45,3,4
+Puducherry,2019,45-60,9,1
+Puducherry,2019,60+,5,0
+Puducherry,2019,Age not known,0,0
+All India,2019,Under 18,1333,546
+All India,2019,18-25,2889,584
+All India,2019,25-35,4366,850
+All India,2019,35-45,4377,994
+All India,2019,45-60,4366,1164
+All India,2019,60+,2454,892
+All India,2019,Age not known,899,144

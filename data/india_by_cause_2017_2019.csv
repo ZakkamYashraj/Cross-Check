@@ -1,0 +1,40 @@
+year,cause,cases,injured,died,died_male,died_female
+2017,Dangerous or careless driving / overtaking,106466,101908,39010,33371,5638
+2017,Over-speeding,264389,281371,81952,71028,10923
+2017,Driving under influence of drugs / alcohol,9264,8418,4031,3585,446
+2017,Driver fatigue,2038,2485,1072,876,196
+2017,Vehicle mechanical defect,5268,6054,2131,1722,409
+2017,Animal Crossing,2844,2872,1298,1087,211
+2017,Poor Visibility Due to Weather,4888,4633,2280,1918,362
+2017,Others Causes due to Weather Conditions,6389,6501,2087,1725,362
+2017,Lack of road infrastructure,3205,3428,1259,1039,220
+2017,Vehicles parked on road shoulder,3439,3331,1249,1030,219
+2017,Not known,11446,10527,4399,3800,599
+2017,Other,26094,24712,9325,7973,1352
+2017,Total,445730,456240,150093,129154,20937
+2018,Dangerous or careless driving / overtaking,109695,100458,41653,35562,6091
+2018,Over-speeding,264158,274997,84346,72849,11496
+2018,Driving under influence of drugs / alcohol,8750,8342,3272,2894,378
+2018,Driver fatigue,1865,2099,812,686,126
+2018,Vehicle mechanical defect,4556,4492,2127,1772,355
+2018,Animal Crossing,3193,3489,1396,1137,259
+2018,Poor Visibility Due to Weather,4660,4014,2142,1796,346
+2018,Others Causes due to Weather Conditions,6263,6131,2364,1995,369
+2018,Lack of road infrastructure,3401,3515,1237,1031,206
+2018,Vehicles parked on road shoulder,3691,3253,1196,1006,190
+2018,Not known,7914,7366,2987,2560,427
+2018,Other,27368,28362,9248,7543,1705
+2018,Total,445514,446518,152780,130831,21948
+2019,Dangerous or careless driving / overtaking,112519,106555,42557,36332,6224
+2019,Over-speeding,260898,271581,86241,74400,11840
+2019,Driving under influence of drugs / alcohol,7366,6675,2972,2631,341
+2019,Driver fatigue,2749,2445,1075,865,210
+2019,Vehicle mechanical defect,4134,4111,2045,1736,309
+2019,Animal Crossing,3540,3205,1480,1241,239
+2019,Weather: poor visibility,6161,5734,2787,2297,490
+2019,Weather: other,5142,5081,2166,1787,379
+2019,Lack of road infrastructure,2361,2125,1312,1083,229
+2019,Vehicles parked on road shoulder,2935,2529,1289,1077,212
+2019,Not known,7803,8088,2805,2419,386
+2019,Other,21788,21133,8003,6719,1284
+2019,Total,437396,439262,154732,132587,22143

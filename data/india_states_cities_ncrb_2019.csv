@@ -1,0 +1,92 @@
+level,name,year,road_accidents,injured,died
+state,Andhra Pradesh,2019,20677,24619,7984
+state,Arunachal Pradesh,2019,200,275,109
+state,Assam,2019,8055,7081,3245
+state,Bihar,2019,10007,7206,7205
+state,Chhattisgarh,2019,13899,13089,5003
+state,Goa,2019,3440,1460,299
+state,Gujarat,2019,16503,15976,7428
+state,Haryana,2019,10937,9247,5269
+state,Himachal Pradesh,2019,2896,4740,1124
+state,Jammu & Kashmir,2019,5795,7517,1009
+state,Jharkhand,2019,5217,3818,3801
+state,Karnataka,2019,40644,50442,10951
+state,Kerala,2019,39944,44467,4370
+state,Madhya Pradesh,2019,51641,53765,11856
+state,Maharashtra,2019,27286,23289,14608
+state,Manipur,2019,672,1055,156
+state,Meghalaya,2019,236,287,176
+state,Mizoram,2019,57,25,63
+state,Nagaland,2019,26,59,22
+state,Odisha,2019,11064,11177,5333
+state,Punjab,2019,6316,3726,4613
+state,Rajasthan,2019,23478,22979,10563
+state,Sikkim,2019,172,329,84
+state,Tamil Nadu,2019,57228,67137,10525
+state,Telangana,2019,21570,21999,6964
+state,Tripura,2019,655,816,239
+state,Uttar Pradesh,2019,37537,22251,23285
+state,Uttarakhand,2019,1352,1457,867
+state,West Bengal,2019,12233,11744,5724
+union territory,Andaman & Nicobar Islands,2019,230,207,20
+union territory,Chandigarh,2019,304,275,104
+union territory,Dadra & Nagar Haveli,2019,68,105,49
+union territory,Daman & Diu,2019,63,74,29
+union territory,Delhi,2019,5601,4949,1508
+union territory,Lakshadweep,2019,1,1,0
+union territory,Puducherry,2019,1392,1619,147
+india,All India,2019,437396,439262,154732
+city,Agra,2019,292,106,316
+city,Ahmedabad,2019,1380,1148,439
+city,Allahabad,2019,776,523,283
+city,Amritsar,2019,133,76,95
+city,Asansol,2019,442,354,314
+city,Aurangabad,2019,516,372,226
+city,Bengaluru,2019,4684,4250,768
+city,Bhopal,2019,2516,1909,123
+city,Chandigarh,2019,304,275,104
+city,Chennai,2019,6871,6702,1252
+city,Coimbatore,2019,1062,1073,132
+city,Delhi,2019,5349,4739,1400
+city,Dhanbad,2019,171,75,127
+city,Durg Bhilainagar,2019,533,654,93
+city,Faridabad,2019,736,635,311
+city,Ghaziabad,2019,197,28,201
+city,Gwalior,2019,1218,1159,128
+city,Hyderabad,2019,2900,2649,271
+city,Indore,2019,3336,2606,297
+city,Jabalpur,2019,2167,2222,209
+city,Jaipur,2019,3045,2451,721
+city,Jamshedpur,2019,191,129,92
+city,Jodhpur,2019,686,527,260
+city,Kannur,2019,657,811,82
+city,Kanpur,2019,1053,485,568
+city,Kochi,2019,2138,2254,155
+city,Kolkata,2019,2068,2004,267
+city,Kollam,2019,1940,1981,225
+city,Kota,2019,491,486,96
+city,Kozhikode,2019,1597,1597,179
+city,Lucknow,2019,879,570,360
+city,Ludhiana,2019,526,291,365
+city,Madurai,2019,866,799,193
+city,Malappuram,2019,838,902,149
+city,Meerut,2019,511,359,186
+city,Mumbai,2019,588,106,483
+city,Nagpur,2019,1119,899,270
+city,Nashik,2019,189,36,189
+city,Patna,2019,524,332,192
+city,Pune,2019,308,94,227
+city,Raipur,2019,1257,729,142
+city,Rajkot,2019,575,437,170
+city,Ranchi,2019,354,241,233
+city,Srinagar,2019,310,323,45
+city,Surat,2019,865,718,292
+city,Thiruvananthapuram,2019,1704,1701,160
+city,Thrissur,2019,2210,2491,213
+city,Tiruchirappalli,2019,517,585,104
+city,Vadodara,2019,679,551,158
+city,Varanasi,2019,160,91,76
+city,Vasai Virar,2019,335,180,166
+city,Vijayawada,2019,1499,1442,355
+city,Visakhapatnam,2019,966,826,320
+city,All 53 cities,2019,67228,58983,14782

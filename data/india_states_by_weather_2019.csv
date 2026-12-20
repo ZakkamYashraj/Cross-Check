@@ -1,0 +1,186 @@
+state,year,weather,accidents,killed,grievously_injured,minor_injured,injured
+Andhra Pradesh,2019,Sunny / clear,17340,6317,4039,15619,19658
+Andhra Pradesh,2019,Rainy,874,241,532,475,1007
+Andhra Pradesh,2019,Foggy / misty,1040,402,489,663,1152
+Andhra Pradesh,2019,Hail / sleet,138,40,130,47,177
+Andhra Pradesh,2019,Others,2600,984,1100,1525,2625
+Arunachal Pradesh,2019,Sunny / clear,62,29,41,34,75
+Arunachal Pradesh,2019,Rainy,49,26,34,29,63
+Arunachal Pradesh,2019,Foggy / misty,36,17,29,27,56
+Arunachal Pradesh,2019,Hail / sleet,38,26,32,29,61
+Arunachal Pradesh,2019,Others,52,29,30,24,54
+Assam,2019,Sunny / clear,4322,1735,3287,457,3744
+Assam,2019,Rainy,1862,660,1597,176,1773
+Assam,2019,Foggy / misty,1163,410,891,211,1102
+Assam,2019,Hail / sleet,201,48,164,20,184
+Assam,2019,Others,802,355,515,155,670
+Bihar,2019,Sunny / clear,4217,3156,2987,138,3125
+Bihar,2019,Rainy,2203,1515,1465,91,1556
+Bihar,2019,Foggy / misty,2781,1884,1978,100,2078
+Bihar,2019,Hail / sleet,0,0,0,0,0
+Bihar,2019,Others,806,650,442,5,447
+Chhattisgarh,2019,Sunny / clear,9033,3209,1540,6726,8266
+Chhattisgarh,2019,Rainy,1535,520,315,1043,1358
+Chhattisgarh,2019,Foggy / misty,885,288,171,769,940
+Chhattisgarh,2019,Hail / sleet,54,25,7,89,96
+Chhattisgarh,2019,Others,2392,961,518,1912,2430
+Goa,2019,Sunny / clear,3131,276,245,1091,1336
+Goa,2019,Rainy,309,21,20,92,112
+Goa,2019,Foggy / misty,0,0,0,0,0
+Goa,2019,Hail / sleet,0,0,0,0,0
+Goa,2019,Others,0,0,0,0,0
+Gujarat,2019,Sunny / clear,15014,6462,8221,5896,14117
+Gujarat,2019,Rainy,1364,656,875,596,1471
+Gujarat,2019,Foggy / misty,668,272,411,259,670
+Gujarat,2019,Hail / sleet,0,0,0,0,0
+Gujarat,2019,Others,0,0,0,0,0
+Haryana,2019,Sunny / clear,4619,2347,836,3121,3957
+Haryana,2019,Rainy,1555,702,475,908,1383
+Haryana,2019,Foggy / misty,1836,825,612,967,1579
+Haryana,2019,Hail / sleet,394,173,370,211,581
+Haryana,2019,Others,2540,1010,606,1256,1862
+Himachal Pradesh,2019,Sunny / clear,2501,969,1195,2916,4111
+Himachal Pradesh,2019,Rainy,183,64,64,325,389
+Himachal Pradesh,2019,Foggy / misty,16,8,7,29,36
+Himachal Pradesh,2019,Hail / sleet,9,7,4,22,26
+Himachal Pradesh,2019,Others,164,98,62,280,342
+Jammu & Kashmir,2019,Sunny / clear,3838,594,2992,1596,4588
+Jammu & Kashmir,2019,Rainy,148,17,66,119,185
+Jammu & Kashmir,2019,Foggy / misty,30,1,30,17,47
+Jammu & Kashmir,2019,Hail / sleet,0,0,0,0,0
+Jammu & Kashmir,2019,Others,1780,384,1136,1576,2712
+Jharkhand,2019,Sunny / clear,2363,1602,1404,157,1561
+Jharkhand,2019,Rainy,828,699,601,132,733
+Jharkhand,2019,Foggy / misty,657,525,448,172,620
+Jharkhand,2019,Hail / sleet,195,194,128,154,282
+Jharkhand,2019,Others,1174,781,423,199,622
+Karnataka,2019,Sunny / clear,35753,9721,23394,20170,43564
+Karnataka,2019,Rainy,3181,852,2448,2115,4563
+Karnataka,2019,Foggy / misty,1654,383,1069,1147,2216
+Karnataka,2019,Hail / sleet,70,2,44,60,104
+Karnataka,2019,Others,0,0,0,0,0
+Kerala,2019,Sunny / clear,35197,3561,28068,11601,39669
+Kerala,2019,Rainy,4571,650,3513,1455,4968
+Kerala,2019,Foggy / misty,1343,229,989,429,1418
+Kerala,2019,Hail / sleet,0,0,0,0,0
+Kerala,2019,Others,0,0,0,0,0
+Madhya Pradesh,2019,Sunny / clear,34681,7596,4458,31671,36129
+Madhya Pradesh,2019,Rainy,5549,1181,1126,4794,5920
+Madhya Pradesh,2019,Foggy / misty,2946,702,751,2400,3151
+Madhya Pradesh,2019,Hail / sleet,336,78,32,291,323
+Madhya Pradesh,2019,Others,7157,1692,944,6349,7293
+Maharashtra,2019,Sunny / clear,31536,12311,18351,9066,27417
+Maharashtra,2019,Rainy,1186,400,691,343,1034
+Maharashtra,2019,Foggy / misty,184,71,101,66,167
+Maharashtra,2019,Hail / sleet,7,0,2,1,3
+Maharashtra,2019,Others,12,6,7,0,7
+Manipur,2019,Sunny / clear,394,99,170,438,608
+Manipur,2019,Rainy,148,32,51,179,230
+Manipur,2019,Foggy / misty,75,11,23,108,131
+Manipur,2019,Hail / sleet,10,3,2,15,17
+Manipur,2019,Others,45,11,38,31,69
+Meghalaya,2019,Sunny / clear,181,89,44,15,59
+Meghalaya,2019,Rainy,20,1,6,7,13
+Meghalaya,2019,Foggy / misty,13,1,3,2,5
+Meghalaya,2019,Hail / sleet,0,0,0,0,0
+Meghalaya,2019,Others,268,88,64,81,145
+Mizoram,2019,Sunny / clear,44,37,6,27,33
+Mizoram,2019,Rainy,9,7,2,9,11
+Mizoram,2019,Foggy / misty,3,1,1,9,10
+Mizoram,2019,Hail / sleet,0,0,0,0,0
+Mizoram,2019,Others,6,3,2,0,2
+Nagaland,2019,Sunny / clear,130,13,30,52,82
+Nagaland,2019,Rainy,91,8,24,50,74
+Nagaland,2019,Foggy / misty,108,2,23,42,65
+Nagaland,2019,Hail / sleet,0,0,0,0,0
+Nagaland,2019,Others,29,3,13,12,25
+Odisha,2019,Sunny / clear,6410,3212,3550,2809,6359
+Odisha,2019,Rainy,1810,723,1080,887,1967
+Odisha,2019,Foggy / misty,1112,506,699,566,1265
+Odisha,2019,Hail / sleet,485,216,297,160,457
+Odisha,2019,Others,1247,676,689,440,1129
+Punjab,2019,Sunny / clear,3416,2485,1378,690,2068
+Punjab,2019,Rainy,587,332,245,101,346
+Punjab,2019,Foggy / misty,973,696,435,155,590
+Punjab,2019,Hail / sleet,246,273,110,62,172
+Punjab,2019,Others,1126,739,487,149,636
+Rajasthan,2019,Sunny / clear,21428,9583,6105,14842,20947
+Rajasthan,2019,Rainy,355,133,61,273,334
+Rajasthan,2019,Foggy / misty,350,210,110,268,378
+Rajasthan,2019,Hail / sleet,5,1,7,8,15
+Rajasthan,2019,Others,1342,636,418,887,1305
+Sikkim,2019,Sunny / clear,79,26,87,107,194
+Sikkim,2019,Rainy,21,12,10,19,29
+Sikkim,2019,Foggy / misty,22,18,12,18,30
+Sikkim,2019,Hail / sleet,8,5,8,18,26
+Sikkim,2019,Others,32,12,17,22,39
+Tamil Nadu,2019,Sunny / clear,48302,8969,3070,54082,57152
+Tamil Nadu,2019,Rainy,2761,474,357,3170,3527
+Tamil Nadu,2019,Foggy / misty,5935,1053,1438,4599,6037
+Tamil Nadu,2019,Hail / sleet,22,0,0,30,30
+Tamil Nadu,2019,Others,208,29,11,380,391
+Telangana,2019,Sunny / clear,18171,5668,2390,16222,18612
+Telangana,2019,Rainy,66,20,8,54,62
+Telangana,2019,Foggy / misty,309,138,119,213,332
+Telangana,2019,Hail / sleet,77,26,14,60,74
+Telangana,2019,Others,2947,1112,347,2572,2919
+Tripura,2019,Sunny / clear,534,185,683,5,688
+Tripura,2019,Rainy,48,26,42,2,44
+Tripura,2019,Foggy / misty,51,20,47,2,49
+Tripura,2019,Hail / sleet,0,0,0,0,0
+Tripura,2019,Others,22,8,35,0,35
+Uttarakhand,2019,Sunny / clear,1087,694,966,219,1185
+Uttarakhand,2019,Rainy,162,88,129,24,153
+Uttarakhand,2019,Foggy / misty,51,38,46,10,56
+Uttarakhand,2019,Hail / sleet,2,2,0,0,0
+Uttarakhand,2019,Others,50,45,55,8,63
+Uttar Pradesh,2019,Sunny / clear,17703,9327,7719,4102,11821
+Uttar Pradesh,2019,Rainy,7001,3781,3091,1834,4925
+Uttar Pradesh,2019,Foggy / misty,8031,4177,3425,1925,5350
+Uttar Pradesh,2019,Hail / sleet,1715,906,810,478,1288
+Uttar Pradesh,2019,Others,8122,4464,3458,2090,5548
+West Bengal,2019,Sunny / clear,4951,2546,4060,745,4805
+West Bengal,2019,Rainy,328,169,292,50,342
+West Bengal,2019,Foggy / misty,441,253,410,35,445
+West Bengal,2019,Hail / sleet,31,11,26,3,29
+West Bengal,2019,Others,4407,2521,3597,539,4136
+Andaman & Nicobar Islands,2019,Sunny / clear,182,17,59,105,164
+Andaman & Nicobar Islands,2019,Rainy,48,3,15,28,43
+Andaman & Nicobar Islands,2019,Foggy / misty,0,0,0,0,0
+Andaman & Nicobar Islands,2019,Hail / sleet,0,0,0,0,0
+Andaman & Nicobar Islands,2019,Others,0,0,0,0,0
+Chandigarh,2019,Sunny / clear,299,103,16,253,269
+Chandigarh,2019,Rainy,4,0,0,5,5
+Chandigarh,2019,Foggy / misty,2,1,1,0,1
+Chandigarh,2019,Hail / sleet,0,0,0,0,0
+Chandigarh,2019,Others,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Sunny / clear,32,21,58,15,73
+Dadra & Nagar Haveli,2019,Rainy,17,12,10,0,10
+Dadra & Nagar Haveli,2019,Foggy / misty,19,16,22,0,22
+Dadra & Nagar Haveli,2019,Hail / sleet,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Others,0,0,0,0,0
+Daman & Diu,2019,Sunny / clear,52,20,37,13,50
+Daman & Diu,2019,Rainy,9,0,7,5,12
+Daman & Diu,2019,Foggy / misty,5,7,2,8,10
+Daman & Diu,2019,Hail / sleet,0,0,0,0,0
+Daman & Diu,2019,Others,3,1,2,0,2
+Delhi,2019,Sunny / clear,2636,699,400,1977,2377
+Delhi,2019,Rainy,800,201,96,646,742
+Delhi,2019,Foggy / misty,863,240,95,673,768
+Delhi,2019,Hail / sleet,0,0,0,0,0
+Delhi,2019,Others,1311,323,187,1078,1265
+Lakshadweep,2019,Sunny / clear,1,0,1,0,1
+Lakshadweep,2019,Rainy,0,0,0,0,0
+Lakshadweep,2019,Foggy / misty,0,0,0,0,0
+Lakshadweep,2019,Hail / sleet,0,0,0,0,0
+Lakshadweep,2019,Others,0,0,0,0,0
+Puducherry,2019,Sunny / clear,656,87,297,475,772
+Puducherry,2019,Rainy,143,14,84,105,189
+Puducherry,2019,Foggy / misty,0,0,0,0,0
+Puducherry,2019,Hail / sleet,0,0,0,0,0
+Puducherry,2019,Others,593,46,243,415,658
+All India,2019,Sunny / clear,330295,103765,132184,207452,339636
+All India,2019,Rainy,39825,14240,19432,20141,39573
+All India,2019,Foggy / misty,33602,13405,14887,15889,30776
+All India,2019,Hail / sleet,4043,2036,2187,1758,3945
+All India,2019,Others,41237,17667,15446,21985,37431

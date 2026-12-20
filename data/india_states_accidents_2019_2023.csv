@@ -1,0 +1,191 @@
+state,year,accidents
+Andhra Pradesh,2019,21992
+Andhra Pradesh,2020,19509
+Andhra Pradesh,2021,21556
+Andhra Pradesh,2022,21249
+Andhra Pradesh,2023,19949
+Arunachal Pradesh,2019,237
+Arunachal Pradesh,2020,134
+Arunachal Pradesh,2021,283
+Arunachal Pradesh,2022,227
+Arunachal Pradesh,2023,287
+Assam,2019,8350
+Assam,2020,6595
+Assam,2021,7411
+Assam,2022,7023
+Assam,2023,7421
+Bihar,2019,10007
+Bihar,2020,8639
+Bihar,2021,9553
+Bihar,2022,10801
+Bihar,2023,11014
+Chhattisgarh,2019,13899
+Chhattisgarh,2020,11656
+Chhattisgarh,2021,12375
+Chhattisgarh,2022,13279
+Chhattisgarh,2023,13468
+Goa,2019,3440
+Goa,2020,2375
+Goa,2021,2849
+Goa,2022,3011
+Goa,2023,2846
+Gujarat,2019,17046
+Gujarat,2020,13398
+Gujarat,2021,15186
+Gujarat,2022,15751
+Gujarat,2023,16349
+Haryana,2019,10944
+Haryana,2020,9431
+Haryana,2021,9933
+Haryana,2022,10429
+Haryana,2023,10463
+Himachal Pradesh,2019,2873
+Himachal Pradesh,2020,2239
+Himachal Pradesh,2021,2404
+Himachal Pradesh,2022,2597
+Himachal Pradesh,2023,2253
+Jharkhand,2019,5217
+Jharkhand,2020,4405
+Jharkhand,2021,4728
+Jharkhand,2022,5175
+Jharkhand,2023,5315
+Karnataka,2019,40658
+Karnataka,2020,34178
+Karnataka,2021,34647
+Karnataka,2022,39762
+Karnataka,2023,43440
+Kerala,2019,41111
+Kerala,2020,27877
+Kerala,2021,33296
+Kerala,2022,43910
+Kerala,2023,48091
+Madhya Pradesh,2019,50669
+Madhya Pradesh,2020,45266
+Madhya Pradesh,2021,48877
+Madhya Pradesh,2022,54432
+Madhya Pradesh,2023,55327
+Maharashtra,2019,32925
+Maharashtra,2020,24971
+Maharashtra,2021,29477
+Maharashtra,2022,33383
+Maharashtra,2023,35243
+Manipur,2019,672
+Manipur,2020,432
+Manipur,2021,366
+Manipur,2022,508
+Manipur,2023,398
+Meghalaya,2019,482
+Meghalaya,2020,214
+Meghalaya,2021,245
+Meghalaya,2022,246
+Meghalaya,2023,223
+Mizoram,2019,62
+Mizoram,2020,53
+Mizoram,2021,69
+Mizoram,2022,133
+Mizoram,2023,106
+Nagaland,2019,358
+Nagaland,2020,500
+Nagaland,2021,746
+Nagaland,2022,489
+Nagaland,2023,303
+Odisha,2019,11064
+Odisha,2020,9817
+Odisha,2021,10983
+Odisha,2022,11663
+Odisha,2023,11992
+Punjab,2019,6348
+Punjab,2020,5203
+Punjab,2021,5871
+Punjab,2022,6138
+Punjab,2023,6269
+Rajasthan,2019,23480
+Rajasthan,2020,19114
+Rajasthan,2021,20951
+Rajasthan,2022,23614
+Rajasthan,2023,24694
+Sikkim,2019,162
+Sikkim,2020,138
+Sikkim,2021,155
+Sikkim,2022,211
+Sikkim,2023,182
+Tamil Nadu,2019,62685
+Tamil Nadu,2020,49844
+Tamil Nadu,2021,55682
+Tamil Nadu,2022,64105
+Tamil Nadu,2023,67213
+Telangana,2019,21570
+Telangana,2020,19172
+Telangana,2021,21315
+Telangana,2022,21619
+Telangana,2023,22903
+Tripura,2019,655
+Tripura,2020,466
+Tripura,2021,479
+Tripura,2022,575
+Tripura,2023,577
+Uttarakhand,2019,1352
+Uttarakhand,2020,1041
+Uttarakhand,2021,1405
+Uttarakhand,2022,1674
+Uttarakhand,2023,1691
+Uttar Pradesh,2019,42572
+Uttar Pradesh,2020,34243
+Uttar Pradesh,2021,37729
+Uttar Pradesh,2022,41746
+Uttar Pradesh,2023,44534
+West Bengal,2019,12658
+West Bengal,2020,10863
+West Bengal,2021,11937
+West Bengal,2022,13686
+West Bengal,2023,13795
+Andaman & Nicobar Islands,2019,230
+Andaman & Nicobar Islands,2020,141
+Andaman & Nicobar Islands,2021,115
+Andaman & Nicobar Islands,2022,141
+Andaman & Nicobar Islands,2023,143
+Chandigarh,2019,305
+Chandigarh,2020,159
+Chandigarh,2021,208
+Chandigarh,2022,237
+Chandigarh,2023,182
+Dadra & Nagar Haveli,2019,68
+Dadra & Nagar Haveli,2020,100
+Dadra & Nagar Haveli,2021,140
+Dadra & Nagar Haveli,2022,196
+Dadra & Nagar Haveli,2023,182
+Daman & Diu,2019,69
+Daman & Diu,2020,
+Daman & Diu,2021,
+Daman & Diu,2022,0
+Daman & Diu,2023,
+Delhi,2019,5610
+Delhi,2020,4178
+Delhi,2021,4720
+Delhi,2022,5652
+Delhi,2023,5834
+Jammu & Kashmir,2019,5796
+Jammu & Kashmir,2020,4860
+Jammu & Kashmir,2021,5452
+Jammu & Kashmir,2022,6092
+Jammu & Kashmir,2023,6298
+Ladakh,2019,
+Ladakh,2020,
+Ladakh,2021,236
+Ladakh,2022,374
+Ladakh,2023,289
+Lakshadweep,2019,1
+Lakshadweep,2020,1
+Lakshadweep,2021,4
+Lakshadweep,2022,3
+Lakshadweep,2023,1
+Puducherry,2019,1392
+Puducherry,2020,969
+Puducherry,2021,1049
+Puducherry,2022,1181
+Puducherry,2023,1308
+All India,2019,456959
+All India,2020,372181
+All India,2021,412432
+All India,2022,461312
+All India,2023,480583

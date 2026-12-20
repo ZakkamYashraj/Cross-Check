@@ -1,0 +1,223 @@
+state,year,traffic_control,accidents,killed,grievously_injured,minor_injured,injured
+Andhra Pradesh,2019,Traffic light,1197,329,484,694,1178
+Andhra Pradesh,2019,Police controlled,847,222,260,509,769
+Andhra Pradesh,2019,Stop sign,670,277,246,424,670
+Andhra Pradesh,2019,Flashing signal / blinker,314,129,104,166,270
+Andhra Pradesh,2019,Uncontrolled,4519,1699,1256,3198,4454
+Andhra Pradesh,2019,Others,14445,5328,3940,13338,17278
+Arunachal Pradesh,2019,Traffic light,0,0,0,0,0
+Arunachal Pradesh,2019,Police controlled,0,0,0,0,0
+Arunachal Pradesh,2019,Stop sign,0,0,0,0,0
+Arunachal Pradesh,2019,Flashing signal / blinker,72,40,43,39,82
+Arunachal Pradesh,2019,Uncontrolled,91,48,50,46,96
+Arunachal Pradesh,2019,Others,74,39,73,58,131
+Assam,2019,Traffic light,107,31,77,7,84
+Assam,2019,Police controlled,176,49,117,20,137
+Assam,2019,Stop sign,98,27,73,6,79
+Assam,2019,Flashing signal / blinker,88,8,116,0,116
+Assam,2019,Uncontrolled,1163,413,834,145,979
+Assam,2019,Others,6718,2680,5237,841,6078
+Bihar,2019,Traffic light,0,0,0,0,0
+Bihar,2019,Police controlled,165,98,122,8,130
+Bihar,2019,Stop sign,0,0,0,0,0
+Bihar,2019,Flashing signal / blinker,0,0,0,0,0
+Bihar,2019,Uncontrolled,1363,877,745,70,815
+Bihar,2019,Others,8479,6230,6005,256,6261
+Chhattisgarh,2019,Traffic light,167,24,35,78,113
+Chhattisgarh,2019,Police controlled,178,46,23,163,186
+Chhattisgarh,2019,Stop sign,80,24,8,44,52
+Chhattisgarh,2019,Flashing signal / blinker,85,22,16,55,71
+Chhattisgarh,2019,Uncontrolled,2856,972,430,1625,2055
+Chhattisgarh,2019,Others,10533,3915,2039,8574,10613
+Goa,2019,Traffic light,45,4,0,6,6
+Goa,2019,Police controlled,67,5,1,13,14
+Goa,2019,Stop sign,1,0,0,1,1
+Goa,2019,Flashing signal / blinker,0,0,0,0,0
+Goa,2019,Uncontrolled,313,23,17,70,87
+Goa,2019,Others,3014,265,247,1093,1340
+Gujarat,2019,Traffic light,208,46,108,96,204
+Gujarat,2019,Police controlled,402,141,199,196,395
+Gujarat,2019,Stop sign,144,54,94,75,169
+Gujarat,2019,Flashing signal / blinker,82,22,42,25,67
+Gujarat,2019,Uncontrolled,4659,2123,2578,1942,4520
+Gujarat,2019,Others,11551,5004,6486,4417,10903
+Haryana,2019,Traffic light,266,127,152,130,282
+Haryana,2019,Police controlled,228,117,140,93,233
+Haryana,2019,Stop sign,271,128,135,117,252
+Haryana,2019,Flashing signal / blinker,334,181,140,112,252
+Haryana,2019,Uncontrolled,1122,451,217,573,790
+Haryana,2019,Others,8723,4053,2115,5438,7553
+Himachal Pradesh,2019,Traffic light,2,1,0,2,2
+Himachal Pradesh,2019,Police controlled,8,0,3,5,8
+Himachal Pradesh,2019,Stop sign,1,0,0,2,2
+Himachal Pradesh,2019,Flashing signal / blinker,3,2,1,0,1
+Himachal Pradesh,2019,Uncontrolled,58,17,30,73,103
+Himachal Pradesh,2019,Others,2801,1126,1298,3490,4788
+Jammu & Kashmir,2019,Traffic light,0,0,0,0,0
+Jammu & Kashmir,2019,Police controlled,0,0,0,0,0
+Jammu & Kashmir,2019,Stop sign,0,0,0,0,0
+Jammu & Kashmir,2019,Flashing signal / blinker,0,0,0,0,0
+Jammu & Kashmir,2019,Uncontrolled,1573,274,1261,1146,2407
+Jammu & Kashmir,2019,Others,4223,722,2963,2162,5125
+Jharkhand,2019,Traffic light,262,186,121,37,158
+Jharkhand,2019,Police controlled,252,181,204,27,231
+Jharkhand,2019,Stop sign,243,179,124,31,155
+Jharkhand,2019,Flashing signal / blinker,166,128,79,16,95
+Jharkhand,2019,Uncontrolled,1022,644,490,121,611
+Jharkhand,2019,Others,3272,2483,1986,582,2568
+Karnataka,2019,Traffic light,733,113,429,308,737
+Karnataka,2019,Police controlled,1080,150,604,479,1083
+Karnataka,2019,Stop sign,203,34,125,96,221
+Karnataka,2019,Flashing signal / blinker,358,63,216,187,403
+Karnataka,2019,Uncontrolled,6756,1504,4232,2896,7128
+Karnataka,2019,Others,31528,9094,21349,19526,40875
+Kerala,2019,Traffic light,858,103,648,240,888
+Kerala,2019,Police controlled,1471,119,1133,400,1533
+Kerala,2019,Stop sign,210,16,198,42,240
+Kerala,2019,Flashing signal / blinker,474,81,363,160,523
+Kerala,2019,Uncontrolled,11160,1031,9091,3377,12468
+Kerala,2019,Others,26938,3090,21137,9266,30403
+Madhya Pradesh,2019,Traffic light,348,4,14,300,314
+Madhya Pradesh,2019,Police controlled,222,35,14,158,172
+Madhya Pradesh,2019,Stop sign,512,48,57,428,485
+Madhya Pradesh,2019,Flashing signal / blinker,246,32,37,201,238
+Madhya Pradesh,2019,Uncontrolled,15079,2621,1740,13221,14961
+Madhya Pradesh,2019,Others,34262,8509,5449,31197,36646
+Maharashtra,2019,Traffic light,666,118,405,201,606
+Maharashtra,2019,Police controlled,241,47,138,54,192
+Maharashtra,2019,Stop sign,276,63,146,71,217
+Maharashtra,2019,Flashing signal / blinker,161,36,99,53,152
+Maharashtra,2019,Uncontrolled,2555,1017,1491,678,2169
+Maharashtra,2019,Others,29026,11507,16873,8419,25292
+Manipur,2019,Traffic light,9,1,0,14,14
+Manipur,2019,Police controlled,19,3,7,26,33
+Manipur,2019,Stop sign,6,0,0,8,8
+Manipur,2019,Flashing signal / blinker,7,0,2,14,16
+Manipur,2019,Uncontrolled,123,23,37,140,177
+Manipur,2019,Others,508,129,238,569,807
+Meghalaya,2019,Traffic light,1,1,0,0,0
+Meghalaya,2019,Police controlled,2,2,1,0,1
+Meghalaya,2019,Stop sign,0,0,0,0,0
+Meghalaya,2019,Flashing signal / blinker,6,5,2,0,2
+Meghalaya,2019,Uncontrolled,105,45,24,18,42
+Meghalaya,2019,Others,368,126,90,87,177
+Mizoram,2019,Traffic light,2,0,0,0,0
+Mizoram,2019,Police controlled,3,2,0,0,0
+Mizoram,2019,Stop sign,0,0,0,0,0
+Mizoram,2019,Flashing signal / blinker,0,0,0,0,0
+Mizoram,2019,Uncontrolled,11,8,5,15,20
+Mizoram,2019,Others,46,38,6,30,36
+Nagaland,2019,Traffic light,1,0,3,0,3
+Nagaland,2019,Police controlled,13,3,4,9,13
+Nagaland,2019,Stop sign,0,0,0,0,0
+Nagaland,2019,Flashing signal / blinker,0,0,0,0,0
+Nagaland,2019,Uncontrolled,33,5,20,15,35
+Nagaland,2019,Others,311,18,63,132,195
+Odisha,2019,Traffic light,452,200,256,123,379
+Odisha,2019,Police controlled,494,213,278,125,403
+Odisha,2019,Stop sign,364,167,201,85,286
+Odisha,2019,Flashing signal / blinker,197,84,130,71,201
+Odisha,2019,Uncontrolled,1776,769,982,666,1648
+Odisha,2019,Others,7781,3900,4468,3792,8260
+Punjab,2019,Traffic light,660,499,310,96,406
+Punjab,2019,Police controlled,497,339,176,79,255
+Punjab,2019,Stop sign,569,409,214,64,278
+Punjab,2019,Flashing signal / blinker,407,296,209,71,280
+Punjab,2019,Uncontrolled,527,303,185,42,227
+Punjab,2019,Others,3688,2679,1561,805,2366
+Rajasthan,2019,Traffic light,338,75,106,172,278
+Rajasthan,2019,Police controlled,184,45,51,155,206
+Rajasthan,2019,Stop sign,48,11,13,27,40
+Rajasthan,2019,Flashing signal / blinker,70,16,33,20,53
+Rajasthan,2019,Uncontrolled,3902,1533,1049,2700,3749
+Rajasthan,2019,Others,18938,8883,5449,13204,18653
+Sikkim,2019,Traffic light,0,0,0,0,0
+Sikkim,2019,Police controlled,0,0,0,0,0
+Sikkim,2019,Stop sign,0,0,0,0,0
+Sikkim,2019,Flashing signal / blinker,0,0,0,0,0
+Sikkim,2019,Uncontrolled,2,2,0,7,7
+Sikkim,2019,Others,160,71,134,177,311
+Tamil Nadu,2019,Traffic light,647,126,140,596,736
+Tamil Nadu,2019,Police controlled,302,79,57,272,329
+Tamil Nadu,2019,Stop sign,540,110,90,476,566
+Tamil Nadu,2019,Flashing signal / blinker,1317,314,208,1070,1278
+Tamil Nadu,2019,Uncontrolled,5840,1108,663,6199,6862
+Tamil Nadu,2019,Others,48582,8788,3718,53648,57366
+Telangana,2019,Traffic light,629,126,45,529,574
+Telangana,2019,Police controlled,317,77,35,266,301
+Telangana,2019,Stop sign,135,30,9,104,113
+Telangana,2019,Flashing signal / blinker,263,56,15,207,222
+Telangana,2019,Uncontrolled,8432,2281,772,7581,8353
+Telangana,2019,Others,11794,4394,2002,10434,12436
+Tripura,2019,Traffic light,0,0,0,0,0
+Tripura,2019,Police controlled,13,5,19,0,19
+Tripura,2019,Stop sign,0,0,0,0,0
+Tripura,2019,Flashing signal / blinker,0,0,0,0,0
+Tripura,2019,Uncontrolled,29,6,32,2,34
+Tripura,2019,Others,613,228,756,7,763
+Uttarakhand,2019,Traffic light,11,5,9,4,13
+Uttarakhand,2019,Police controlled,29,12,19,9,28
+Uttarakhand,2019,Stop sign,0,0,0,0,0
+Uttarakhand,2019,Flashing signal / blinker,1,1,0,0,0
+Uttarakhand,2019,Uncontrolled,122,67,80,17,97
+Uttarakhand,2019,Others,1189,782,1088,231,1319
+Uttar Pradesh,2019,Traffic light,869,385,384,292,676
+Uttar Pradesh,2019,Police controlled,2048,1010,853,564,1417
+Uttar Pradesh,2019,Stop sign,1548,709,653,435,1088
+Uttar Pradesh,2019,Flashing signal / blinker,1250,625,525,315,840
+Uttar Pradesh,2019,Uncontrolled,12580,6556,5146,2928,8074
+Uttar Pradesh,2019,Others,24277,13370,10942,5895,16837
+West Bengal,2019,Traffic light,345,128,317,39,356
+West Bengal,2019,Police controlled,942,440,775,145,920
+West Bengal,2019,Stop sign,153,72,137,24,161
+West Bengal,2019,Flashing signal / blinker,50,39,34,19,53
+West Bengal,2019,Uncontrolled,3171,1892,2451,477,2928
+West Bengal,2019,Others,5497,2929,4671,668,5339
+Andaman & Nicobar Islands,2019,Traffic light,0,0,0,0,0
+Andaman & Nicobar Islands,2019,Police controlled,10,0,4,5,9
+Andaman & Nicobar Islands,2019,Stop sign,0,0,0,0,0
+Andaman & Nicobar Islands,2019,Flashing signal / blinker,0,0,0,0,0
+Andaman & Nicobar Islands,2019,Uncontrolled,28,3,9,16,25
+Andaman & Nicobar Islands,2019,Others,192,17,61,112,173
+Chandigarh,2019,Traffic light,58,18,3,80,83
+Chandigarh,2019,Police controlled,1,0,2,0,2
+Chandigarh,2019,Stop sign,0,0,0,0,0
+Chandigarh,2019,Flashing signal / blinker,9,4,0,11,11
+Chandigarh,2019,Uncontrolled,16,3,0,11,11
+Chandigarh,2019,Others,221,79,12,156,168
+Dadra & Nagar Haveli,2019,Traffic light,35,28,33,0,33
+Dadra & Nagar Haveli,2019,Police controlled,17,11,25,0,25
+Dadra & Nagar Haveli,2019,Stop sign,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Flashing signal / blinker,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Uncontrolled,0,0,0,0,0
+Dadra & Nagar Haveli,2019,Others,16,10,32,15,47
+Daman & Diu,2019,Traffic light,0,0,0,0,0
+Daman & Diu,2019,Police controlled,0,0,0,0,0
+Daman & Diu,2019,Stop sign,0,0,0,0,0
+Daman & Diu,2019,Flashing signal / blinker,0,0,0,0,0
+Daman & Diu,2019,Uncontrolled,30,10,18,8,26
+Daman & Diu,2019,Others,39,18,30,18,48
+Delhi,2019,Traffic light,623,136,90,521,611
+Delhi,2019,Police controlled,136,34,18,102,120
+Delhi,2019,Stop sign,227,46,25,188,213
+Delhi,2019,Flashing signal / blinker,144,33,21,102,123
+Delhi,2019,Uncontrolled,1543,391,193,1202,1395
+Delhi,2019,Others,2937,823,431,2259,2690
+Lakshadweep,2019,Traffic light,0,0,0,0,0
+Lakshadweep,2019,Police controlled,0,0,0,0,0
+Lakshadweep,2019,Stop sign,0,0,0,0,0
+Lakshadweep,2019,Flashing signal / blinker,0,0,0,0,0
+Lakshadweep,2019,Uncontrolled,0,0,0,0,0
+Lakshadweep,2019,Others,1,0,1,0,1
+Puducherry,2019,Traffic light,180,25,58,98,156
+Puducherry,2019,Police controlled,61,16,42,48,90
+Puducherry,2019,Stop sign,162,35,69,93,162
+Puducherry,2019,Flashing signal / blinker,135,5,53,92,145
+Puducherry,2019,Uncontrolled,95,8,57,79,136
+Puducherry,2019,Others,759,58,345,585,930
+All India,2019,Traffic light,9719,2839,4227,4663,8890
+All India,2019,Police controlled,10425,3501,5324,3930,9254
+All India,2019,Stop sign,6461,2439,2617,2841,5458
+All India,2019,Flashing signal / blinker,6239,2222,2488,3006,5494
+All India,2019,Uncontrolled,92654,28727,36185,51304,87489
+All India,2019,Others,323504,111385,133295,201481,334776

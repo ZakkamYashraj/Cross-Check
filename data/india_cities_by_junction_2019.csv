@@ -1,0 +1,358 @@
+city,junction_type,accidents,killed,grievously_injured,minor_injured,total_injured
+Agra,T-Junction,71,52,27,29,56
+Agra,Y-Junction,85,34,46,42,88
+Agra,Four arm Junction,114,29,51,45,96
+Agra,Staggered Junction,101,46,57,40,97
+Agra,Round about Junction,91,28,34,37,71
+Agra,Other / not at junction,623,427,467,57,524
+Agra,Total,1085,616,682,250,932
+Ahmedabad,T-Junction,187,56,77,79,156
+Ahmedabad,Y-Junction,74,21,38,32,70
+Ahmedabad,Four arm Junction,247,82,121,96,217
+Ahmedabad,Staggered Junction,101,30,45,45,90
+Ahmedabad,Round about Junction,179,53,84,94,178
+Ahmedabad,Other / not at junction,587,197,224,208,432
+Ahmedabad,Total,1375,439,589,554,1143
+Allahabad,T-Junction,130,42,50,47,97
+Allahabad,Y-Junction,113,44,60,42,102
+Allahabad,Four arm Junction,181,57,72,49,121
+Allahabad,Staggered Junction,116,36,62,28,90
+Allahabad,Round about Junction,103,35,36,32,68
+Allahabad,Other / not at junction,770,385,332,155,487
+Allahabad,Total,1413,599,612,353,965
+Amritsar,T-Junction,6,2,3,1,4
+Amritsar,Y-Junction,0,0,0,0,0
+Amritsar,Four arm Junction,3,1,2,0,2
+Amritsar,Staggered Junction,3,1,2,0,2
+Amritsar,Round about Junction,4,1,3,0,3
+Amritsar,Other / not at junction,117,90,48,17,65
+Amritsar,Total,133,95,58,18,76
+Asansol,T-Junction,52,39,11,4,15
+Asansol,Y-Junction,9,5,4,1,5
+Asansol,Four arm Junction,19,12,7,4,11
+Asansol,Staggered Junction,71,59,28,11,39
+Asansol,Round about Junction,8,5,3,9,12
+Asansol,Other / not at junction,287,193,231,39,270
+Asansol,Total,446,313,284,68,352
+Aurangabad,T-Junction,71,32,37,11,48
+Aurangabad,Y-Junction,6,1,3,1,4
+Aurangabad,Four arm Junction,64,21,32,26,58
+Aurangabad,Staggered Junction,0,0,0,0,0
+Aurangabad,Round about Junction,5,2,0,3,3
+Aurangabad,Other / not at junction,414,143,245,76,321
+Aurangabad,Total,560,199,317,117,434
+Bengaluru,T-Junction,786,133,419,274,693
+Bengaluru,Y-Junction,217,22,96,101,197
+Bengaluru,Four arm Junction,819,111,445,269,714
+Bengaluru,Staggered Junction,553,81,293,194,487
+Bengaluru,Round about Junction,331,86,181,74,255
+Bengaluru,Other / not at junction,1978,335,1054,850,1904
+Bengaluru,Total,4684,768,2488,1762,4250
+Bhopal,T-Junction,362,39,23,244,267
+Bhopal,Y-Junction,346,34,37,229,266
+Bhopal,Four arm Junction,208,3,23,141,164
+Bhopal,Staggered Junction,806,54,37,664,701
+Bhopal,Round about Junction,205,16,2,153,155
+Bhopal,Other / not at junction,1360,113,101,976,1077
+Bhopal,Total,3287,259,223,2407,2630
+Chandigarh,T-Junction,5,1,0,5,5
+Chandigarh,Y-Junction,0,0,0,0,0
+Chandigarh,Four arm Junction,53,17,1,81,82
+Chandigarh,Staggered Junction,13,5,4,7,11
+Chandigarh,Round about Junction,13,2,0,9,9
+Chandigarh,Other / not at junction,221,79,12,156,168
+Chandigarh,Total,305,104,17,258,275
+Coimbatore,T-Junction,135,24,53,79,132
+Coimbatore,Y-Junction,62,5,27,42,69
+Coimbatore,Four arm Junction,52,5,19,39,58
+Coimbatore,Staggered Junction,0,0,0,0,0
+Coimbatore,Round about Junction,10,0,0,0,0
+Coimbatore,Other / not at junction,803,98,233,581,814
+Coimbatore,Total,1062,132,332,741,1073
+Chennai,T-Junction,481,83,197,234,431
+Chennai,Y-Junction,221,44,89,107,196
+Chennai,Four arm Junction,465,96,175,239,414
+Chennai,Staggered Junction,455,65,188,217,405
+Chennai,Round about Junction,540,68,223,313,536
+Chennai,Other / not at junction,4709,896,901,3819,4720
+Chennai,Total,6871,1252,1773,4929,6702
+Delhi,T-Junction,717,181,109,552,661
+Delhi,Y-Junction,354,72,40,340,380
+Delhi,Four arm Junction,801,198,89,637,726
+Delhi,Staggered Junction,462,99,77,338,415
+Delhi,Round about Junction,339,90,32,248,280
+Delhi,Other / not at junction,2937,823,431,2259,2690
+Delhi,Total,5610,1463,778,4374,5152
+Dhanbad,T-Junction,56,37,18,16,34
+Dhanbad,Y-Junction,50,41,14,4,18
+Dhanbad,Four arm Junction,16,11,4,2,6
+Dhanbad,Staggered Junction,22,16,5,4,9
+Dhanbad,Round about Junction,27,22,5,3,8
+Dhanbad,Other / not at junction,0,0,0,0,0
+Dhanbad,Total,171,127,46,29,75
+Faridabad,T-Junction,7,3,0,5,5
+Faridabad,Y-Junction,0,0,0,0,0
+Faridabad,Four arm Junction,101,35,11,80,91
+Faridabad,Staggered Junction,0,0,0,0,0
+Faridabad,Round about Junction,2,1,0,2,2
+Faridabad,Other / not at junction,579,225,90,447,537
+Faridabad,Total,689,264,101,534,635
+Ghaziabad,T-Junction,52,15,28,21,49
+Ghaziabad,Y-Junction,10,0,9,6,15
+Ghaziabad,Four arm Junction,138,63,71,22,93
+Ghaziabad,Staggered Junction,24,5,18,9,27
+Ghaziabad,Round about Junction,33,7,19,15,34
+Ghaziabad,Other / not at junction,633,295,245,143,388
+Ghaziabad,Total,890,385,390,216,606
+Gwalior,T-Junction,230,26,11,167,178
+Gwalior,Y-Junction,160,20,8,105,113
+Gwalior,Four arm Junction,359,45,16,255,271
+Gwalior,Staggered Junction,108,5,5,84,89
+Gwalior,Round about Junction,37,6,0,26,26
+Gwalior,Other / not at junction,1215,190,40,891,931
+Gwalior,Total,2109,292,80,1528,1608
+Hyderabad,T-Junction,286,28,28,235,263
+Hyderabad,Y-Junction,165,15,7,127,134
+Hyderabad,Four arm Junction,134,8,11,98,109
+Hyderabad,Staggered Junction,1909,182,125,1647,1772
+Hyderabad,Round about Junction,406,38,13,358,371
+Hyderabad,Other / not at junction,0,0,0,0,0
+Hyderabad,Total,2900,271,184,2465,2649
+Indore,T-Junction,916,95,16,785,801
+Indore,Y-Junction,868,85,12,734,746
+Indore,Four arm Junction,577,53,7,522,529
+Indore,Staggered Junction,71,6,0,63,63
+Indore,Round about Junction,655,72,6,613,619
+Indore,Other / not at junction,296,17,1,232,233
+Indore,Total,3383,328,42,2949,2991
+Jabalpur,T-Junction,962,114,187,838,1025
+Jabalpur,Y-Junction,495,43,56,434,490
+Jabalpur,Four arm Junction,624,49,81,567,648
+Jabalpur,Staggered Junction,319,64,61,255,316
+Jabalpur,Round about Junction,67,0,2,78,80
+Jabalpur,Other / not at junction,930,136,144,827,971
+Jabalpur,Total,3397,406,531,2999,3530
+Jaipur,T-Junction,348,68,111,189,300
+Jaipur,Y-Junction,73,15,28,34,62
+Jaipur,Four arm Junction,368,61,96,252,348
+Jaipur,Staggered Junction,48,5,6,47,53
+Jaipur,Round about Junction,80,22,29,34,63
+Jaipur,Other / not at junction,3354,1112,960,1795,2755
+Jaipur,Total,4271,1283,1230,2351,3581
+Jamshedpur,T-Junction,59,26,22,11,33
+Jamshedpur,Y-Junction,51,25,21,9,30
+Jamshedpur,Four arm Junction,34,18,19,4,23
+Jamshedpur,Staggered Junction,25,12,15,3,18
+Jamshedpur,Round about Junction,22,11,23,2,25
+Jamshedpur,Other / not at junction,0,0,0,0,0
+Jamshedpur,Total,191,92,100,29,129
+Jodhpur,T-Junction,76,27,17,32,49
+Jodhpur,Y-Junction,38,10,8,23,31
+Jodhpur,Four arm Junction,50,9,6,18,24
+Jodhpur,Staggered Junction,23,10,1,14,15
+Jodhpur,Round about Junction,34,5,3,29,32
+Jodhpur,Other / not at junction,896,528,242,441,683
+Jodhpur,Total,1117,589,277,557,834
+Kannur,T-Junction,109,15,87,64,151
+Kannur,Y-Junction,36,7,20,12,32
+Kannur,Four arm Junction,19,3,14,6,20
+Kannur,Staggered Junction,0,0,0,0,0
+Kannur,Round about Junction,5,0,3,3,6
+Kannur,Other / not at junction,488,57,281,321,602
+Kannur,Total,657,82,405,406,811
+Kanpur,T-Junction,54,28,34,7,41
+Kanpur,Y-Junction,33,16,24,4,28
+Kanpur,Four arm Junction,31,15,21,7,28
+Kanpur,Staggered Junction,136,63,71,17,88
+Kanpur,Round about Junction,241,106,126,32,158
+Kanpur,Other / not at junction,1012,464,559,141,700
+Kanpur,Total,1507,692,835,208,1043
+Kozhikode,T-Junction,344,21,268,80,348
+Kozhikode,Y-Junction,54,6,42,13,55
+Kozhikode,Four arm Junction,131,14,88,41,129
+Kozhikode,Staggered Junction,9,1,8,7,15
+Kozhikode,Round about Junction,6,1,5,1,6
+Kozhikode,Other / not at junction,1053,136,741,303,1044
+Kozhikode,Total,1597,179,1152,445,1597
+Kochi,T-Junction,411,19,323,102,425
+Kochi,Y-Junction,90,8,68,13,81
+Kochi,Four arm Junction,250,7,174,69,243
+Kochi,Staggered Junction,144,11,79,41,120
+Kochi,Round about Junction,10,0,5,4,9
+Kochi,Other / not at junction,1385,110,1048,328,1376
+Kochi,Total,2290,155,1697,557,2254
+Kolkata,T-Junction,485,22,235,142,377
+Kolkata,Y-Junction,286,6,142,107,249
+Kolkata,Four arm Junction,223,28,106,76,182
+Kolkata,Staggered Junction,133,3,67,59,126
+Kolkata,Round about Junction,91,4,53,27,80
+Kolkata,Other / not at junction,1282,204,624,366,990
+Kolkata,Total,2500,267,1227,777,2004
+Kollam,T-Junction,621,61,567,84,651
+Kollam,Y-Junction,113,12,107,23,130
+Kollam,Four arm Junction,145,17,121,37,158
+Kollam,Staggered Junction,68,9,57,7,64
+Kollam,Round about Junction,7,1,6,0,6
+Kollam,Other / not at junction,986,125,868,104,972
+Kollam,Total,1940,225,1726,255,1981
+Kota,T-Junction,47,7,6,37,43
+Kota,Y-Junction,19,3,3,12,15
+Kota,Four arm Junction,34,1,10,21,31
+Kota,Staggered Junction,0,0,0,0,0
+Kota,Round about Junction,41,4,8,32,40
+Kota,Other / not at junction,643,210,86,598,684
+Kota,Total,784,225,113,700,813
+Lucknow,T-Junction,250,115,102,41,143
+Lucknow,Y-Junction,136,62,46,32,78
+Lucknow,Four arm Junction,146,83,45,16,61
+Lucknow,Staggered Junction,0,0,0,0,0
+Lucknow,Round about Junction,54,24,19,14,33
+Lucknow,Other / not at junction,1099,297,295,321,616
+Lucknow,Total,1685,581,507,424,931
+Ludhiana,T-Junction,4,3,1,0,1
+Ludhiana,Y-Junction,4,3,1,0,1
+Ludhiana,Four arm Junction,0,0,0,0,0
+Ludhiana,Staggered Junction,10,5,4,1,5
+Ludhiana,Round about Junction,0,0,0,0,0
+Ludhiana,Other / not at junction,535,253,267,15,282
+Ludhiana,Total,553,264,273,16,289
+Madurai,T-Junction,52,8,29,32,61
+Madurai,Y-Junction,11,3,4,8,12
+Madurai,Four arm Junction,56,10,22,33,55
+Madurai,Staggered Junction,2,2,0,0,0
+Madurai,Round about Junction,5,1,4,1,5
+Madurai,Other / not at junction,740,169,-54,720,666
+Madurai,Total,866,193,5,794,799
+Malappuram,T-Junction,240,30,197,47,244
+Malappuram,Y-Junction,134,21,90,40,130
+Malappuram,Four arm Junction,48,7,31,11,42
+Malappuram,Staggered Junction,0,0,0,0,0
+Malappuram,Round about Junction,17,1,15,5,20
+Malappuram,Other / not at junction,2123,305,1722,668,2390
+Malappuram,Total,2562,364,2055,771,2826
+Meerut,T-Junction,76,35,15,27,42
+Meerut,Y-Junction,68,30,9,32,41
+Meerut,Four arm Junction,95,36,20,43,63
+Meerut,Staggered Junction,57,24,9,24,33
+Meerut,Round about Junction,60,22,11,28,39
+Meerut,Other / not at junction,600,266,92,334,426
+Meerut,Total,956,413,156,488,644
+Mumbai,T-Junction,38,5,25,12,37
+Mumbai,Y-Junction,26,0,17,11,28
+Mumbai,Four arm Junction,125,17,88,33,121
+Mumbai,Staggered Junction,43,4,30,18,48
+Mumbai,Round about Junction,22,1,12,4,16
+Mumbai,Other / not at junction,2618,420,1975,700,2675
+Mumbai,Total,2872,447,2147,778,2925
+Nagpur,T-Junction,120,18,72,59,131
+Nagpur,Y-Junction,59,9,44,25,69
+Nagpur,Four arm Junction,24,3,8,21,29
+Nagpur,Staggered Junction,0,0,0,0,0
+Nagpur,Round about Junction,36,7,23,17,40
+Nagpur,Other / not at junction,768,213,465,308,773
+Nagpur,Total,1007,250,612,430,1042
+Nashik,T-Junction,80,23,56,24,80
+Nashik,Y-Junction,6,2,4,0,4
+Nashik,Four arm Junction,86,23,53,31,84
+Nashik,Staggered Junction,2,2,0,0,0
+Nashik,Round about Junction,17,4,15,1,16
+Nashik,Other / not at junction,362,123,257,99,356
+Nashik,Total,553,177,385,155,540
+Patna,T-Junction,55,25,35,3,38
+Patna,Y-Junction,35,16,25,2,27
+Patna,Four arm Junction,25,6,25,0,25
+Patna,Staggered Junction,24,8,20,0,20
+Patna,Round about Junction,0,0,0,0,0
+Patna,Other / not at junction,385,137,188,16,204
+Patna,Total,524,192,293,21,314
+Pune,T-Junction,237,49,133,42,175
+Pune,Y-Junction,110,24,66,17,83
+Pune,Four arm Junction,100,29,47,15,62
+Pune,Staggered Junction,0,0,0,0,0
+Pune,Round about Junction,0,0,0,0,0
+Pune,Other / not at junction,344,104,217,89,306
+Pune,Total,791,206,463,163,626
+Raipur,T-Junction,581,172,23,273,296
+Raipur,Y-Junction,59,16,7,33,40
+Raipur,Four arm Junction,364,58,16,156,172
+Raipur,Staggered Junction,0,0,0,0,0
+Raipur,Round about Junction,0,0,0,0,0
+Raipur,Other / not at junction,1142,212,29,1044,1073
+Raipur,Total,2146,458,75,1506,1581
+Rajkot,T-Junction,35,12,10,10,20
+Rajkot,Y-Junction,2,0,0,2,2
+Rajkot,Four arm Junction,116,39,53,32,85
+Rajkot,Staggered Junction,66,12,36,18,54
+Rajkot,Round about Junction,74,19,26,31,57
+Rajkot,Other / not at junction,282,88,87,132,219
+Rajkot,Total,575,170,212,225,437
+Srinagar,T-Junction,0,0,0,0,0
+Srinagar,Y-Junction,0,0,0,0,0
+Srinagar,Four arm Junction,0,0,0,0,0
+Srinagar,Staggered Junction,0,0,0,0,0
+Srinagar,Round about Junction,0,0,0,0,0
+Srinagar,Other / not at junction,310,45,0,323,323
+Srinagar,Total,310,45,0,323,323
+Surat,T-Junction,96,49,52,15,67
+Surat,Y-Junction,27,8,13,4,17
+Surat,Four arm Junction,62,26,39,11,50
+Surat,Staggered Junction,69,27,35,21,56
+Surat,Round about Junction,49,10,29,19,48
+Surat,Other / not at junction,642,172,366,114,480
+Surat,Total,945,292,534,184,718
+Thiruvananthapuram,T-Junction,261,26,246,56,302
+Thiruvananthapuram,Y-Junction,137,13,119,29,148
+Thiruvananthapuram,Four arm Junction,162,15,149,36,185
+Thiruvananthapuram,Staggered Junction,123,18,108,22,130
+Thiruvananthapuram,Round about Junction,26,1,31,7,38
+Thiruvananthapuram,Other / not at junction,1286,132,1109,272,1381
+Thiruvananthapuram,Total,1995,205,1762,422,2184
+Thrissur,T-Junction,413,39,317,180,497
+Thrissur,Y-Junction,237,22,181,86,267
+Thrissur,Four arm Junction,143,5,94,69,163
+Thrissur,Staggered Junction,115,14,82,52,134
+Thrissur,Round about Junction,12,0,11,7,18
+Thrissur,Other / not at junction,1290,133,951,461,1412
+Thrissur,Total,2210,213,1636,855,2491
+Tiruchirappalli,T-Junction,1,0,0,0,0
+Tiruchirappalli,Y-Junction,18,6,0,17,17
+Tiruchirappalli,Four arm Junction,20,6,0,17,17
+Tiruchirappalli,Staggered Junction,235,53,27,252,279
+Tiruchirappalli,Round about Junction,53,14,5,36,41
+Tiruchirappalli,Other / not at junction,190,25,0,231,231
+Tiruchirappalli,Total,517,104,32,553,585
+Vadodara,T-Junction,33,4,15,11,26
+Vadodara,Y-Junction,10,1,6,5,11
+Vadodara,Four arm Junction,51,3,28,19,47
+Vadodara,Staggered Junction,30,11,10,9,19
+Vadodara,Round about Junction,18,0,11,7,18
+Vadodara,Other / not at junction,537,139,277,153,430
+Vadodara,Total,679,158,347,204,551
+Varanasi,T-Junction,64,31,17,17,34
+Varanasi,Y-Junction,41,18,12,14,26
+Varanasi,Four arm Junction,57,28,19,13,32
+Varanasi,Staggered Junction,38,15,10,12,22
+Varanasi,Round about Junction,31,10,8,9,17
+Varanasi,Other / not at junction,379,186,113,84,197
+Varanasi,Total,610,288,179,149,328
+Vijayawada,T-Junction,509,97,169,338,507
+Vijayawada,Y-Junction,109,23,35,53,88
+Vijayawada,Four arm Junction,267,67,78,159,237
+Vijayawada,Staggered Junction,61,9,18,42,60
+Vijayawada,Round about Junction,56,14,12,22,34
+Vijayawada,Other / not at junction,493,144,162,303,465
+Vijayawada,Total,1495,354,474,917,1391
+Visakhapatnam,T-Junction,267,46,161,71,232
+Visakhapatnam,Y-Junction,140,24,97,39,136
+Visakhapatnam,Four arm Junction,277,63,152,52,204
+Visakhapatnam,Staggered Junction,105,17,68,36,104
+Visakhapatnam,Round about Junction,51,17,37,7,44
+Visakhapatnam,Other / not at junction,866,156,515,235,750
+Visakhapatnam,Total,1706,323,1030,440,1470
+All 50 cities,T-Junction,11478,2083,4639,5632,10271
+All 50 cities,Y-Junction,5397,895,1785,3046,4831
+All 50 cities,Four arm Junction,8484,1593,2860,4470,7330
+All 50 cities,Staggered Junction,6700,1089,1768,4308,6076
+All 50 cities,Round about Junction,4173,831,1173,2446,3619
+All 50 cities,Other / not at junction,46549,11307,19241,22752,41993
+All 50 cities,Total,82781,17798,31466,42654,74120

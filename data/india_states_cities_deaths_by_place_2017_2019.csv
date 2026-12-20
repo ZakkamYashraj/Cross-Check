@@ -1,0 +1,1912 @@
+level,name,year,place,died_male,died_female,died
+state,Andhra Pradesh,2017,Near school / college,724,124,848
+state,Andhra Pradesh,2017,Near homes,2141,357,2498
+state,Andhra Pradesh,2017,Near religious place,199,39,238
+state,Andhra Pradesh,2017,Near recreation place / cinema,235,55,290
+state,Andhra Pradesh,2017,Near factory / industrial area,245,46,291
+state,Andhra Pradesh,2017,Other,3228,487,3715
+state,Andhra Pradesh,2017,At pedestrian crossing,147,33,180
+state,Arunachal Pradesh,2017,Near school / college,2,2,4
+state,Arunachal Pradesh,2017,Near homes,20,4,24
+state,Arunachal Pradesh,2017,Near religious place,1,1,2
+state,Arunachal Pradesh,2017,Near recreation place / cinema,0,0,0
+state,Arunachal Pradesh,2017,Near factory / industrial area,0,0,0
+state,Arunachal Pradesh,2017,Other,34,7,41
+state,Arunachal Pradesh,2017,At pedestrian crossing,1,0,1
+state,Assam,2017,Near school / college,237,43,280
+state,Assam,2017,Near homes,677,65,742
+state,Assam,2017,Near religious place,231,19,250
+state,Assam,2017,Near recreation place / cinema,129,14,143
+state,Assam,2017,Near factory / industrial area,135,18,153
+state,Assam,2017,Other,897,118,1015
+state,Assam,2017,At pedestrian crossing,13,1,14
+state,Bihar,2017,Near school / college,863,163,1026
+state,Bihar,2017,Near homes,2547,574,3121
+state,Bihar,2017,Near religious place,138,54,192
+state,Bihar,2017,Near recreation place / cinema,164,50,214
+state,Bihar,2017,Near factory / industrial area,146,13,159
+state,Bihar,2017,Other,625,144,769
+state,Bihar,2017,At pedestrian crossing,62,11,73
+state,Chhattisgarh,2017,Near school / college,147,23,170
+state,Chhattisgarh,2017,Near homes,1019,194,1213
+state,Chhattisgarh,2017,Near religious place,93,17,110
+state,Chhattisgarh,2017,Near recreation place / cinema,92,16,108
+state,Chhattisgarh,2017,Near factory / industrial area,108,13,121
+state,Chhattisgarh,2017,Other,2111,252,2363
+state,Chhattisgarh,2017,At pedestrian crossing,36,15,51
+state,Goa,2017,Near school / college,14,1,15
+state,Goa,2017,Near homes,139,13,152
+state,Goa,2017,Near religious place,19,4,23
+state,Goa,2017,Near recreation place / cinema,8,0,8
+state,Goa,2017,Near factory / industrial area,18,0,18
+state,Goa,2017,Other,97,20,117
+state,Goa,2017,At pedestrian crossing,1,0,1
+state,Gujarat,2017,Near school / college,498,86,584
+state,Gujarat,2017,Near homes,2358,415,2774
+state,Gujarat,2017,Near religious place,295,69,364
+state,Gujarat,2017,Near recreation place / cinema,193,51,244
+state,Gujarat,2017,Near factory / industrial area,611,111,722
+state,Gujarat,2017,Other,2528,398,2926
+state,Gujarat,2017,At pedestrian crossing,37,12,49
+state,Haryana,2017,Near school / college,245,39,284
+state,Haryana,2017,Near homes,1274,149,1423
+state,Haryana,2017,Near religious place,141,25,166
+state,Haryana,2017,Near recreation place / cinema,108,15,123
+state,Haryana,2017,Near factory / industrial area,574,64,638
+state,Haryana,2017,Other,2286,253,2539
+state,Haryana,2017,At pedestrian crossing,244,52,296
+state,Himachal Pradesh,2017,Near school / college,201,36,237
+state,Himachal Pradesh,2017,Near homes,508,80,588
+state,Himachal Pradesh,2017,Near religious place,64,12,76
+state,Himachal Pradesh,2017,Near recreation place / cinema,25,4,29
+state,Himachal Pradesh,2017,Near factory / industrial area,79,15,94
+state,Himachal Pradesh,2017,Other,117,19,136
+state,Himachal Pradesh,2017,At pedestrian crossing,18,2,20
+state,Jammu & Kashmir,2017,Near school / college,36,12,48
+state,Jammu & Kashmir,2017,Near homes,254,60,314
+state,Jammu & Kashmir,2017,Near religious place,15,4,19
+state,Jammu & Kashmir,2017,Near recreation place / cinema,7,0,7
+state,Jammu & Kashmir,2017,Near factory / industrial area,21,4,25
+state,Jammu & Kashmir,2017,Other,382,69,451
+state,Jammu & Kashmir,2017,At pedestrian crossing,11,1,12
+state,Jharkhand,2017,Near school / college,591,53,644
+state,Jharkhand,2017,Near homes,865,86,951
+state,Jharkhand,2017,Near religious place,428,37,465
+state,Jharkhand,2017,Near recreation place / cinema,599,42,641
+state,Jharkhand,2017,Near factory / industrial area,386,94,480
+state,Jharkhand,2017,Other,40,3,43
+state,Jharkhand,2017,At pedestrian crossing,29,3,32
+state,Karnataka,2017,Near school / college,440,77,517
+state,Karnataka,2017,Near homes,1136,204,1340
+state,Karnataka,2017,Near religious place,226,31,257
+state,Karnataka,2017,Near recreation place / cinema,321,55,376
+state,Karnataka,2017,Near factory / industrial area,289,60,349
+state,Karnataka,2017,Other,6648,972,7620
+state,Karnataka,2017,At pedestrian crossing,118,32,150
+state,Kerala,2017,Near school / college,392,67,459
+state,Kerala,2017,Near homes,1441,304,1745
+state,Kerala,2017,Near religious place,251,46,297
+state,Kerala,2017,Near recreation place / cinema,132,23,155
+state,Kerala,2017,Near factory / industrial area,103,10,113
+state,Kerala,2017,Other,1055,223,1278
+state,Kerala,2017,At pedestrian crossing,62,22,84
+state,Madhya Pradesh,2017,Near school / college,526,107,633
+state,Madhya Pradesh,2017,Near homes,3382,621,4003
+state,Madhya Pradesh,2017,Near religious place,427,95,522
+state,Madhya Pradesh,2017,Near recreation place / cinema,187,56,243
+state,Madhya Pradesh,2017,Near factory / industrial area,430,68,498
+state,Madhya Pradesh,2017,Other,3855,613,4468
+state,Madhya Pradesh,2017,At pedestrian crossing,65,11,76
+state,Maharashtra,2017,Near school / college,545,108,653
+state,Maharashtra,2017,Near homes,4085,609,4694
+state,Maharashtra,2017,Near religious place,530,120,650
+state,Maharashtra,2017,Near recreation place / cinema,208,48,256
+state,Maharashtra,2017,Near factory / industrial area,709,127,836
+state,Maharashtra,2017,Other,5058,665,5723
+state,Maharashtra,2017,At pedestrian crossing,167,41,208
+state,Manipur,2017,Near school / college,15,5,20
+state,Manipur,2017,Near homes,67,8,75
+state,Manipur,2017,Near religious place,1,1,2
+state,Manipur,2017,Near recreation place / cinema,11,0,11
+state,Manipur,2017,Near factory / industrial area,1,1,2
+state,Manipur,2017,Other,21,1,22
+state,Manipur,2017,At pedestrian crossing,0,0,0
+state,Meghalaya,2017,Near school / college,2,3,5
+state,Meghalaya,2017,Near homes,62,24,86
+state,Meghalaya,2017,Near religious place,66,4,70
+state,Meghalaya,2017,Near recreation place / cinema,1,0,1
+state,Meghalaya,2017,Near factory / industrial area,5,0,5
+state,Meghalaya,2017,Other,55,10,65
+state,Meghalaya,2017,At pedestrian crossing,0,0,0
+state,Mizoram,2017,Near school / college,5,1,6
+state,Mizoram,2017,Near homes,34,19,53
+state,Mizoram,2017,Near religious place,5,0,5
+state,Mizoram,2017,Near recreation place / cinema,3,0,3
+state,Mizoram,2017,Near factory / industrial area,0,0,0
+state,Mizoram,2017,Other,0,0,0
+state,Mizoram,2017,At pedestrian crossing,0,0,0
+state,Nagaland,2017,Near school / college,7,1,8
+state,Nagaland,2017,Near homes,21,3,24
+state,Nagaland,2017,Near religious place,1,0,1
+state,Nagaland,2017,Near recreation place / cinema,0,0,0
+state,Nagaland,2017,Near factory / industrial area,1,0,1
+state,Nagaland,2017,Other,11,0,11
+state,Nagaland,2017,At pedestrian crossing,0,0,0
+state,Odisha,2017,Near school / college,177,17,194
+state,Odisha,2017,Near homes,766,66,832
+state,Odisha,2017,Near religious place,117,5,122
+state,Odisha,2017,Near recreation place / cinema,361,41,402
+state,Odisha,2017,Near factory / industrial area,171,21,192
+state,Odisha,2017,Other,2474,248,2722
+state,Odisha,2017,At pedestrian crossing,148,11,159
+state,Punjab,2017,Near school / college,380,68,448
+state,Punjab,2017,Near homes,1565,206,1771
+state,Punjab,2017,Near religious place,270,48,318
+state,Punjab,2017,Near recreation place / cinema,200,43,243
+state,Punjab,2017,Near factory / industrial area,349,59,408
+state,Punjab,2017,Other,1180,183,1363
+state,Punjab,2017,At pedestrian crossing,49,3,52
+state,Rajasthan,2017,Near school / college,328,61,389
+state,Rajasthan,2017,Near homes,1592,298,1890
+state,Rajasthan,2017,Near religious place,204,34,238
+state,Rajasthan,2017,Near recreation place / cinema,83,16,99
+state,Rajasthan,2017,Near factory / industrial area,380,60,440
+state,Rajasthan,2017,Other,6405,858,7263
+state,Rajasthan,2017,At pedestrian crossing,96,29,125
+state,Sikkim,2017,Near school / college,1,0,1
+state,Sikkim,2017,Near homes,17,2,19
+state,Sikkim,2017,Near religious place,3,0,3
+state,Sikkim,2017,Near recreation place / cinema,0,0,0
+state,Sikkim,2017,Near factory / industrial area,2,0,2
+state,Sikkim,2017,Other,29,9,38
+state,Sikkim,2017,At pedestrian crossing,0,0,0
+state,Tamil Nadu,2017,Near school / college,1293,241,1534
+state,Tamil Nadu,2017,Near homes,4261,810,5071
+state,Tamil Nadu,2017,Near religious place,963,206,1169
+state,Tamil Nadu,2017,Near recreation place / cinema,1261,225,1486
+state,Tamil Nadu,2017,Near factory / industrial area,1413,267,1680
+state,Tamil Nadu,2017,Other,4059,679,4738
+state,Tamil Nadu,2017,At pedestrian crossing,378,101,479
+state,Telangana,2017,Near school / college,463,70,533
+state,Telangana,2017,Near homes,700,160,860
+state,Telangana,2017,Near religious place,251,33,284
+state,Telangana,2017,Near recreation place / cinema,508,59,567
+state,Telangana,2017,Near factory / industrial area,412,54,466
+state,Telangana,2017,Other,3226,370,3596
+state,Telangana,2017,At pedestrian crossing,238,52,290
+state,Tripura,2017,Near school / college,26,2,28
+state,Tripura,2017,Near homes,37,7,44
+state,Tripura,2017,Near religious place,10,2,12
+state,Tripura,2017,Near recreation place / cinema,17,2,19
+state,Tripura,2017,Near factory / industrial area,3,0,3
+state,Tripura,2017,Other,52,4,56
+state,Tripura,2017,At pedestrian crossing,1,0,1
+state,Uttar Pradesh,2017,Near school / college,3911,626,4537
+state,Uttar Pradesh,2017,Near homes,6643,1061,7704
+state,Uttar Pradesh,2017,Near religious place,944,203,1147
+state,Uttar Pradesh,2017,Near recreation place / cinema,584,140,724
+state,Uttar Pradesh,2017,Near factory / industrial area,869,147,1016
+state,Uttar Pradesh,2017,Other,4444,947,5392
+state,Uttar Pradesh,2017,At pedestrian crossing,192,49,241
+state,Uttarakhand,2017,Near school / college,103,29,132
+state,Uttarakhand,2017,Near homes,108,26,134
+state,Uttarakhand,2017,Near religious place,37,14,51
+state,Uttarakhand,2017,Near recreation place / cinema,29,11,40
+state,Uttarakhand,2017,Near factory / industrial area,63,15,78
+state,Uttarakhand,2017,Other,346,117,463
+state,Uttarakhand,2017,At pedestrian crossing,16,4,20
+state,West Bengal,2017,Near school / college,252,42,294
+state,West Bengal,2017,Near homes,1459,211,1670
+state,West Bengal,2017,Near religious place,132,28,160
+state,West Bengal,2017,Near recreation place / cinema,220,26,246
+state,West Bengal,2017,Near factory / industrial area,292,47,339
+state,West Bengal,2017,Other,2564,376,2940
+state,West Bengal,2017,At pedestrian crossing,145,18,163
+union territory,Andaman & Nicobar Islands,2017,Near school / college,2,0,2
+union territory,Andaman & Nicobar Islands,2017,Near homes,9,3,12
+union territory,Andaman & Nicobar Islands,2017,Near religious place,1,0,1
+union territory,Andaman & Nicobar Islands,2017,Near recreation place / cinema,0,0,0
+union territory,Andaman & Nicobar Islands,2017,Near factory / industrial area,0,0,0
+union territory,Andaman & Nicobar Islands,2017,Other,5,1,6
+union territory,Andaman & Nicobar Islands,2017,At pedestrian crossing,0,0,0
+union territory,Chandigarh,2017,Near school / college,5,1,6
+union territory,Chandigarh,2017,Near homes,4,2,6
+union territory,Chandigarh,2017,Near religious place,3,0,3
+union territory,Chandigarh,2017,Near recreation place / cinema,2,0,2
+union territory,Chandigarh,2017,Near factory / industrial area,8,1,9
+union territory,Chandigarh,2017,Other,71,12,83
+union territory,Chandigarh,2017,At pedestrian crossing,2,1,3
+union territory,Dadra & Nagar Haveli,2017,Near school / college,0,0,0
+union territory,Dadra & Nagar Haveli,2017,Near homes,8,3,11
+union territory,Dadra & Nagar Haveli,2017,Near religious place,0,0,0
+union territory,Dadra & Nagar Haveli,2017,Near recreation place / cinema,0,0,0
+union territory,Dadra & Nagar Haveli,2017,Near factory / industrial area,9,1,10
+union territory,Dadra & Nagar Haveli,2017,Other,18,3,21
+union territory,Dadra & Nagar Haveli,2017,At pedestrian crossing,0,1,1
+union territory,Daman & Diu,2017,Near school / college,2,0,2
+union territory,Daman & Diu,2017,Near homes,3,0,3
+union territory,Daman & Diu,2017,Near religious place,1,0,1
+union territory,Daman & Diu,2017,Near recreation place / cinema,6,1,7
+union territory,Daman & Diu,2017,Near factory / industrial area,8,2,10
+union territory,Daman & Diu,2017,Other,13,0,13
+union territory,Daman & Diu,2017,At pedestrian crossing,0,0,0
+union territory,Delhi,2017,Near school / college,98,14,112
+union territory,Delhi,2017,Near homes,367,42,409
+union territory,Delhi,2017,Near religious place,25,5,30
+union territory,Delhi,2017,Near recreation place / cinema,23,3,26
+union territory,Delhi,2017,Near factory / industrial area,51,6,57
+union territory,Delhi,2017,Other,873,77,950
+union territory,Delhi,2017,At pedestrian crossing,50,4,54
+union territory,Lakshadweep,2017,Near school / college,0,0,0
+union territory,Lakshadweep,2017,Near homes,0,0,0
+union territory,Lakshadweep,2017,Near religious place,0,0,0
+union territory,Lakshadweep,2017,Near recreation place / cinema,0,0,0
+union territory,Lakshadweep,2017,Near factory / industrial area,0,0,0
+union territory,Lakshadweep,2017,Other,0,0,0
+union territory,Lakshadweep,2017,At pedestrian crossing,0,0,0
+union territory,Puducherry,2017,Near school / college,178,5,183
+union territory,Puducherry,2017,Near homes,25,1,26
+union territory,Puducherry,2017,Near religious place,0,0,0
+union territory,Puducherry,2017,Near recreation place / cinema,0,0,0
+union territory,Puducherry,2017,Near factory / industrial area,0,0,0
+union territory,Puducherry,2017,Other,18,0,18
+union territory,Puducherry,2017,At pedestrian crossing,0,0,0
+india,All India,2017,Near school / college,12709,2127,14836
+india,All India,2017,Near homes,39594,6687,46282
+india,All India,2017,Near religious place,6092,1156,7248
+india,All India,2017,Near recreation place / cinema,5717,996,6713
+india,All India,2017,Near factory / industrial area,7891,1324,9215
+india,All India,2017,Other,54825,8138,62964
+india,All India,2017,At pedestrian crossing,2326,509,2835
+city,Agra,2017,Near school / college,7,3,10
+city,Agra,2017,Near homes,72,6,78
+city,Agra,2017,Near religious place,4,1,5
+city,Agra,2017,Near recreation place / cinema,2,0,2
+city,Agra,2017,Near factory / industrial area,1,0,1
+city,Agra,2017,Other,162,20,182
+city,Agra,2017,At pedestrian crossing,0,0,0
+city,Ahmedabad,2017,Near school / college,8,4,12
+city,Ahmedabad,2017,Near homes,254,44,298
+city,Ahmedabad,2017,Near religious place,3,2,5
+city,Ahmedabad,2017,Near recreation place / cinema,1,2,3
+city,Ahmedabad,2017,Near factory / industrial area,9,1,10
+city,Ahmedabad,2017,Other,17,2,19
+city,Ahmedabad,2017,At pedestrian crossing,2,0,2
+city,Allahabad,2017,Near school / college,25,18,43
+city,Allahabad,2017,Near homes,27,19,46
+city,Allahabad,2017,Near religious place,21,15,36
+city,Allahabad,2017,Near recreation place / cinema,23,17,40
+city,Allahabad,2017,Near factory / industrial area,25,13,38
+city,Allahabad,2017,Other,43,31,74
+city,Allahabad,2017,At pedestrian crossing,29,21,50
+city,Amritsar,2017,Near school / college,1,0,1
+city,Amritsar,2017,Near homes,8,3,11
+city,Amritsar,2017,Near religious place,0,0,0
+city,Amritsar,2017,Near recreation place / cinema,0,0,0
+city,Amritsar,2017,Near factory / industrial area,18,1,19
+city,Amritsar,2017,Other,29,7,36
+city,Amritsar,2017,At pedestrian crossing,0,0,0
+city,Asansol,2017,Near school / college,3,0,3
+city,Asansol,2017,Near homes,10,0,10
+city,Asansol,2017,Near religious place,0,0,0
+city,Asansol,2017,Near recreation place / cinema,3,0,3
+city,Asansol,2017,Near factory / industrial area,1,0,1
+city,Asansol,2017,Other,157,20,177
+city,Asansol,2017,At pedestrian crossing,0,0,0
+city,Aurangabad,2017,Near school / college,17,4,21
+city,Aurangabad,2017,Near homes,105,22,127
+city,Aurangabad,2017,Near religious place,0,1,1
+city,Aurangabad,2017,Near recreation place / cinema,1,0,1
+city,Aurangabad,2017,Near factory / industrial area,15,2,17
+city,Aurangabad,2017,Other,2,2,4
+city,Aurangabad,2017,At pedestrian crossing,18,4,22
+city,Bengaluru,2017,Near school / college,21,5,26
+city,Bengaluru,2017,Near homes,87,13,100
+city,Bengaluru,2017,Near religious place,17,4,21
+city,Bengaluru,2017,Near recreation place / cinema,13,3,16
+city,Bengaluru,2017,Near factory / industrial area,43,4,47
+city,Bengaluru,2017,Other,336,75,411
+city,Bengaluru,2017,At pedestrian crossing,8,13,21
+city,Bhopal,2017,Near school / college,6,3,9
+city,Bhopal,2017,Near homes,28,6,34
+city,Bhopal,2017,Near religious place,5,0,5
+city,Bhopal,2017,Near recreation place / cinema,7,1,8
+city,Bhopal,2017,Near factory / industrial area,4,1,5
+city,Bhopal,2017,Other,79,20,99
+city,Bhopal,2017,At pedestrian crossing,0,0,0
+city,Chandigarh,2017,Near school / college,5,1,6
+city,Chandigarh,2017,Near homes,4,2,6
+city,Chandigarh,2017,Near religious place,3,0,3
+city,Chandigarh,2017,Near recreation place / cinema,2,0,2
+city,Chandigarh,2017,Near factory / industrial area,8,1,9
+city,Chandigarh,2017,Other,69,11,80
+city,Chandigarh,2017,At pedestrian crossing,2,1,3
+city,Chennai,2017,Near school / college,132,26,158
+city,Chennai,2017,Near homes,496,47,543
+city,Chennai,2017,Near religious place,62,31,93
+city,Chennai,2017,Near recreation place / cinema,24,12,36
+city,Chennai,2017,Near factory / industrial area,31,3,34
+city,Chennai,2017,Other,350,85,435
+city,Chennai,2017,At pedestrian crossing,0,0,0
+city,Coimbatore,2017,Near school / college,69,15,84
+city,Coimbatore,2017,Near homes,22,5,27
+city,Coimbatore,2017,Near religious place,6,3,9
+city,Coimbatore,2017,Near recreation place / cinema,3,0,3
+city,Coimbatore,2017,Near factory / industrial area,126,28,154
+city,Coimbatore,2017,Other,0,0,0
+city,Coimbatore,2017,At pedestrian crossing,0,0,0
+city,Delhi,2017,Near school / college,89,13,102
+city,Delhi,2017,Near homes,323,31,354
+city,Delhi,2017,Near religious place,33,2,35
+city,Delhi,2017,Near recreation place / cinema,21,2,23
+city,Delhi,2017,Near factory / industrial area,43,4,47
+city,Delhi,2017,Other,739,69,808
+city,Delhi,2017,At pedestrian crossing,34,3,37
+city,Dhanbad,2017,Near school / college,14,0,14
+city,Dhanbad,2017,Near homes,22,4,26
+city,Dhanbad,2017,Near religious place,13,2,15
+city,Dhanbad,2017,Near recreation place / cinema,17,0,17
+city,Dhanbad,2017,Near factory / industrial area,23,5,28
+city,Dhanbad,2017,Other,0,0,0
+city,Dhanbad,2017,At pedestrian crossing,0,0,0
+city,Durg Bhilainagar,2017,Near school / college,3,1,4
+city,Durg Bhilainagar,2017,Near homes,105,15,120
+city,Durg Bhilainagar,2017,Near religious place,10,0,10
+city,Durg Bhilainagar,2017,Near recreation place / cinema,13,0,13
+city,Durg Bhilainagar,2017,Near factory / industrial area,0,0,0
+city,Durg Bhilainagar,2017,Other,0,0,0
+city,Durg Bhilainagar,2017,At pedestrian crossing,5,0,5
+city,Faridabad,2017,Near school / college,3,1,4
+city,Faridabad,2017,Near homes,24,2,26
+city,Faridabad,2017,Near religious place,0,0,0
+city,Faridabad,2017,Near recreation place / cinema,0,0,0
+city,Faridabad,2017,Near factory / industrial area,51,0,51
+city,Faridabad,2017,Other,53,3,56
+city,Faridabad,2017,At pedestrian crossing,109,30,139
+city,Ghaziabad,2017,Near school / college,35,2,37
+city,Ghaziabad,2017,Near homes,25,3,28
+city,Ghaziabad,2017,Near religious place,14,2,16
+city,Ghaziabad,2017,Near recreation place / cinema,13,4,17
+city,Ghaziabad,2017,Near factory / industrial area,23,1,24
+city,Ghaziabad,2017,Other,87,15,102
+city,Ghaziabad,2017,At pedestrian crossing,3,0,3
+city,Gwalior,2017,Near school / college,6,4,10
+city,Gwalior,2017,Near homes,118,22,140
+city,Gwalior,2017,Near religious place,9,0,9
+city,Gwalior,2017,Near recreation place / cinema,5,0,5
+city,Gwalior,2017,Near factory / industrial area,0,0,0
+city,Gwalior,2017,Other,0,0,0
+city,Gwalior,2017,At pedestrian crossing,0,0,0
+city,Hyderabad,2017,Near school / college,38,3,41
+city,Hyderabad,2017,Near homes,49,4,53
+city,Hyderabad,2017,Near religious place,60,0,60
+city,Hyderabad,2017,Near recreation place / cinema,58,0,58
+city,Hyderabad,2017,Near factory / industrial area,0,0,0
+city,Hyderabad,2017,Other,73,22,95
+city,Hyderabad,2017,At pedestrian crossing,3,0,3
+city,Indore,2017,Near school / college,7,7,14
+city,Indore,2017,Near homes,23,8,31
+city,Indore,2017,Near religious place,14,3,17
+city,Indore,2017,Near recreation place / cinema,19,1,20
+city,Indore,2017,Near factory / industrial area,7,2,9
+city,Indore,2017,Other,200,23,223
+city,Indore,2017,At pedestrian crossing,0,0,0
+city,Jabalpur,2017,Near school / college,41,1,42
+city,Jabalpur,2017,Near homes,29,2,31
+city,Jabalpur,2017,Near religious place,11,0,11
+city,Jabalpur,2017,Near recreation place / cinema,1,0,1
+city,Jabalpur,2017,Near factory / industrial area,9,0,9
+city,Jabalpur,2017,Other,73,22,95
+city,Jabalpur,2017,At pedestrian crossing,0,0,0
+city,Jaipur,2017,Near school / college,21,7,28
+city,Jaipur,2017,Near homes,195,32,227
+city,Jaipur,2017,Near religious place,16,5,21
+city,Jaipur,2017,Near recreation place / cinema,34,8,42
+city,Jaipur,2017,Near factory / industrial area,42,7,49
+city,Jaipur,2017,Other,320,64,384
+city,Jaipur,2017,At pedestrian crossing,47,15,62
+city,Jamshedpur,2017,Near school / college,12,1,13
+city,Jamshedpur,2017,Near homes,15,2,17
+city,Jamshedpur,2017,Near religious place,16,2,18
+city,Jamshedpur,2017,Near recreation place / cinema,21,2,23
+city,Jamshedpur,2017,Near factory / industrial area,8,3,11
+city,Jamshedpur,2017,Other,8,1,9
+city,Jamshedpur,2017,At pedestrian crossing,6,1,7
+city,Jodhpur,2017,Near school / college,44,5,49
+city,Jodhpur,2017,Near homes,69,5,74
+city,Jodhpur,2017,Near religious place,25,5,30
+city,Jodhpur,2017,Near recreation place / cinema,18,1,19
+city,Jodhpur,2017,Near factory / industrial area,73,4,77
+city,Jodhpur,2017,Other,23,10,33
+city,Jodhpur,2017,At pedestrian crossing,8,2,10
+city,Kannur,2017,Near school / college,8,1,9
+city,Kannur,2017,Near homes,44,7,51
+city,Kannur,2017,Near religious place,4,0,4
+city,Kannur,2017,Near recreation place / cinema,1,0,1
+city,Kannur,2017,Near factory / industrial area,1,0,1
+city,Kannur,2017,Other,1,0,1
+city,Kannur,2017,At pedestrian crossing,1,0,1
+city,Kanpur,2017,Near school / college,84,2,86
+city,Kanpur,2017,Near homes,374,64,438
+city,Kanpur,2017,Near religious place,22,2,24
+city,Kanpur,2017,Near recreation place / cinema,8,1,9
+city,Kanpur,2017,Near factory / industrial area,18,2,20
+city,Kanpur,2017,Other,0,0,0
+city,Kanpur,2017,At pedestrian crossing,0,0,0
+city,Kochi,2017,Near school / college,13,1,14
+city,Kochi,2017,Near homes,22,6,28
+city,Kochi,2017,Near religious place,14,2,16
+city,Kochi,2017,Near recreation place / cinema,19,2,21
+city,Kochi,2017,Near factory / industrial area,17,4,21
+city,Kochi,2017,Other,11,0,11
+city,Kochi,2017,At pedestrian crossing,20,6,26
+city,Kolkata,2017,Near school / college,27,8,35
+city,Kolkata,2017,Near homes,87,12,99
+city,Kolkata,2017,Near religious place,14,5,19
+city,Kolkata,2017,Near recreation place / cinema,76,9,85
+city,Kolkata,2017,Near factory / industrial area,47,19,66
+city,Kolkata,2017,Other,0,0,0
+city,Kolkata,2017,At pedestrian crossing,23,2,25
+city,Kollam,2017,Near school / college,12,7,19
+city,Kollam,2017,Near homes,114,25,139
+city,Kollam,2017,Near religious place,4,2,6
+city,Kollam,2017,Near recreation place / cinema,2,0,2
+city,Kollam,2017,Near factory / industrial area,7,1,8
+city,Kollam,2017,Other,28,7,35
+city,Kollam,2017,At pedestrian crossing,3,1,4
+city,Kota,2017,Near school / college,2,1,3
+city,Kota,2017,Near homes,28,5,33
+city,Kota,2017,Near religious place,1,0,1
+city,Kota,2017,Near recreation place / cinema,1,0,1
+city,Kota,2017,Near factory / industrial area,25,5,30
+city,Kota,2017,Other,22,3,25
+city,Kota,2017,At pedestrian crossing,0,0,0
+city,Kozhikode,2017,Near school / college,5,1,6
+city,Kozhikode,2017,Near homes,137,34,171
+city,Kozhikode,2017,Near religious place,1,1,2
+city,Kozhikode,2017,Near recreation place / cinema,0,0,0
+city,Kozhikode,2017,Near factory / industrial area,0,0,0
+city,Kozhikode,2017,Other,0,0,0
+city,Kozhikode,2017,At pedestrian crossing,5,0,5
+city,Lucknow,2017,Near school / college,15,1,16
+city,Lucknow,2017,Near homes,26,8,34
+city,Lucknow,2017,Near religious place,0,0,0
+city,Lucknow,2017,Near recreation place / cinema,11,0,11
+city,Lucknow,2017,Near factory / industrial area,0,0,0
+city,Lucknow,2017,Other,274,26,300
+city,Lucknow,2017,At pedestrian crossing,6,4,10
+city,Ludhiana,2017,Near school / college,11,1,12
+city,Ludhiana,2017,Near homes,106,21,127
+city,Ludhiana,2017,Near religious place,12,1,13
+city,Ludhiana,2017,Near recreation place / cinema,6,1,7
+city,Ludhiana,2017,Near factory / industrial area,37,6,43
+city,Ludhiana,2017,Other,120,21,141
+city,Ludhiana,2017,At pedestrian crossing,7,1,8
+city,Madurai,2017,Near school / college,9,1,10
+city,Madurai,2017,Near homes,41,12,53
+city,Madurai,2017,Near religious place,7,4,11
+city,Madurai,2017,Near recreation place / cinema,44,3,47
+city,Madurai,2017,Near factory / industrial area,29,4,33
+city,Madurai,2017,Other,0,0,0
+city,Madurai,2017,At pedestrian crossing,30,5,35
+city,Malappuram,2017,Near school / college,22,6,28
+city,Malappuram,2017,Near homes,76,11,87
+city,Malappuram,2017,Near religious place,11,3,14
+city,Malappuram,2017,Near recreation place / cinema,9,1,10
+city,Malappuram,2017,Near factory / industrial area,6,0,6
+city,Malappuram,2017,Other,6,1,7
+city,Malappuram,2017,At pedestrian crossing,1,0,1
+city,Meerut,2017,Near school / college,43,7,50
+city,Meerut,2017,Near homes,71,10,81
+city,Meerut,2017,Near religious place,35,4,39
+city,Meerut,2017,Near recreation place / cinema,28,5,33
+city,Meerut,2017,Near factory / industrial area,12,2,14
+city,Meerut,2017,Other,0,0,0
+city,Meerut,2017,At pedestrian crossing,0,0,0
+city,Mumbai,2017,Near school / college,39,6,45
+city,Mumbai,2017,Near homes,252,53,305
+city,Mumbai,2017,Near religious place,36,4,40
+city,Mumbai,2017,Near recreation place / cinema,34,13,47
+city,Mumbai,2017,Near factory / industrial area,26,3,29
+city,Mumbai,2017,Other,48,10,58
+city,Mumbai,2017,At pedestrian crossing,53,13,66
+city,Nagpur,2017,Near school / college,22,7,29
+city,Nagpur,2017,Near homes,210,32,242
+city,Nagpur,2017,Near religious place,7,1,8
+city,Nagpur,2017,Near recreation place / cinema,6,2,8
+city,Nagpur,2017,Near factory / industrial area,6,0,6
+city,Nagpur,2017,Other,0,0,0
+city,Nagpur,2017,At pedestrian crossing,4,4,8
+city,Nashik,2017,Near school / college,4,0,4
+city,Nashik,2017,Near homes,112,19,131
+city,Nashik,2017,Near religious place,0,0,0
+city,Nashik,2017,Near recreation place / cinema,1,0,1
+city,Nashik,2017,Near factory / industrial area,23,13,36
+city,Nashik,2017,Other,0,0,0
+city,Nashik,2017,At pedestrian crossing,0,0,0
+city,Patna,2017,Near school / college,1,3,4
+city,Patna,2017,Near homes,192,4,196
+city,Patna,2017,Near religious place,1,2,3
+city,Patna,2017,Near recreation place / cinema,38,1,39
+city,Patna,2017,Near factory / industrial area,65,0,65
+city,Patna,2017,Other,0,0,0
+city,Patna,2017,At pedestrian crossing,13,0,13
+city,Pune,2017,Near school / college,14,1,15
+city,Pune,2017,Near homes,119,30,149
+city,Pune,2017,Near religious place,10,5,15
+city,Pune,2017,Near recreation place / cinema,11,2,13
+city,Pune,2017,Near factory / industrial area,18,7,25
+city,Pune,2017,Other,114,20,134
+city,Pune,2017,At pedestrian crossing,0,0,0
+city,Raipur,2017,Near school / college,7,1,8
+city,Raipur,2017,Near homes,25,3,28
+city,Raipur,2017,Near religious place,10,1,11
+city,Raipur,2017,Near recreation place / cinema,6,0,6
+city,Raipur,2017,Near factory / industrial area,8,1,9
+city,Raipur,2017,Other,75,13,88
+city,Raipur,2017,At pedestrian crossing,0,0,0
+city,Rajkot,2017,Near school / college,16,2,18
+city,Rajkot,2017,Near homes,8,6,14
+city,Rajkot,2017,Near religious place,4,4,8
+city,Rajkot,2017,Near recreation place / cinema,2,1,3
+city,Rajkot,2017,Near factory / industrial area,28,7,35
+city,Rajkot,2017,Other,58,4,62
+city,Rajkot,2017,At pedestrian crossing,16,5,21
+city,Ranchi,2017,Near school / college,18,3,21
+city,Ranchi,2017,Near homes,57,3,60
+city,Ranchi,2017,Near religious place,61,2,63
+city,Ranchi,2017,Near recreation place / cinema,53,1,54
+city,Ranchi,2017,Near factory / industrial area,8,1,9
+city,Ranchi,2017,Other,12,1,13
+city,Ranchi,2017,At pedestrian crossing,9,1,10
+city,Srinagar,2017,Near school / college,0,0,0
+city,Srinagar,2017,Near homes,4,0,4
+city,Srinagar,2017,Near religious place,0,0,0
+city,Srinagar,2017,Near recreation place / cinema,0,0,0
+city,Srinagar,2017,Near factory / industrial area,0,0,0
+city,Srinagar,2017,Other,46,10,56
+city,Srinagar,2017,At pedestrian crossing,0,0,0
+city,Surat,2017,Near school / college,5,0,5
+city,Surat,2017,Near homes,108,23,131
+city,Surat,2017,Near religious place,10,2,12
+city,Surat,2017,Near recreation place / cinema,14,0,14
+city,Surat,2017,Near factory / industrial area,30,3,33
+city,Surat,2017,Other,40,5,45
+city,Surat,2017,At pedestrian crossing,0,0,0
+city,Thiruvananthapuram,2017,Near school / college,12,5,17
+city,Thiruvananthapuram,2017,Near homes,68,16,84
+city,Thiruvananthapuram,2017,Near religious place,17,4,21
+city,Thiruvananthapuram,2017,Near recreation place / cinema,11,1,12
+city,Thiruvananthapuram,2017,Near factory / industrial area,8,0,8
+city,Thiruvananthapuram,2017,Other,0,0,0
+city,Thiruvananthapuram,2017,At pedestrian crossing,22,8,30
+city,Thrissur,2017,Near school / college,11,3,14
+city,Thrissur,2017,Near homes,55,6,61
+city,Thrissur,2017,Near religious place,7,1,8
+city,Thrissur,2017,Near recreation place / cinema,14,2,16
+city,Thrissur,2017,Near factory / industrial area,5,1,6
+city,Thrissur,2017,Other,0,0,0
+city,Thrissur,2017,At pedestrian crossing,3,0,3
+city,Tiruchirappalli,2017,Near school / college,0,0,0
+city,Tiruchirappalli,2017,Near homes,18,6,24
+city,Tiruchirappalli,2017,Near religious place,0,0,0
+city,Tiruchirappalli,2017,Near recreation place / cinema,0,0,0
+city,Tiruchirappalli,2017,Near factory / industrial area,8,0,8
+city,Tiruchirappalli,2017,Other,75,11,86
+city,Tiruchirappalli,2017,At pedestrian crossing,10,6,16
+city,Vadodara,2017,Near school / college,6,1,7
+city,Vadodara,2017,Near homes,31,11,42
+city,Vadodara,2017,Near religious place,4,1,5
+city,Vadodara,2017,Near recreation place / cinema,3,0,3
+city,Vadodara,2017,Near factory / industrial area,5,2,7
+city,Vadodara,2017,Other,94,15,109
+city,Vadodara,2017,At pedestrian crossing,12,1,13
+city,Varanasi,2017,Near school / college,7,1,8
+city,Varanasi,2017,Near homes,9,2,11
+city,Varanasi,2017,Near religious place,6,1,7
+city,Varanasi,2017,Near recreation place / cinema,0,0,0
+city,Varanasi,2017,Near factory / industrial area,8,0,8
+city,Varanasi,2017,Other,60,19,79
+city,Varanasi,2017,At pedestrian crossing,0,0,0
+city,Vasai Virar,2017,Near school / college,3,1,4
+city,Vasai Virar,2017,Near homes,29,2,31
+city,Vasai Virar,2017,Near religious place,5,0,5
+city,Vasai Virar,2017,Near recreation place / cinema,1,0,1
+city,Vasai Virar,2017,Near factory / industrial area,1,0,1
+city,Vasai Virar,2017,Other,141,12,153
+city,Vasai Virar,2017,At pedestrian crossing,1,0,1
+city,Vijayawada,2017,Near school / college,25,8,33
+city,Vijayawada,2017,Near homes,126,25,151
+city,Vijayawada,2017,Near religious place,14,1,15
+city,Vijayawada,2017,Near recreation place / cinema,4,1,5
+city,Vijayawada,2017,Near factory / industrial area,19,6,25
+city,Vijayawada,2017,Other,93,27,120
+city,Vijayawada,2017,At pedestrian crossing,0,0,0
+city,Visakhapatnam,2017,Near school / college,12,4,16
+city,Visakhapatnam,2017,Near homes,81,13,94
+city,Visakhapatnam,2017,Near religious place,3,1,4
+city,Visakhapatnam,2017,Near recreation place / cinema,0,0,0
+city,Visakhapatnam,2017,Near factory / industrial area,26,6,32
+city,Visakhapatnam,2017,Other,114,22,136
+city,Visakhapatnam,2017,At pedestrian crossing,10,4,14
+city,All 53 cities,2017,Near school / college,1060,207,1267
+city,All 53 cities,2017,Near homes,4740,766,5506
+city,All 53 cities,2017,Near religious place,662,132,794
+city,All 53 cities,2017,Near recreation place / cinema,702,99,801
+city,All 53 cities,2017,Near factory / industrial area,1051,173,1224
+city,All 53 cities,2017,Other,4252,729,4981
+city,All 53 cities,2017,At pedestrian crossing,523,151,674
+state,Andhra Pradesh,2018,Near school / college,495,98,593
+state,Andhra Pradesh,2018,Near homes,2125,383,2508
+state,Andhra Pradesh,2018,Near religious place,266,67,333
+state,Andhra Pradesh,2018,Near recreation place / cinema,313,49,362
+state,Andhra Pradesh,2018,Near factory / industrial area,255,53,308
+state,Andhra Pradesh,2018,Other,2947,436,3383
+state,Andhra Pradesh,2018,At pedestrian crossing,81,16,97
+state,Arunachal Pradesh,2018,Near school / college,10,1,11
+state,Arunachal Pradesh,2018,Near homes,31,4,35
+state,Arunachal Pradesh,2018,Near religious place,5,0,5
+state,Arunachal Pradesh,2018,Near recreation place / cinema,0,0,0
+state,Arunachal Pradesh,2018,Near factory / industrial area,3,1,4
+state,Arunachal Pradesh,2018,Other,92,16,108
+state,Arunachal Pradesh,2018,At pedestrian crossing,0,0,0
+state,Assam,2018,Near school / college,240,58,298
+state,Assam,2018,Near homes,716,107,823
+state,Assam,2018,Near religious place,131,16,147
+state,Assam,2018,Near recreation place / cinema,125,21,146
+state,Assam,2018,Near factory / industrial area,161,28,189
+state,Assam,2018,Other,915,173,1088
+state,Assam,2018,At pedestrian crossing,19,2,21
+state,Bihar,2018,Near school / college,511,171,682
+state,Bihar,2018,Near homes,3549,629,4178
+state,Bihar,2018,Near religious place,179,58,237
+state,Bihar,2018,Near recreation place / cinema,279,45,324
+state,Bihar,2018,Near factory / industrial area,77,32,109
+state,Bihar,2018,Other,1005,117,1122
+state,Bihar,2018,At pedestrian crossing,67,10,77
+state,Chhattisgarh,2018,Near school / college,267,35,302
+state,Chhattisgarh,2018,Near homes,1233,202,1435
+state,Chhattisgarh,2018,Near religious place,141,23,164
+state,Chhattisgarh,2018,Near recreation place / cinema,72,8,80
+state,Chhattisgarh,2018,Near factory / industrial area,76,11,87
+state,Chhattisgarh,2018,Other,2148,277,2425
+state,Chhattisgarh,2018,At pedestrian crossing,88,12,100
+state,Goa,2018,Near school / college,8,2,10
+state,Goa,2018,Near homes,117,17,134
+state,Goa,2018,Near religious place,23,8,31
+state,Goa,2018,Near recreation place / cinema,6,2,8
+state,Goa,2018,Near factory / industrial area,9,1,10
+state,Goa,2018,Other,58,13,71
+state,Goa,2018,At pedestrian crossing,0,0,0
+state,Gujarat,2018,Near school / college,524,88,612
+state,Gujarat,2018,Near homes,2336,462,2799
+state,Gujarat,2018,Near religious place,450,72,522
+state,Gujarat,2018,Near recreation place / cinema,231,55,286
+state,Gujarat,2018,Near factory / industrial area,760,107,867
+state,Gujarat,2018,Other,2452,373,2825
+state,Gujarat,2018,At pedestrian crossing,113,16,129
+state,Haryana,2018,Near school / college,246,40,286
+state,Haryana,2018,Near homes,1439,117,1556
+state,Haryana,2018,Near religious place,131,24,155
+state,Haryana,2018,Near recreation place / cinema,121,15,136
+state,Haryana,2018,Near factory / industrial area,539,65,604
+state,Haryana,2018,Other,2172,214,2386
+state,Haryana,2018,At pedestrian crossing,262,44,306
+state,Himachal Pradesh,2018,Near school / college,75,16,91
+state,Himachal Pradesh,2018,Near homes,527,122,649
+state,Himachal Pradesh,2018,Near religious place,72,16,88
+state,Himachal Pradesh,2018,Near recreation place / cinema,34,6,40
+state,Himachal Pradesh,2018,Near factory / industrial area,76,12,88
+state,Himachal Pradesh,2018,Other,96,16,112
+state,Himachal Pradesh,2018,At pedestrian crossing,7,2,9
+state,Jammu & Kashmir,2018,Near school / college,27,3,30
+state,Jammu & Kashmir,2018,Near homes,274,43,317
+state,Jammu & Kashmir,2018,Near religious place,37,3,40
+state,Jammu & Kashmir,2018,Near recreation place / cinema,7,2,9
+state,Jammu & Kashmir,2018,Near factory / industrial area,67,9,76
+state,Jammu & Kashmir,2018,Other,428,82,510
+state,Jammu & Kashmir,2018,At pedestrian crossing,2,2,4
+state,Jharkhand,2018,Near school / college,471,62,533
+state,Jharkhand,2018,Near homes,1052,114,1166
+state,Jharkhand,2018,Near religious place,408,40,448
+state,Jharkhand,2018,Near recreation place / cinema,754,65,819
+state,Jharkhand,2018,Near factory / industrial area,325,45,370
+state,Jharkhand,2018,Other,123,16,139
+state,Jharkhand,2018,At pedestrian crossing,59,8,67
+state,Karnataka,2018,Near school / college,270,47,317
+state,Karnataka,2018,Near homes,1006,177,1183
+state,Karnataka,2018,Near religious place,148,44,192
+state,Karnataka,2018,Near recreation place / cinema,125,42,167
+state,Karnataka,2018,Near factory / industrial area,273,38,311
+state,Karnataka,2018,Other,7531,1146,8677
+state,Karnataka,2018,At pedestrian crossing,117,26,143
+state,Kerala,2018,Near school / college,301,67,368
+state,Kerala,2018,Near homes,1846,264,2110
+state,Kerala,2018,Near religious place,259,54,313
+state,Kerala,2018,Near recreation place / cinema,118,18,136
+state,Kerala,2018,Near factory / industrial area,64,11,75
+state,Kerala,2018,Other,989,251,1240
+state,Kerala,2018,At pedestrian crossing,50,11,61
+state,Madhya Pradesh,2018,Near school / college,643,101,744
+state,Madhya Pradesh,2018,Near homes,3817,601,4418
+state,Madhya Pradesh,2018,Near religious place,500,140,640
+state,Madhya Pradesh,2018,Near recreation place / cinema,260,48,308
+state,Madhya Pradesh,2018,Near factory / industrial area,544,75,619
+state,Madhya Pradesh,2018,Other,3936,601,4537
+state,Madhya Pradesh,2018,At pedestrian crossing,139,22,161
+state,Maharashtra,2018,Near school / college,545,105,650
+state,Maharashtra,2018,Near homes,5095,724,5819
+state,Maharashtra,2018,Near religious place,347,92,439
+state,Maharashtra,2018,Near recreation place / cinema,244,51,295
+state,Maharashtra,2018,Near factory / industrial area,653,91,744
+state,Maharashtra,2018,Other,5007,708,5715
+state,Maharashtra,2018,At pedestrian crossing,174,27,201
+state,Manipur,2018,Near school / college,11,3,14
+state,Manipur,2018,Near homes,66,13,79
+state,Manipur,2018,Near religious place,1,1,2
+state,Manipur,2018,Near recreation place / cinema,4,0,4
+state,Manipur,2018,Near factory / industrial area,0,0,0
+state,Manipur,2018,Other,31,1,32
+state,Manipur,2018,At pedestrian crossing,3,1,4
+state,Meghalaya,2018,Near school / college,12,2,14
+state,Meghalaya,2018,Near homes,56,14,70
+state,Meghalaya,2018,Near religious place,30,2,32
+state,Meghalaya,2018,Near recreation place / cinema,3,0,3
+state,Meghalaya,2018,Near factory / industrial area,8,3,11
+state,Meghalaya,2018,Other,53,9,62
+state,Meghalaya,2018,At pedestrian crossing,3,1,4
+state,Mizoram,2018,Near school / college,3,0,3
+state,Mizoram,2018,Near homes,36,8,44
+state,Mizoram,2018,Near religious place,0,1,1
+state,Mizoram,2018,Near recreation place / cinema,0,0,0
+state,Mizoram,2018,Near factory / industrial area,6,7,13
+state,Mizoram,2018,Other,1,0,1
+state,Mizoram,2018,At pedestrian crossing,0,0,0
+state,Nagaland,2018,Near school / college,1,1,2
+state,Nagaland,2018,Near homes,19,5,24
+state,Nagaland,2018,Near religious place,0,0,0
+state,Nagaland,2018,Near recreation place / cinema,0,0,0
+state,Nagaland,2018,Near factory / industrial area,0,0,0
+state,Nagaland,2018,Other,6,3,9
+state,Nagaland,2018,At pedestrian crossing,0,0,0
+state,Odisha,2018,Near school / college,210,32,242
+state,Odisha,2018,Near homes,728,105,833
+state,Odisha,2018,Near religious place,53,14,67
+state,Odisha,2018,Near recreation place / cinema,459,67,526
+state,Odisha,2018,Near factory / industrial area,91,9,100
+state,Odisha,2018,Other,3057,379,3436
+state,Odisha,2018,At pedestrian crossing,27,5,32
+state,Punjab,2018,Near school / college,441,86,527
+state,Punjab,2018,Near homes,1442,244,1686
+state,Punjab,2018,Near religious place,277,69,346
+state,Punjab,2018,Near recreation place / cinema,210,43,253
+state,Punjab,2018,Near factory / industrial area,354,76,430
+state,Punjab,2018,Other,1281,180,1461
+state,Punjab,2018,At pedestrian crossing,30,5,35
+state,Rajasthan,2018,Near school / college,273,87,360
+state,Rajasthan,2018,Near homes,1658,285,1943
+state,Rajasthan,2018,Near religious place,141,37,178
+state,Rajasthan,2018,Near recreation place / cinema,108,28,136
+state,Rajasthan,2018,Near factory / industrial area,365,59,424
+state,Rajasthan,2018,Other,6363,836,7199
+state,Rajasthan,2018,At pedestrian crossing,64,16,80
+state,Sikkim,2018,Near school / college,2,0,2
+state,Sikkim,2018,Near homes,28,8,36
+state,Sikkim,2018,Near religious place,3,1,4
+state,Sikkim,2018,Near recreation place / cinema,0,0,0
+state,Sikkim,2018,Near factory / industrial area,1,0,1
+state,Sikkim,2018,Other,22,6,28
+state,Sikkim,2018,At pedestrian crossing,0,0,0
+state,Tamil Nadu,2018,Near school / college,679,211,890
+state,Tamil Nadu,2018,Near homes,2559,540,3099
+state,Tamil Nadu,2018,Near religious place,802,179,981
+state,Tamil Nadu,2018,Near recreation place / cinema,1097,217,1314
+state,Tamil Nadu,2018,Near factory / industrial area,1286,230,1516
+state,Tamil Nadu,2018,Other,2877,817,3694
+state,Tamil Nadu,2018,At pedestrian crossing,604,118,722
+state,Telangana,2018,Near school / college,285,49,334
+state,Telangana,2018,Near homes,1111,230,1341
+state,Telangana,2018,Near religious place,179,60,239
+state,Telangana,2018,Near recreation place / cinema,448,54,502
+state,Telangana,2018,Near factory / industrial area,285,50,335
+state,Telangana,2018,Other,3102,530,3632
+state,Telangana,2018,At pedestrian crossing,170,50,220
+state,Tripura,2018,Near school / college,24,3,27
+state,Tripura,2018,Near homes,84,12,96
+state,Tripura,2018,Near religious place,10,1,11
+state,Tripura,2018,Near recreation place / cinema,10,1,11
+state,Tripura,2018,Near factory / industrial area,11,0,11
+state,Tripura,2018,Other,48,8,56
+state,Tripura,2018,At pedestrian crossing,0,0,0
+state,Uttar Pradesh,2018,Near school / college,3265,709,3974
+state,Uttar Pradesh,2018,Near homes,7534,1172,8706
+state,Uttar Pradesh,2018,Near religious place,972,196,1168
+state,Uttar Pradesh,2018,Near recreation place / cinema,697,156,853
+state,Uttar Pradesh,2018,Near factory / industrial area,885,176,1061
+state,Uttar Pradesh,2018,Other,5596,976,6572
+state,Uttar Pradesh,2018,At pedestrian crossing,166,41,207
+state,Uttarakhand,2018,Near school / college,99,33,132
+state,Uttarakhand,2018,Near homes,134,37,171
+state,Uttarakhand,2018,Near religious place,34,10,44
+state,Uttarakhand,2018,Near recreation place / cinema,54,10,64
+state,Uttarakhand,2018,Near factory / industrial area,64,25,89
+state,Uttarakhand,2018,Other,430,117,547
+state,Uttarakhand,2018,At pedestrian crossing,16,10,26
+state,West Bengal,2018,Near school / college,274,49,323
+state,West Bengal,2018,Near homes,1412,234,1646
+state,West Bengal,2018,Near religious place,87,13,100
+state,West Bengal,2018,Near recreation place / cinema,114,25,139
+state,West Bengal,2018,Near factory / industrial area,292,29,321
+state,West Bengal,2018,Other,2424,404,2828
+state,West Bengal,2018,At pedestrian crossing,98,14,112
+union territory,Andaman & Nicobar Islands,2018,Near school / college,3,0,3
+union territory,Andaman & Nicobar Islands,2018,Near homes,5,2,7
+union territory,Andaman & Nicobar Islands,2018,Near religious place,2,0,2
+union territory,Andaman & Nicobar Islands,2018,Near recreation place / cinema,0,0,0
+union territory,Andaman & Nicobar Islands,2018,Near factory / industrial area,0,0,0
+union territory,Andaman & Nicobar Islands,2018,Other,6,1,7
+union territory,Andaman & Nicobar Islands,2018,At pedestrian crossing,0,0,0
+union territory,Chandigarh,2018,Near school / college,4,1,5
+union territory,Chandigarh,2018,Near homes,31,5,36
+union territory,Chandigarh,2018,Near religious place,7,3,10
+union territory,Chandigarh,2018,Near recreation place / cinema,11,3,14
+union territory,Chandigarh,2018,Near factory / industrial area,6,2,8
+union territory,Chandigarh,2018,Other,22,4,26
+union territory,Chandigarh,2018,At pedestrian crossing,1,1,2
+union territory,Dadra & Nagar Haveli,2018,Near school / college,10,1,11
+union territory,Dadra & Nagar Haveli,2018,Near homes,25,8,33
+union territory,Dadra & Nagar Haveli,2018,Near religious place,1,1,2
+union territory,Dadra & Nagar Haveli,2018,Near recreation place / cinema,2,0,2
+union territory,Dadra & Nagar Haveli,2018,Near factory / industrial area,3,0,3
+union territory,Dadra & Nagar Haveli,2018,Other,3,0,3
+union territory,Dadra & Nagar Haveli,2018,At pedestrian crossing,0,0,0
+union territory,Daman & Diu,2018,Near school / college,3,1,4
+union territory,Daman & Diu,2018,Near homes,13,2,15
+union territory,Daman & Diu,2018,Near religious place,0,0,0
+union territory,Daman & Diu,2018,Near recreation place / cinema,10,0,10
+union territory,Daman & Diu,2018,Near factory / industrial area,5,0,5
+union territory,Daman & Diu,2018,Other,2,0,2
+union territory,Daman & Diu,2018,At pedestrian crossing,0,0,0
+union territory,Delhi,2018,Near school / college,62,14,76
+union territory,Delhi,2018,Near homes,508,68,576
+union territory,Delhi,2018,Near religious place,45,3,48
+union territory,Delhi,2018,Near recreation place / cinema,20,1,21
+union territory,Delhi,2018,Near factory / industrial area,45,6,51
+union territory,Delhi,2018,Other,823,74,897
+union territory,Delhi,2018,At pedestrian crossing,53,12,65
+union territory,Lakshadweep,2018,Near school / college,0,0,0
+union territory,Lakshadweep,2018,Near homes,0,0,0
+union territory,Lakshadweep,2018,Near religious place,0,0,0
+union territory,Lakshadweep,2018,Near recreation place / cinema,0,0,0
+union territory,Lakshadweep,2018,Near factory / industrial area,0,0,0
+union territory,Lakshadweep,2018,Other,1,0,1
+union territory,Lakshadweep,2018,At pedestrian crossing,0,0,0
+union territory,Puducherry,2018,Near school / college,52,13,65
+union territory,Puducherry,2018,Near homes,31,6,37
+union territory,Puducherry,2018,Near religious place,0,0,0
+union territory,Puducherry,2018,Near recreation place / cinema,0,0,0
+union territory,Puducherry,2018,Near factory / industrial area,0,0,0
+union territory,Puducherry,2018,Other,116,8,124
+union territory,Puducherry,2018,At pedestrian crossing,0,0,0
+india,All India,2018,Near school / college,10346,2189,12535
+india,All India,2018,Near homes,42643,6964,49608
+india,All India,2018,Near religious place,5741,1248,6989
+india,All India,2018,Near recreation place / cinema,5936,1032,6968
+india,All India,2018,Near factory / industrial area,7589,1251,8840
+india,All India,2018,Other,56163,8792,64955
+india,All India,2018,At pedestrian crossing,2413,472,2885
+city,Agra,2018,Near school / college,4,2,6
+city,Agra,2018,Near homes,20,4,24
+city,Agra,2018,Near religious place,0,0,0
+city,Agra,2018,Near recreation place / cinema,0,0,0
+city,Agra,2018,Near factory / industrial area,10,3,13
+city,Agra,2018,Other,127,16,143
+city,Agra,2018,At pedestrian crossing,0,0,0
+city,Ahmedabad,2018,Near school / college,7,2,9
+city,Ahmedabad,2018,Near homes,190,49,239
+city,Ahmedabad,2018,Near religious place,14,1,15
+city,Ahmedabad,2018,Near recreation place / cinema,11,1,12
+city,Ahmedabad,2018,Near factory / industrial area,32,3,35
+city,Ahmedabad,2018,Other,25,5,30
+city,Ahmedabad,2018,At pedestrian crossing,28,5,33
+city,Allahabad,2018,Near school / college,29,18,47
+city,Allahabad,2018,Near homes,27,19,46
+city,Allahabad,2018,Near religious place,23,15,38
+city,Allahabad,2018,Near recreation place / cinema,26,17,43
+city,Allahabad,2018,Near factory / industrial area,31,13,44
+city,Allahabad,2018,Other,61,36,97
+city,Allahabad,2018,At pedestrian crossing,36,23,59
+city,Amritsar,2018,Near school / college,1,0,1
+city,Amritsar,2018,Near homes,33,9,42
+city,Amritsar,2018,Near religious place,0,0,0
+city,Amritsar,2018,Near recreation place / cinema,0,0,0
+city,Amritsar,2018,Near factory / industrial area,26,2,28
+city,Amritsar,2018,Other,5,1,6
+city,Amritsar,2018,At pedestrian crossing,0,0,0
+city,Asansol,2018,Near school / college,0,0,0
+city,Asansol,2018,Near homes,76,3,79
+city,Asansol,2018,Near religious place,0,0,0
+city,Asansol,2018,Near recreation place / cinema,0,0,0
+city,Asansol,2018,Near factory / industrial area,0,0,0
+city,Asansol,2018,Other,156,15,171
+city,Asansol,2018,At pedestrian crossing,0,0,0
+city,Aurangabad,2018,Near school / college,6,2,8
+city,Aurangabad,2018,Near homes,63,11,74
+city,Aurangabad,2018,Near religious place,7,2,9
+city,Aurangabad,2018,Near recreation place / cinema,0,0,0
+city,Aurangabad,2018,Near factory / industrial area,31,4,35
+city,Aurangabad,2018,Other,47,3,50
+city,Aurangabad,2018,At pedestrian crossing,16,0,16
+city,Bengaluru,2018,Near school / college,11,10,21
+city,Bengaluru,2018,Near homes,13,8,21
+city,Bengaluru,2018,Near religious place,24,2,26
+city,Bengaluru,2018,Near recreation place / cinema,18,4,22
+city,Bengaluru,2018,Near factory / industrial area,37,6,43
+city,Bengaluru,2018,Other,445,80,525
+city,Bengaluru,2018,At pedestrian crossing,22,6,28
+city,Bhopal,2018,Near school / college,7,2,9
+city,Bhopal,2018,Near homes,36,9,45
+city,Bhopal,2018,Near religious place,5,1,6
+city,Bhopal,2018,Near recreation place / cinema,6,2,8
+city,Bhopal,2018,Near factory / industrial area,4,0,4
+city,Bhopal,2018,Other,57,19,76
+city,Bhopal,2018,At pedestrian crossing,1,0,1
+city,Chandigarh,2018,Near school / college,4,1,5
+city,Chandigarh,2018,Near homes,31,5,36
+city,Chandigarh,2018,Near religious place,7,3,10
+city,Chandigarh,2018,Near recreation place / cinema,11,3,14
+city,Chandigarh,2018,Near factory / industrial area,6,2,8
+city,Chandigarh,2018,Other,22,4,26
+city,Chandigarh,2018,At pedestrian crossing,1,1,2
+city,Chennai,2018,Near school / college,39,16,55
+city,Chennai,2018,Near homes,147,18,165
+city,Chennai,2018,Near religious place,45,14,59
+city,Chennai,2018,Near recreation place / cinema,149,27,176
+city,Chennai,2018,Near factory / industrial area,242,18,260
+city,Chennai,2018,Other,155,44,199
+city,Chennai,2018,At pedestrian crossing,280,66,346
+city,Coimbatore,2018,Near school / college,49,8,57
+city,Coimbatore,2018,Near homes,12,3,15
+city,Coimbatore,2018,Near religious place,6,3,9
+city,Coimbatore,2018,Near recreation place / cinema,3,0,3
+city,Coimbatore,2018,Near factory / industrial area,61,17,78
+city,Coimbatore,2018,Other,0,0,0
+city,Coimbatore,2018,At pedestrian crossing,0,0,0
+city,Delhi,2018,Near school / college,55,13,68
+city,Delhi,2018,Near homes,440,58,498
+city,Delhi,2018,Near religious place,45,3,48
+city,Delhi,2018,Near recreation place / cinema,19,1,20
+city,Delhi,2018,Near factory / industrial area,29,3,32
+city,Delhi,2018,Other,656,59,715
+city,Delhi,2018,At pedestrian crossing,54,10,64
+city,Dhanbad,2018,Near school / college,7,2,9
+city,Dhanbad,2018,Near homes,94,5,99
+city,Dhanbad,2018,Near religious place,3,2,5
+city,Dhanbad,2018,Near recreation place / cinema,2,0,2
+city,Dhanbad,2018,Near factory / industrial area,2,0,2
+city,Dhanbad,2018,Other,2,0,2
+city,Dhanbad,2018,At pedestrian crossing,0,0,0
+city,Durg Bhilainagar,2018,Near school / college,4,1,5
+city,Durg Bhilainagar,2018,Near homes,79,17,96
+city,Durg Bhilainagar,2018,Near religious place,6,0,6
+city,Durg Bhilainagar,2018,Near recreation place / cinema,15,2,17
+city,Durg Bhilainagar,2018,Near factory / industrial area,2,0,2
+city,Durg Bhilainagar,2018,Other,0,0,0
+city,Durg Bhilainagar,2018,At pedestrian crossing,4,1,5
+city,Faridabad,2018,Near school / college,0,0,0
+city,Faridabad,2018,Near homes,57,3,60
+city,Faridabad,2018,Near religious place,0,0,0
+city,Faridabad,2018,Near recreation place / cinema,0,0,0
+city,Faridabad,2018,Near factory / industrial area,54,8,62
+city,Faridabad,2018,Other,32,4,36
+city,Faridabad,2018,At pedestrian crossing,81,16,97
+city,Ghaziabad,2018,Near school / college,8,2,10
+city,Ghaziabad,2018,Near homes,7,1,8
+city,Ghaziabad,2018,Near religious place,6,1,7
+city,Ghaziabad,2018,Near recreation place / cinema,11,1,12
+city,Ghaziabad,2018,Near factory / industrial area,11,2,13
+city,Ghaziabad,2018,Other,145,18,163
+city,Ghaziabad,2018,At pedestrian crossing,3,0,3
+city,Gwalior,2018,Near school / college,5,2,7
+city,Gwalior,2018,Near homes,105,23,128
+city,Gwalior,2018,Near religious place,7,2,9
+city,Gwalior,2018,Near recreation place / cinema,4,2,6
+city,Gwalior,2018,Near factory / industrial area,0,0,0
+city,Gwalior,2018,Other,0,0,0
+city,Gwalior,2018,At pedestrian crossing,0,0,0
+city,Hyderabad,2018,Near school / college,20,5,25
+city,Hyderabad,2018,Near homes,41,3,44
+city,Hyderabad,2018,Near religious place,46,8,54
+city,Hyderabad,2018,Near recreation place / cinema,17,0,17
+city,Hyderabad,2018,Near factory / industrial area,0,0,0
+city,Hyderabad,2018,Other,51,6,57
+city,Hyderabad,2018,At pedestrian crossing,89,24,113
+city,Indore,2018,Near school / college,12,2,14
+city,Indore,2018,Near homes,31,12,43
+city,Indore,2018,Near religious place,22,7,29
+city,Indore,2018,Near recreation place / cinema,35,3,38
+city,Indore,2018,Near factory / industrial area,17,5,22
+city,Indore,2018,Other,147,10,157
+city,Indore,2018,At pedestrian crossing,0,0,0
+city,Jabalpur,2018,Near school / college,19,0,19
+city,Jabalpur,2018,Near homes,51,2,53
+city,Jabalpur,2018,Near religious place,9,1,10
+city,Jabalpur,2018,Near recreation place / cinema,0,0,0
+city,Jabalpur,2018,Near factory / industrial area,11,0,11
+city,Jabalpur,2018,Other,77,5,82
+city,Jabalpur,2018,At pedestrian crossing,0,0,0
+city,Jaipur,2018,Near school / college,22,5,27
+city,Jaipur,2018,Near homes,137,29,166
+city,Jaipur,2018,Near religious place,15,7,22
+city,Jaipur,2018,Near recreation place / cinema,29,5,34
+city,Jaipur,2018,Near factory / industrial area,90,12,102
+city,Jaipur,2018,Other,250,41,291
+city,Jaipur,2018,At pedestrian crossing,41,9,50
+city,Jamshedpur,2018,Near school / college,17,4,21
+city,Jamshedpur,2018,Near homes,11,2,13
+city,Jamshedpur,2018,Near religious place,9,2,11
+city,Jamshedpur,2018,Near recreation place / cinema,12,4,16
+city,Jamshedpur,2018,Near factory / industrial area,11,3,14
+city,Jamshedpur,2018,Other,2,1,3
+city,Jamshedpur,2018,At pedestrian crossing,3,2,5
+city,Jodhpur,2018,Near school / college,34,4,38
+city,Jodhpur,2018,Near homes,75,8,83
+city,Jodhpur,2018,Near religious place,20,4,24
+city,Jodhpur,2018,Near recreation place / cinema,17,10,27
+city,Jodhpur,2018,Near factory / industrial area,33,6,39
+city,Jodhpur,2018,Other,23,11,34
+city,Jodhpur,2018,At pedestrian crossing,0,0,0
+city,Kannur,2018,Near school / college,3,1,4
+city,Kannur,2018,Near homes,51,8,59
+city,Kannur,2018,Near religious place,3,0,3
+city,Kannur,2018,Near recreation place / cinema,0,0,0
+city,Kannur,2018,Near factory / industrial area,0,0,0
+city,Kannur,2018,Other,1,0,1
+city,Kannur,2018,At pedestrian crossing,1,0,1
+city,Kanpur,2018,Near school / college,31,6,37
+city,Kanpur,2018,Near homes,475,52,527
+city,Kanpur,2018,Near religious place,26,5,31
+city,Kanpur,2018,Near recreation place / cinema,21,0,21
+city,Kanpur,2018,Near factory / industrial area,18,6,24
+city,Kanpur,2018,Other,13,0,13
+city,Kanpur,2018,At pedestrian crossing,0,0,0
+city,Kochi,2018,Near school / college,7,3,10
+city,Kochi,2018,Near homes,21,4,25
+city,Kochi,2018,Near religious place,9,2,11
+city,Kochi,2018,Near recreation place / cinema,5,3,8
+city,Kochi,2018,Near factory / industrial area,4,4,8
+city,Kochi,2018,Other,65,8,73
+city,Kochi,2018,At pedestrian crossing,4,2,6
+city,Kolkata,2018,Near school / college,19,11,30
+city,Kolkata,2018,Near homes,68,14,82
+city,Kolkata,2018,Near religious place,7,7,14
+city,Kolkata,2018,Near recreation place / cinema,28,15,43
+city,Kolkata,2018,Near factory / industrial area,79,16,95
+city,Kolkata,2018,Other,15,3,18
+city,Kolkata,2018,At pedestrian crossing,9,3,12
+city,Kollam,2018,Near school / college,19,1,20
+city,Kollam,2018,Near homes,176,22,198
+city,Kollam,2018,Near religious place,5,1,6
+city,Kollam,2018,Near recreation place / cinema,3,0,3
+city,Kollam,2018,Near factory / industrial area,9,1,10
+city,Kollam,2018,Other,0,0,0
+city,Kollam,2018,At pedestrian crossing,4,0,4
+city,Kota,2018,Near school / college,4,1,5
+city,Kota,2018,Near homes,10,3,13
+city,Kota,2018,Near religious place,1,0,1
+city,Kota,2018,Near recreation place / cinema,2,0,2
+city,Kota,2018,Near factory / industrial area,16,3,19
+city,Kota,2018,Other,44,5,49
+city,Kota,2018,At pedestrian crossing,0,0,0
+city,Kozhikode,2018,Near school / college,8,5,13
+city,Kozhikode,2018,Near homes,93,7,100
+city,Kozhikode,2018,Near religious place,3,0,3
+city,Kozhikode,2018,Near recreation place / cinema,0,0,0
+city,Kozhikode,2018,Near factory / industrial area,2,0,2
+city,Kozhikode,2018,Other,19,8,27
+city,Kozhikode,2018,At pedestrian crossing,7,2,9
+city,Lucknow,2018,Near school / college,30,1,31
+city,Lucknow,2018,Near homes,53,12,65
+city,Lucknow,2018,Near religious place,1,0,1
+city,Lucknow,2018,Near recreation place / cinema,12,0,12
+city,Lucknow,2018,Near factory / industrial area,13,1,14
+city,Lucknow,2018,Other,295,30,325
+city,Lucknow,2018,At pedestrian crossing,3,1,4
+city,Ludhiana,2018,Near school / college,11,2,13
+city,Ludhiana,2018,Near homes,90,20,110
+city,Ludhiana,2018,Near religious place,5,2,7
+city,Ludhiana,2018,Near recreation place / cinema,8,2,10
+city,Ludhiana,2018,Near factory / industrial area,27,2,29
+city,Ludhiana,2018,Other,116,20,136
+city,Ludhiana,2018,At pedestrian crossing,19,4,23
+city,Madurai,2018,Near school / college,37,12,49
+city,Madurai,2018,Near homes,22,7,29
+city,Madurai,2018,Near religious place,1,0,1
+city,Madurai,2018,Near recreation place / cinema,38,6,44
+city,Madurai,2018,Near factory / industrial area,0,0,0
+city,Madurai,2018,Other,25,5,30
+city,Madurai,2018,At pedestrian crossing,0,0,0
+city,Malappuram,2018,Near school / college,9,0,9
+city,Malappuram,2018,Near homes,65,12,77
+city,Malappuram,2018,Near religious place,9,6,15
+city,Malappuram,2018,Near recreation place / cinema,4,0,4
+city,Malappuram,2018,Near factory / industrial area,4,0,4
+city,Malappuram,2018,Other,5,0,5
+city,Malappuram,2018,At pedestrian crossing,8,0,8
+city,Meerut,2018,Near school / college,77,6,83
+city,Meerut,2018,Near homes,47,4,51
+city,Meerut,2018,Near religious place,31,3,34
+city,Meerut,2018,Near recreation place / cinema,27,2,29
+city,Meerut,2018,Near factory / industrial area,26,0,26
+city,Meerut,2018,Other,0,0,0
+city,Meerut,2018,At pedestrian crossing,0,0,0
+city,Mumbai,2018,Near school / college,42,13,55
+city,Mumbai,2018,Near homes,239,34,273
+city,Mumbai,2018,Near religious place,25,10,35
+city,Mumbai,2018,Near recreation place / cinema,45,17,62
+city,Mumbai,2018,Near factory / industrial area,32,2,34
+city,Mumbai,2018,Other,44,9,53
+city,Mumbai,2018,At pedestrian crossing,28,6,34
+city,Nagpur,2018,Near school / college,9,0,9
+city,Nagpur,2018,Near homes,215,36,251
+city,Nagpur,2018,Near religious place,1,2,3
+city,Nagpur,2018,Near recreation place / cinema,6,1,7
+city,Nagpur,2018,Near factory / industrial area,7,2,9
+city,Nagpur,2018,Other,0,0,0
+city,Nagpur,2018,At pedestrian crossing,2,3,5
+city,Nashik,2018,Near school / college,13,6,19
+city,Nashik,2018,Near homes,199,31,230
+city,Nashik,2018,Near religious place,2,2,4
+city,Nashik,2018,Near recreation place / cinema,3,3,6
+city,Nashik,2018,Near factory / industrial area,0,0,0
+city,Nashik,2018,Other,0,0,0
+city,Nashik,2018,At pedestrian crossing,0,0,0
+city,Patna,2018,Near school / college,10,0,10
+city,Patna,2018,Near homes,168,13,181
+city,Patna,2018,Near religious place,12,2,14
+city,Patna,2018,Near recreation place / cinema,179,7,186
+city,Patna,2018,Near factory / industrial area,9,6,15
+city,Patna,2018,Other,0,0,0
+city,Patna,2018,At pedestrian crossing,0,0,0
+city,Pune,2018,Near school / college,25,2,27
+city,Pune,2018,Near homes,117,20,137
+city,Pune,2018,Near religious place,11,7,18
+city,Pune,2018,Near recreation place / cinema,9,0,9
+city,Pune,2018,Near factory / industrial area,2,1,3
+city,Pune,2018,Other,73,19,92
+city,Pune,2018,At pedestrian crossing,0,0,0
+city,Raipur,2018,Near school / college,7,1,8
+city,Raipur,2018,Near homes,41,3,44
+city,Raipur,2018,Near religious place,10,1,11
+city,Raipur,2018,Near recreation place / cinema,6,0,6
+city,Raipur,2018,Near factory / industrial area,8,1,9
+city,Raipur,2018,Other,48,6,54
+city,Raipur,2018,At pedestrian crossing,8,0,8
+city,Rajkot,2018,Near school / college,20,2,22
+city,Rajkot,2018,Near homes,14,6,20
+city,Rajkot,2018,Near religious place,8,2,10
+city,Rajkot,2018,Near recreation place / cinema,2,1,3
+city,Rajkot,2018,Near factory / industrial area,42,4,46
+city,Rajkot,2018,Other,79,2,81
+city,Rajkot,2018,At pedestrian crossing,18,2,20
+city,Ranchi,2018,Near school / college,18,3,21
+city,Ranchi,2018,Near homes,57,3,60
+city,Ranchi,2018,Near religious place,61,2,63
+city,Ranchi,2018,Near recreation place / cinema,53,1,54
+city,Ranchi,2018,Near factory / industrial area,8,1,9
+city,Ranchi,2018,Other,12,1,13
+city,Ranchi,2018,At pedestrian crossing,9,1,10
+city,Srinagar,2018,Near school / college,0,0,0
+city,Srinagar,2018,Near homes,20,2,22
+city,Srinagar,2018,Near religious place,0,0,0
+city,Srinagar,2018,Near recreation place / cinema,0,0,0
+city,Srinagar,2018,Near factory / industrial area,0,0,0
+city,Srinagar,2018,Other,22,2,24
+city,Srinagar,2018,At pedestrian crossing,0,0,0
+city,Surat,2018,Near school / college,16,2,18
+city,Surat,2018,Near homes,151,26,177
+city,Surat,2018,Near religious place,18,0,18
+city,Surat,2018,Near recreation place / cinema,21,2,23
+city,Surat,2018,Near factory / industrial area,71,6,77
+city,Surat,2018,Other,0,0,0
+city,Surat,2018,At pedestrian crossing,5,0,5
+city,Thiruvananthapuram,2018,Near school / college,12,2,14
+city,Thiruvananthapuram,2018,Near homes,121,22,143
+city,Thiruvananthapuram,2018,Near religious place,2,1,3
+city,Thiruvananthapuram,2018,Near recreation place / cinema,2,1,3
+city,Thiruvananthapuram,2018,Near factory / industrial area,0,0,0
+city,Thiruvananthapuram,2018,Other,12,3,15
+city,Thiruvananthapuram,2018,At pedestrian crossing,18,6,24
+city,Thrissur,2018,Near school / college,31,6,37
+city,Thrissur,2018,Near homes,97,15,112
+city,Thrissur,2018,Near religious place,30,5,35
+city,Thrissur,2018,Near recreation place / cinema,26,2,28
+city,Thrissur,2018,Near factory / industrial area,4,1,5
+city,Thrissur,2018,Other,0,0,0
+city,Thrissur,2018,At pedestrian crossing,1,0,1
+city,Tiruchirappalli,2018,Near school / college,1,0,1
+city,Tiruchirappalli,2018,Near homes,18,7,25
+city,Tiruchirappalli,2018,Near religious place,7,4,11
+city,Tiruchirappalli,2018,Near recreation place / cinema,6,2,8
+city,Tiruchirappalli,2018,Near factory / industrial area,3,1,4
+city,Tiruchirappalli,2018,Other,34,8,42
+city,Tiruchirappalli,2018,At pedestrian crossing,23,8,31
+city,Vadodara,2018,Near school / college,3,0,3
+city,Vadodara,2018,Near homes,20,7,27
+city,Vadodara,2018,Near religious place,7,0,7
+city,Vadodara,2018,Near recreation place / cinema,2,0,2
+city,Vadodara,2018,Near factory / industrial area,8,2,10
+city,Vadodara,2018,Other,108,24,132
+city,Vadodara,2018,At pedestrian crossing,1,0,1
+city,Varanasi,2018,Near school / college,7,1,8
+city,Varanasi,2018,Near homes,5,1,6
+city,Varanasi,2018,Near religious place,4,0,4
+city,Varanasi,2018,Near recreation place / cinema,5,1,6
+city,Varanasi,2018,Near factory / industrial area,0,0,0
+city,Varanasi,2018,Other,65,9,74
+city,Varanasi,2018,At pedestrian crossing,0,0,0
+city,Vasai Virar,2018,Near school / college,6,0,6
+city,Vasai Virar,2018,Near homes,12,1,13
+city,Vasai Virar,2018,Near religious place,5,0,5
+city,Vasai Virar,2018,Near recreation place / cinema,0,0,0
+city,Vasai Virar,2018,Near factory / industrial area,0,0,0
+city,Vasai Virar,2018,Other,140,10,150
+city,Vasai Virar,2018,At pedestrian crossing,0,0,0
+city,Vijayawada,2018,Near school / college,20,4,24
+city,Vijayawada,2018,Near homes,133,21,154
+city,Vijayawada,2018,Near religious place,15,0,15
+city,Vijayawada,2018,Near recreation place / cinema,2,1,3
+city,Vijayawada,2018,Near factory / industrial area,20,7,27
+city,Vijayawada,2018,Other,109,25,134
+city,Vijayawada,2018,At pedestrian crossing,0,0,0
+city,Visakhapatnam,2018,Near school / college,31,6,37
+city,Visakhapatnam,2018,Near homes,197,29,226
+city,Visakhapatnam,2018,Near religious place,0,0,0
+city,Visakhapatnam,2018,Near recreation place / cinema,25,3,28
+city,Visakhapatnam,2018,Near factory / industrial area,25,4,29
+city,Visakhapatnam,2018,Other,0,0,0
+city,Visakhapatnam,2018,At pedestrian crossing,19,4,23
+city,All 53 cities,2018,Near school / college,886,198,1084
+city,All 53 cities,2018,Near homes,4771,743,5514
+city,All 53 cities,2018,Near religious place,638,142,780
+city,All 53 cities,2018,Near recreation place / cinema,925,152,1077
+city,All 53 cities,2018,Near factory / industrial area,1177,178,1355
+city,All 53 cities,2018,Other,3829,575,4404
+city,All 53 cities,2018,At pedestrian crossing,846,205,1051
+state,Andhra Pradesh,2019,Near school / college,510,100,610
+state,Andhra Pradesh,2019,Near homes,1649,322,1971
+state,Andhra Pradesh,2019,Near religious place,324,72,396
+state,Andhra Pradesh,2019,Near recreation place / cinema,369,63,432
+state,Andhra Pradesh,2019,Near factory / industrial area,144,34,178
+state,Andhra Pradesh,2019,Other,3637,568,4205
+state,Andhra Pradesh,2019,At pedestrian crossing,152,40,192
+state,Arunachal Pradesh,2019,Near school / college,7,2,9
+state,Arunachal Pradesh,2019,Near homes,19,2,21
+state,Arunachal Pradesh,2019,Near religious place,1,0,1
+state,Arunachal Pradesh,2019,Near recreation place / cinema,1,1,2
+state,Arunachal Pradesh,2019,Near factory / industrial area,0,0,0
+state,Arunachal Pradesh,2019,Other,65,11,76
+state,Arunachal Pradesh,2019,At pedestrian crossing,0,0,0
+state,Assam,2019,Near school / college,477,93,570
+state,Assam,2019,Near homes,1541,253,1794
+state,Assam,2019,Near religious place,242,56,298
+state,Assam,2019,Near recreation place / cinema,355,58,413
+state,Assam,2019,Near factory / industrial area,141,23,164
+state,Assam,2019,Other,6,0,6
+state,Assam,2019,At pedestrian crossing,0,0,0
+state,Bihar,2019,Near school / college,730,184,914
+state,Bihar,2019,Near homes,3823,681,4504
+state,Bihar,2019,Near religious place,338,93,431
+state,Bihar,2019,Near recreation place / cinema,501,70,571
+state,Bihar,2019,Near factory / industrial area,280,74,354
+state,Bihar,2019,Other,224,39,263
+state,Bihar,2019,At pedestrian crossing,128,40,168
+state,Chhattisgarh,2019,Near school / college,156,22,178
+state,Chhattisgarh,2019,Near homes,1616,247,1863
+state,Chhattisgarh,2019,Near religious place,75,8,83
+state,Chhattisgarh,2019,Near recreation place / cinema,25,2,27
+state,Chhattisgarh,2019,Near factory / industrial area,90,14,104
+state,Chhattisgarh,2019,Other,2392,333,2725
+state,Chhattisgarh,2019,At pedestrian crossing,20,3,23
+state,Goa,2019,Near school / college,10,2,12
+state,Goa,2019,Near homes,128,26,154
+state,Goa,2019,Near religious place,14,4,18
+state,Goa,2019,Near recreation place / cinema,13,3,16
+state,Goa,2019,Near factory / industrial area,9,2,11
+state,Goa,2019,Other,74,10,84
+state,Goa,2019,At pedestrian crossing,2,2,4
+state,Gujarat,2019,Near school / college,408,74,482
+state,Gujarat,2019,Near homes,1879,335,2214
+state,Gujarat,2019,Near religious place,263,46,309
+state,Gujarat,2019,Near recreation place / cinema,92,22,114
+state,Gujarat,2019,Near factory / industrial area,535,78,613
+state,Gujarat,2019,Other,3087,514,3601
+state,Gujarat,2019,At pedestrian crossing,74,20,95
+state,Haryana,2019,Near school / college,293,64,357
+state,Haryana,2019,Near homes,849,141,990
+state,Haryana,2019,Near religious place,159,27,186
+state,Haryana,2019,Near recreation place / cinema,99,18,117
+state,Haryana,2019,Near factory / industrial area,430,77,507
+state,Haryana,2019,Other,2578,311,2889
+state,Haryana,2019,At pedestrian crossing,184,39,223
+state,Himachal Pradesh,2019,Near school / college,101,16,117
+state,Himachal Pradesh,2019,Near homes,616,102,718
+state,Himachal Pradesh,2019,Near religious place,100,9,109
+state,Himachal Pradesh,2019,Near recreation place / cinema,41,5,46
+state,Himachal Pradesh,2019,Near factory / industrial area,72,16,88
+state,Himachal Pradesh,2019,Other,19,3,22
+state,Himachal Pradesh,2019,At pedestrian crossing,20,4,24
+state,Jammu & Kashmir,2019,Near school / college,35,7,42
+state,Jammu & Kashmir,2019,Near homes,274,47,321
+state,Jammu & Kashmir,2019,Near religious place,25,2,27
+state,Jammu & Kashmir,2019,Near recreation place / cinema,5,0,5
+state,Jammu & Kashmir,2019,Near factory / industrial area,23,6,29
+state,Jammu & Kashmir,2019,Other,463,117,580
+state,Jammu & Kashmir,2019,At pedestrian crossing,4,1,5
+state,Jharkhand,2019,Near school / college,419,51,470
+state,Jharkhand,2019,Near homes,1258,143,1401
+state,Jharkhand,2019,Near religious place,401,70,471
+state,Jharkhand,2019,Near recreation place / cinema,525,65,590
+state,Jharkhand,2019,Near factory / industrial area,549,66,615
+state,Jharkhand,2019,Other,193,22,215
+state,Jharkhand,2019,At pedestrian crossing,34,5,39
+state,Karnataka,2019,Near school / college,383,47,430
+state,Karnataka,2019,Near homes,1050,183,1233
+state,Karnataka,2019,Near religious place,119,21,140
+state,Karnataka,2019,Near recreation place / cinema,158,28,186
+state,Karnataka,2019,Near factory / industrial area,348,72,420
+state,Karnataka,2019,Other,7393,1077,8470
+state,Karnataka,2019,At pedestrian crossing,64,8,72
+state,Kerala,2019,Near school / college,350,74,424
+state,Kerala,2019,Near homes,1507,275,1782
+state,Kerala,2019,Near religious place,388,65,453
+state,Kerala,2019,Near recreation place / cinema,155,36,191
+state,Kerala,2019,Near factory / industrial area,104,19,123
+state,Kerala,2019,Other,1111,196,1307
+state,Kerala,2019,At pedestrian crossing,73,17,90
+state,Madhya Pradesh,2019,Near school / college,699,133,832
+state,Madhya Pradesh,2019,Near homes,3568,612,4180
+state,Madhya Pradesh,2019,Near religious place,459,85,544
+state,Madhya Pradesh,2019,Near recreation place / cinema,315,60,375
+state,Madhya Pradesh,2019,Near factory / industrial area,499,73,572
+state,Madhya Pradesh,2019,Other,4590,690,5280
+state,Madhya Pradesh,2019,At pedestrian crossing,57,16,73
+state,Maharashtra,2019,Near school / college,536,121,657
+state,Maharashtra,2019,Near homes,4288,973,5262
+state,Maharashtra,2019,Near religious place,403,73,476
+state,Maharashtra,2019,Near recreation place / cinema,389,55,444
+state,Maharashtra,2019,Near factory / industrial area,562,74,636
+state,Maharashtra,2019,Other,5999,966,6965
+state,Maharashtra,2019,At pedestrian crossing,129,39,168
+state,Manipur,2019,Near school / college,13,4,17
+state,Manipur,2019,Near homes,74,17,91
+state,Manipur,2019,Near religious place,6,2,8
+state,Manipur,2019,Near recreation place / cinema,10,1,11
+state,Manipur,2019,Near factory / industrial area,10,0,10
+state,Manipur,2019,Other,14,2,16
+state,Manipur,2019,At pedestrian crossing,3,0,3
+state,Meghalaya,2019,Near school / college,14,2,16
+state,Meghalaya,2019,Near homes,102,14,116
+state,Meghalaya,2019,Near religious place,12,4,16
+state,Meghalaya,2019,Near recreation place / cinema,2,0,2
+state,Meghalaya,2019,Near factory / industrial area,14,3,17
+state,Meghalaya,2019,Other,9,0,9
+state,Meghalaya,2019,At pedestrian crossing,0,0,0
+state,Mizoram,2019,Near school / college,3,0,3
+state,Mizoram,2019,Near homes,52,7,59
+state,Mizoram,2019,Near religious place,1,0,1
+state,Mizoram,2019,Near recreation place / cinema,0,0,0
+state,Mizoram,2019,Near factory / industrial area,0,0,0
+state,Mizoram,2019,Other,0,0,0
+state,Mizoram,2019,At pedestrian crossing,0,0,0
+state,Nagaland,2019,Near school / college,0,0,0
+state,Nagaland,2019,Near homes,8,1,9
+state,Nagaland,2019,Near religious place,0,0,0
+state,Nagaland,2019,Near recreation place / cinema,0,0,0
+state,Nagaland,2019,Near factory / industrial area,1,0,1
+state,Nagaland,2019,Other,9,3,12
+state,Nagaland,2019,At pedestrian crossing,0,0,0
+state,Odisha,2019,Near school / college,473,83,556
+state,Odisha,2019,Near homes,373,44,417
+state,Odisha,2019,Near religious place,49,11,60
+state,Odisha,2019,Near recreation place / cinema,90,14,104
+state,Odisha,2019,Near factory / industrial area,83,12,95
+state,Odisha,2019,Other,3745,337,4082
+state,Odisha,2019,At pedestrian crossing,16,3,19
+state,Punjab,2019,Near school / college,438,67,505
+state,Punjab,2019,Near homes,1462,225,1687
+state,Punjab,2019,Near religious place,306,29,335
+state,Punjab,2019,Near recreation place / cinema,248,17,265
+state,Punjab,2019,Near factory / industrial area,444,51,495
+state,Punjab,2019,Other,1153,108,1261
+state,Punjab,2019,At pedestrian crossing,52,13,65
+state,Rajasthan,2019,Near school / college,308,60,368
+state,Rajasthan,2019,Near homes,1688,306,1994
+state,Rajasthan,2019,Near religious place,136,36,172
+state,Rajasthan,2019,Near recreation place / cinema,61,6,67
+state,Rajasthan,2019,Near factory / industrial area,513,118,631
+state,Rajasthan,2019,Other,6397,833,7230
+state,Rajasthan,2019,At pedestrian crossing,77,24,101
+state,Sikkim,2019,Near school / college,1,1,2
+state,Sikkim,2019,Near homes,25,7,32
+state,Sikkim,2019,Near religious place,3,1,4
+state,Sikkim,2019,Near recreation place / cinema,0,0,0
+state,Sikkim,2019,Near factory / industrial area,3,0,3
+state,Sikkim,2019,Other,40,3,43
+state,Sikkim,2019,At pedestrian crossing,0,0,0
+state,Tamil Nadu,2019,Near school / college,783,165,948
+state,Tamil Nadu,2019,Near homes,1653,415,2068
+state,Tamil Nadu,2019,Near religious place,636,168,804
+state,Tamil Nadu,2019,Near recreation place / cinema,967,181,1148
+state,Tamil Nadu,2019,Near factory / industrial area,937,166,1103
+state,Tamil Nadu,2019,Other,3003,407,3410
+state,Tamil Nadu,2019,At pedestrian crossing,960,84,1044
+state,Telangana,2019,Near school / college,415,130,545
+state,Telangana,2019,Near homes,921,254,1175
+state,Telangana,2019,Near religious place,411,100,511
+state,Telangana,2019,Near recreation place / cinema,635,133,768
+state,Telangana,2019,Near factory / industrial area,449,118,567
+state,Telangana,2019,Other,2787,353,3140
+state,Telangana,2019,At pedestrian crossing,200,58,258
+state,Tripura,2019,Near school / college,15,3,18
+state,Tripura,2019,Near homes,110,16,126
+state,Tripura,2019,Near religious place,13,1,14
+state,Tripura,2019,Near recreation place / cinema,4,1,5
+state,Tripura,2019,Near factory / industrial area,10,0,10
+state,Tripura,2019,Other,60,6,66
+state,Tripura,2019,At pedestrian crossing,0,0,0
+state,Uttar Pradesh,2019,Near school / college,2944,647,3591
+state,Uttar Pradesh,2019,Near homes,6998,1177,8175
+state,Uttar Pradesh,2019,Near religious place,1524,279,1803
+state,Uttar Pradesh,2019,Near recreation place / cinema,803,160,963
+state,Uttar Pradesh,2019,Near factory / industrial area,1001,186,1187
+state,Uttar Pradesh,2019,Other,6146,1197,7343
+state,Uttar Pradesh,2019,At pedestrian crossing,159,64,223
+state,Uttarakhand,2019,Near school / college,87,6,93
+state,Uttarakhand,2019,Near homes,419,60,479
+state,Uttarakhand,2019,Near religious place,66,9,75
+state,Uttarakhand,2019,Near recreation place / cinema,76,13,89
+state,Uttarakhand,2019,Near factory / industrial area,78,17,95
+state,Uttarakhand,2019,Other,33,2,35
+state,Uttarakhand,2019,At pedestrian crossing,1,0,1
+state,West Bengal,2019,Near school / college,277,46,323
+state,West Bengal,2019,Near homes,1674,212,1886
+state,West Bengal,2019,Near religious place,67,9,76
+state,West Bengal,2019,Near recreation place / cinema,92,20,112
+state,West Bengal,2019,Near factory / industrial area,182,31,213
+state,West Bengal,2019,Other,2570,391,2961
+state,West Bengal,2019,At pedestrian crossing,132,21,153
+union territory,Andaman & Nicobar Islands,2019,Near school / college,3,0,3
+union territory,Andaman & Nicobar Islands,2019,Near homes,8,0,8
+union territory,Andaman & Nicobar Islands,2019,Near religious place,2,0,2
+union territory,Andaman & Nicobar Islands,2019,Near recreation place / cinema,0,0,0
+union territory,Andaman & Nicobar Islands,2019,Near factory / industrial area,0,0,0
+union territory,Andaman & Nicobar Islands,2019,Other,5,2,7
+union territory,Andaman & Nicobar Islands,2019,At pedestrian crossing,0,0,0
+union territory,Chandigarh,2019,Near school / college,2,0,2
+union territory,Chandigarh,2019,Near homes,9,1,10
+union territory,Chandigarh,2019,Near religious place,1,3,4
+union territory,Chandigarh,2019,Near recreation place / cinema,8,0,8
+union territory,Chandigarh,2019,Near factory / industrial area,5,1,6
+union territory,Chandigarh,2019,Other,59,15,74
+union territory,Chandigarh,2019,At pedestrian crossing,0,0,0
+union territory,Dadra & Nagar Haveli,2019,Near school / college,3,0,3
+union territory,Dadra & Nagar Haveli,2019,Near homes,25,5,30
+union territory,Dadra & Nagar Haveli,2019,Near religious place,4,0,4
+union territory,Dadra & Nagar Haveli,2019,Near recreation place / cinema,0,0,0
+union territory,Dadra & Nagar Haveli,2019,Near factory / industrial area,7,2,9
+union territory,Dadra & Nagar Haveli,2019,Other,3,0,3
+union territory,Dadra & Nagar Haveli,2019,At pedestrian crossing,0,0,0
+union territory,Daman & Diu,2019,Near school / college,4,0,4
+union territory,Daman & Diu,2019,Near homes,5,2,7
+union territory,Daman & Diu,2019,Near religious place,0,0,0
+union territory,Daman & Diu,2019,Near recreation place / cinema,4,0,4
+union territory,Daman & Diu,2019,Near factory / industrial area,11,3,14
+union territory,Daman & Diu,2019,Other,0,0,0
+union territory,Daman & Diu,2019,At pedestrian crossing,0,0,0
+union territory,Delhi,2019,Near school / college,29,2,31
+union territory,Delhi,2019,Near homes,302,34,336
+union territory,Delhi,2019,Near religious place,24,3,27
+union territory,Delhi,2019,Near recreation place / cinema,17,0,17
+union territory,Delhi,2019,Near factory / industrial area,45,2,47
+union territory,Delhi,2019,Other,880,92,972
+union territory,Delhi,2019,At pedestrian crossing,65,13,78
+union territory,Lakshadweep,2019,Near school / college,0,0,0
+union territory,Lakshadweep,2019,Near homes,0,0,0
+union territory,Lakshadweep,2019,Near religious place,0,0,0
+union territory,Lakshadweep,2019,Near recreation place / cinema,0,0,0
+union territory,Lakshadweep,2019,Near factory / industrial area,0,0,0
+union territory,Lakshadweep,2019,Other,0,0,0
+union territory,Lakshadweep,2019,At pedestrian crossing,0,0,0
+union territory,Puducherry,2019,Near school / college,42,11,53
+union territory,Puducherry,2019,Near homes,39,6,45
+union territory,Puducherry,2019,Near religious place,0,0,0
+union territory,Puducherry,2019,Near recreation place / cinema,0,0,0
+union territory,Puducherry,2019,Near factory / industrial area,0,0,0
+union territory,Puducherry,2019,Other,46,3,49
+union territory,Puducherry,2019,At pedestrian crossing,0,0,0
+india,All India,2019,Near school / college,10968,2217,13185
+india,All India,2019,Near homes,40012,7145,47158
+india,All India,2019,Near religious place,6572,1286,7858
+india,All India,2019,Near recreation place / cinema,6060,1032,7092
+india,All India,2019,Near factory / industrial area,7579,1338,8917
+india,All India,2019,Other,58790,8611,67401
+india,All India,2019,At pedestrian crossing,2606,514,3121
+city,Agra,2019,Near school / college,54,4,58
+city,Agra,2019,Near homes,158,31,189
+city,Agra,2019,Near religious place,23,7,30
+city,Agra,2019,Near recreation place / cinema,13,6,19
+city,Agra,2019,Near factory / industrial area,18,0,18
+city,Agra,2019,Other,0,0,0
+city,Agra,2019,At pedestrian crossing,2,0,2
+city,Ahmedabad,2019,Near school / college,24,7,31
+city,Ahmedabad,2019,Near homes,85,21,106
+city,Ahmedabad,2019,Near religious place,19,6,25
+city,Ahmedabad,2019,Near recreation place / cinema,5,2,7
+city,Ahmedabad,2019,Near factory / industrial area,17,3,20
+city,Ahmedabad,2019,Other,168,29,197
+city,Ahmedabad,2019,At pedestrian crossing,40,12,53
+city,Allahabad,2019,Near school / college,21,13,34
+city,Allahabad,2019,Near homes,19,14,33
+city,Allahabad,2019,Near religious place,15,10,25
+city,Allahabad,2019,Near recreation place / cinema,18,12,30
+city,Allahabad,2019,Near factory / industrial area,23,9,32
+city,Allahabad,2019,Other,73,41,114
+city,Allahabad,2019,At pedestrian crossing,7,8,15
+city,Amritsar,2019,Near school / college,23,2,25
+city,Amritsar,2019,Near homes,33,6,39
+city,Amritsar,2019,Near religious place,1,0,1
+city,Amritsar,2019,Near recreation place / cinema,0,0,0
+city,Amritsar,2019,Near factory / industrial area,15,1,16
+city,Amritsar,2019,Other,6,0,6
+city,Amritsar,2019,At pedestrian crossing,8,0,8
+city,Asansol,2019,Near school / college,1,0,1
+city,Asansol,2019,Near homes,120,8,128
+city,Asansol,2019,Near religious place,0,0,0
+city,Asansol,2019,Near recreation place / cinema,0,0,0
+city,Asansol,2019,Near factory / industrial area,2,0,2
+city,Asansol,2019,Other,161,22,183
+city,Asansol,2019,At pedestrian crossing,0,0,0
+city,Aurangabad,2019,Near school / college,5,0,5
+city,Aurangabad,2019,Near homes,121,20,141
+city,Aurangabad,2019,Near religious place,18,1,19
+city,Aurangabad,2019,Near recreation place / cinema,0,0,0
+city,Aurangabad,2019,Near factory / industrial area,27,7,34
+city,Aurangabad,2019,Other,2,0,2
+city,Aurangabad,2019,At pedestrian crossing,18,7,25
+city,Bengaluru,2019,Near school / college,32,1,33
+city,Bengaluru,2019,Near homes,123,18,141
+city,Bengaluru,2019,Near religious place,10,2,12
+city,Bengaluru,2019,Near recreation place / cinema,24,3,27
+city,Bengaluru,2019,Near factory / industrial area,28,7,35
+city,Bengaluru,2019,Other,409,75,484
+city,Bengaluru,2019,At pedestrian crossing,34,2,36
+city,Bhopal,2019,Near school / college,0,0,0
+city,Bhopal,2019,Near homes,31,5,36
+city,Bhopal,2019,Near religious place,9,0,9
+city,Bhopal,2019,Near recreation place / cinema,7,1,8
+city,Bhopal,2019,Near factory / industrial area,3,0,3
+city,Bhopal,2019,Other,58,9,67
+city,Bhopal,2019,At pedestrian crossing,0,0,0
+city,Chandigarh,2019,Near school / college,2,0,2
+city,Chandigarh,2019,Near homes,9,1,10
+city,Chandigarh,2019,Near religious place,1,3,4
+city,Chandigarh,2019,Near recreation place / cinema,8,0,8
+city,Chandigarh,2019,Near factory / industrial area,5,1,6
+city,Chandigarh,2019,Other,59,15,74
+city,Chandigarh,2019,At pedestrian crossing,0,0,0
+city,Chennai,2019,Near school / college,48,26,74
+city,Chennai,2019,Near homes,308,51,359
+city,Chennai,2019,Near religious place,122,36,158
+city,Chennai,2019,Near recreation place / cinema,123,29,152
+city,Chennai,2019,Near factory / industrial area,81,23,104
+city,Chennai,2019,Other,370,35,405
+city,Chennai,2019,At pedestrian crossing,0,0,0
+city,Coimbatore,2019,Near school / college,15,6,21
+city,Coimbatore,2019,Near homes,12,2,14
+city,Coimbatore,2019,Near religious place,6,2,8
+city,Coimbatore,2019,Near recreation place / cinema,3,0,3
+city,Coimbatore,2019,Near factory / industrial area,71,6,77
+city,Coimbatore,2019,Other,0,0,0
+city,Coimbatore,2019,At pedestrian crossing,9,0,9
+city,Delhi,2019,Near school / college,24,2,26
+city,Delhi,2019,Near homes,261,28,289
+city,Delhi,2019,Near religious place,23,3,26
+city,Delhi,2019,Near recreation place / cinema,15,0,15
+city,Delhi,2019,Near factory / industrial area,36,2,38
+city,Delhi,2019,Other,839,89,928
+city,Delhi,2019,At pedestrian crossing,65,13,78
+city,Dhanbad,2019,Near school / college,7,0,7
+city,Dhanbad,2019,Near homes,109,3,112
+city,Dhanbad,2019,Near religious place,2,0,2
+city,Dhanbad,2019,Near recreation place / cinema,2,0,2
+city,Dhanbad,2019,Near factory / industrial area,1,0,1
+city,Dhanbad,2019,Other,1,0,1
+city,Dhanbad,2019,At pedestrian crossing,2,0,2
+city,Durg Bhilainagar,2019,Near school / college,2,1,3
+city,Durg Bhilainagar,2019,Near homes,72,11,83
+city,Durg Bhilainagar,2019,Near religious place,0,0,0
+city,Durg Bhilainagar,2019,Near recreation place / cinema,0,0,0
+city,Durg Bhilainagar,2019,Near factory / industrial area,5,2,7
+city,Durg Bhilainagar,2019,Other,0,0,0
+city,Durg Bhilainagar,2019,At pedestrian crossing,0,0,0
+city,Faridabad,2019,Near school / college,21,2,23
+city,Faridabad,2019,Near homes,22,6,28
+city,Faridabad,2019,Near religious place,0,0,0
+city,Faridabad,2019,Near recreation place / cinema,0,0,0
+city,Faridabad,2019,Near factory / industrial area,18,4,22
+city,Faridabad,2019,Other,115,15,130
+city,Faridabad,2019,At pedestrian crossing,98,10,108
+city,Ghaziabad,2019,Near school / college,9,2,11
+city,Ghaziabad,2019,Near homes,13,1,14
+city,Ghaziabad,2019,Near religious place,6,0,6
+city,Ghaziabad,2019,Near recreation place / cinema,9,1,10
+city,Ghaziabad,2019,Near factory / industrial area,8,2,10
+city,Ghaziabad,2019,Other,133,17,150
+city,Ghaziabad,2019,At pedestrian crossing,0,0,0
+city,Gwalior,2019,Near school / college,3,1,4
+city,Gwalior,2019,Near homes,106,8,114
+city,Gwalior,2019,Near religious place,6,1,7
+city,Gwalior,2019,Near recreation place / cinema,2,1,3
+city,Gwalior,2019,Near factory / industrial area,0,0,0
+city,Gwalior,2019,Other,0,0,0
+city,Gwalior,2019,At pedestrian crossing,0,0,0
+city,Hyderabad,2019,Near school / college,32,6,38
+city,Hyderabad,2019,Near homes,48,8,56
+city,Hyderabad,2019,Near religious place,25,4,29
+city,Hyderabad,2019,Near recreation place / cinema,21,5,26
+city,Hyderabad,2019,Near factory / industrial area,0,0,0
+city,Hyderabad,2019,Other,84,20,104
+city,Hyderabad,2019,At pedestrian crossing,15,3,18
+city,Indore,2019,Near school / college,10,1,11
+city,Indore,2019,Near homes,88,18,106
+city,Indore,2019,Near religious place,7,0,7
+city,Indore,2019,Near recreation place / cinema,0,0,0
+city,Indore,2019,Near factory / industrial area,2,1,3
+city,Indore,2019,Other,151,19,170
+city,Indore,2019,At pedestrian crossing,0,0,0
+city,Jabalpur,2019,Near school / college,27,7,34
+city,Jabalpur,2019,Near homes,43,11,54
+city,Jabalpur,2019,Near religious place,21,6,27
+city,Jabalpur,2019,Near recreation place / cinema,11,2,13
+city,Jabalpur,2019,Near factory / industrial area,25,7,32
+city,Jabalpur,2019,Other,41,8,49
+city,Jabalpur,2019,At pedestrian crossing,0,0,0
+city,Jaipur,2019,Near school / college,31,4,35
+city,Jaipur,2019,Near homes,71,16,87
+city,Jaipur,2019,Near religious place,16,2,18
+city,Jaipur,2019,Near recreation place / cinema,7,1,8
+city,Jaipur,2019,Near factory / industrial area,64,10,74
+city,Jaipur,2019,Other,407,52,459
+city,Jaipur,2019,At pedestrian crossing,31,9,40
+city,Jamshedpur,2019,Near school / college,18,4,22
+city,Jamshedpur,2019,Near homes,13,5,18
+city,Jamshedpur,2019,Near religious place,10,4,14
+city,Jamshedpur,2019,Near recreation place / cinema,12,4,16
+city,Jamshedpur,2019,Near factory / industrial area,11,3,14
+city,Jamshedpur,2019,Other,2,1,3
+city,Jamshedpur,2019,At pedestrian crossing,4,1,5
+city,Jodhpur,2019,Near school / college,44,9,53
+city,Jodhpur,2019,Near homes,60,5,65
+city,Jodhpur,2019,Near religious place,7,0,7
+city,Jodhpur,2019,Near recreation place / cinema,1,0,1
+city,Jodhpur,2019,Near factory / industrial area,42,6,48
+city,Jodhpur,2019,Other,79,7,86
+city,Jodhpur,2019,At pedestrian crossing,0,0,0
+city,Kannur,2019,Near school / college,2,0,2
+city,Kannur,2019,Near homes,68,11,79
+city,Kannur,2019,Near religious place,0,0,0
+city,Kannur,2019,Near recreation place / cinema,0,0,0
+city,Kannur,2019,Near factory / industrial area,0,0,0
+city,Kannur,2019,Other,1,0,1
+city,Kannur,2019,At pedestrian crossing,0,0,0
+city,Kanpur,2019,Near school / college,42,19,61
+city,Kanpur,2019,Near homes,152,35,187
+city,Kanpur,2019,Near religious place,56,16,72
+city,Kanpur,2019,Near recreation place / cinema,152,17,169
+city,Kanpur,2019,Near factory / industrial area,77,2,79
+city,Kanpur,2019,Other,0,0,0
+city,Kanpur,2019,At pedestrian crossing,0,0,0
+city,Kochi,2019,Near school / college,34,3,37
+city,Kochi,2019,Near homes,35,5,40
+city,Kochi,2019,Near religious place,26,4,30
+city,Kochi,2019,Near recreation place / cinema,24,4,28
+city,Kochi,2019,Near factory / industrial area,8,1,9
+city,Kochi,2019,Other,1,1,2
+city,Kochi,2019,At pedestrian crossing,7,2,9
+city,Kolkata,2019,Near school / college,28,7,35
+city,Kolkata,2019,Near homes,68,18,86
+city,Kolkata,2019,Near religious place,9,5,14
+city,Kolkata,2019,Near recreation place / cinema,11,4,15
+city,Kolkata,2019,Near factory / industrial area,9,6,15
+city,Kolkata,2019,Other,9,0,9
+city,Kolkata,2019,At pedestrian crossing,74,19,93
+city,Kollam,2019,Near school / college,15,11,26
+city,Kollam,2019,Near homes,154,22,176
+city,Kollam,2019,Near religious place,4,1,5
+city,Kollam,2019,Near recreation place / cinema,3,1,4
+city,Kollam,2019,Near factory / industrial area,7,2,9
+city,Kollam,2019,Other,0,0,0
+city,Kollam,2019,At pedestrian crossing,4,1,5
+city,Kota,2019,Near school / college,3,1,4
+city,Kota,2019,Near homes,10,2,12
+city,Kota,2019,Near religious place,0,0,0
+city,Kota,2019,Near recreation place / cinema,2,0,2
+city,Kota,2019,Near factory / industrial area,10,3,13
+city,Kota,2019,Other,59,6,65
+city,Kota,2019,At pedestrian crossing,0,0,0
+city,Kozhikode,2019,Near school / college,21,1,22
+city,Kozhikode,2019,Near homes,13,6,19
+city,Kozhikode,2019,Near religious place,17,2,19
+city,Kozhikode,2019,Near recreation place / cinema,17,5,22
+city,Kozhikode,2019,Near factory / industrial area,13,1,14
+city,Kozhikode,2019,Other,63,11,74
+city,Kozhikode,2019,At pedestrian crossing,7,2,9
+city,Lucknow,2019,Near school / college,220,28,248
+city,Lucknow,2019,Near homes,34,3,37
+city,Lucknow,2019,Near religious place,16,2,18
+city,Lucknow,2019,Near recreation place / cinema,42,3,45
+city,Lucknow,2019,Near factory / industrial area,0,0,0
+city,Lucknow,2019,Other,8,1,9
+city,Lucknow,2019,At pedestrian crossing,2,1,3
+city,Ludhiana,2019,Near school / college,10,2,12
+city,Ludhiana,2019,Near homes,112,18,130
+city,Ludhiana,2019,Near religious place,15,2,17
+city,Ludhiana,2019,Near recreation place / cinema,7,0,7
+city,Ludhiana,2019,Near factory / industrial area,19,9,28
+city,Ludhiana,2019,Other,135,22,157
+city,Ludhiana,2019,At pedestrian crossing,11,3,14
+city,Madurai,2019,Near school / college,37,4,41
+city,Madurai,2019,Near homes,37,6,43
+city,Madurai,2019,Near religious place,27,6,33
+city,Madurai,2019,Near recreation place / cinema,19,0,19
+city,Madurai,2019,Near factory / industrial area,36,1,37
+city,Madurai,2019,Other,0,0,0
+city,Madurai,2019,At pedestrian crossing,14,6,20
+city,Malappuram,2019,Near school / college,7,1,8
+city,Malappuram,2019,Near homes,82,17,99
+city,Malappuram,2019,Near religious place,18,2,20
+city,Malappuram,2019,Near recreation place / cinema,8,2,10
+city,Malappuram,2019,Near factory / industrial area,2,0,2
+city,Malappuram,2019,Other,5,0,5
+city,Malappuram,2019,At pedestrian crossing,5,0,5
+city,Meerut,2019,Near school / college,51,4,55
+city,Meerut,2019,Near homes,40,2,42
+city,Meerut,2019,Near religious place,38,5,43
+city,Meerut,2019,Near recreation place / cinema,29,4,33
+city,Meerut,2019,Near factory / industrial area,13,0,13
+city,Meerut,2019,Other,0,0,0
+city,Meerut,2019,At pedestrian crossing,0,0,0
+city,Mumbai,2019,Near school / college,96,32,128
+city,Mumbai,2019,Near homes,168,42,210
+city,Mumbai,2019,Near religious place,17,5,22
+city,Mumbai,2019,Near recreation place / cinema,64,1,65
+city,Mumbai,2019,Near factory / industrial area,4,0,4
+city,Mumbai,2019,Other,42,10,52
+city,Mumbai,2019,At pedestrian crossing,2,0,2
+city,Nagpur,2019,Near school / college,28,7,35
+city,Nagpur,2019,Near homes,182,36,218
+city,Nagpur,2019,Near religious place,6,0,6
+city,Nagpur,2019,Near recreation place / cinema,1,0,1
+city,Nagpur,2019,Near factory / industrial area,6,0,6
+city,Nagpur,2019,Other,0,0,0
+city,Nagpur,2019,At pedestrian crossing,2,2,4
+city,Nashik,2019,Near school / college,12,7,19
+city,Nashik,2019,Near homes,147,21,168
+city,Nashik,2019,Near religious place,0,0,0
+city,Nashik,2019,Near recreation place / cinema,0,0,0
+city,Nashik,2019,Near factory / industrial area,2,0,2
+city,Nashik,2019,Other,0,0,0
+city,Nashik,2019,At pedestrian crossing,0,0,0
+city,Patna,2019,Near school / college,12,58,70
+city,Patna,2019,Near homes,37,6,43
+city,Patna,2019,Near religious place,4,6,10
+city,Patna,2019,Near recreation place / cinema,32,16,48
+city,Patna,2019,Near factory / industrial area,16,5,21
+city,Patna,2019,Other,0,0,0
+city,Patna,2019,At pedestrian crossing,0,0,0
+city,Pune,2019,Near school / college,5,2,7
+city,Pune,2019,Near homes,103,24,127
+city,Pune,2019,Near religious place,5,2,7
+city,Pune,2019,Near recreation place / cinema,12,0,12
+city,Pune,2019,Near factory / industrial area,12,1,13
+city,Pune,2019,Other,46,8,54
+city,Pune,2019,At pedestrian crossing,5,2,7
+city,Raipur,2019,Near school / college,5,1,6
+city,Raipur,2019,Near homes,24,8,32
+city,Raipur,2019,Near religious place,8,1,9
+city,Raipur,2019,Near recreation place / cinema,4,0,4
+city,Raipur,2019,Near factory / industrial area,11,4,15
+city,Raipur,2019,Other,67,5,72
+city,Raipur,2019,At pedestrian crossing,4,0,4
+city,Rajkot,2019,Near school / college,13,2,15
+city,Rajkot,2019,Near homes,27,3,30
+city,Rajkot,2019,Near religious place,9,2,11
+city,Rajkot,2019,Near recreation place / cinema,3,0,3
+city,Rajkot,2019,Near factory / industrial area,50,3,53
+city,Rajkot,2019,Other,24,3,27
+city,Rajkot,2019,At pedestrian crossing,25,6,31
+city,Ranchi,2019,Near school / college,27,5,32
+city,Ranchi,2019,Near homes,24,6,30
+city,Ranchi,2019,Near religious place,31,7,38
+city,Ranchi,2019,Near recreation place / cinema,66,5,71
+city,Ranchi,2019,Near factory / industrial area,62,0,62
+city,Ranchi,2019,Other,0,0,0
+city,Ranchi,2019,At pedestrian crossing,0,0,0
+city,Srinagar,2019,Near school / college,0,0,0
+city,Srinagar,2019,Near homes,5,1,6
+city,Srinagar,2019,Near religious place,0,0,0
+city,Srinagar,2019,Near recreation place / cinema,0,0,0
+city,Srinagar,2019,Near factory / industrial area,0,0,0
+city,Srinagar,2019,Other,34,5,39
+city,Srinagar,2019,At pedestrian crossing,0,0,0
+city,Surat,2019,Near school / college,16,5,21
+city,Surat,2019,Near homes,68,16,84
+city,Surat,2019,Near religious place,6,0,6
+city,Surat,2019,Near recreation place / cinema,14,2,16
+city,Surat,2019,Near factory / industrial area,43,2,45
+city,Surat,2019,Other,104,11,115
+city,Surat,2019,At pedestrian crossing,4,1,5
+city,Thiruvananthapuram,2019,Near school / college,14,3,17
+city,Thiruvananthapuram,2019,Near homes,55,6,61
+city,Thiruvananthapuram,2019,Near religious place,5,2,7
+city,Thiruvananthapuram,2019,Near recreation place / cinema,1,2,3
+city,Thiruvananthapuram,2019,Near factory / industrial area,1,0,1
+city,Thiruvananthapuram,2019,Other,39,7,46
+city,Thiruvananthapuram,2019,At pedestrian crossing,21,4,25
+city,Thrissur,2019,Near school / college,12,0,12
+city,Thrissur,2019,Near homes,101,14,115
+city,Thrissur,2019,Near religious place,26,0,26
+city,Thrissur,2019,Near recreation place / cinema,20,1,21
+city,Thrissur,2019,Near factory / industrial area,3,0,3
+city,Thrissur,2019,Other,3,1,4
+city,Thrissur,2019,At pedestrian crossing,29,3,32
+city,Tiruchirappalli,2019,Near school / college,3,0,3
+city,Tiruchirappalli,2019,Near homes,20,4,24
+city,Tiruchirappalli,2019,Near religious place,0,0,0
+city,Tiruchirappalli,2019,Near recreation place / cinema,41,12,53
+city,Tiruchirappalli,2019,Near factory / industrial area,12,0,12
+city,Tiruchirappalli,2019,Other,0,12,12
+city,Tiruchirappalli,2019,At pedestrian crossing,0,0,0
+city,Vadodara,2019,Near school / college,5,1,6
+city,Vadodara,2019,Near homes,33,9,42
+city,Vadodara,2019,Near religious place,10,4,14
+city,Vadodara,2019,Near recreation place / cinema,3,1,4
+city,Vadodara,2019,Near factory / industrial area,34,11,45
+city,Vadodara,2019,Other,35,12,47
+city,Vadodara,2019,At pedestrian crossing,0,0,0
+city,Varanasi,2019,Near school / college,12,6,18
+city,Varanasi,2019,Near homes,11,3,14
+city,Varanasi,2019,Near religious place,6,3,9
+city,Varanasi,2019,Near recreation place / cinema,0,0,0
+city,Varanasi,2019,Near factory / industrial area,0,0,0
+city,Varanasi,2019,Other,30,5,35
+city,Varanasi,2019,At pedestrian crossing,0,0,0
+city,Vasai Virar,2019,Near school / college,0,0,0
+city,Vasai Virar,2019,Near homes,11,2,13
+city,Vasai Virar,2019,Near religious place,0,0,0
+city,Vasai Virar,2019,Near recreation place / cinema,0,0,0
+city,Vasai Virar,2019,Near factory / industrial area,0,0,0
+city,Vasai Virar,2019,Other,144,9,153
+city,Vasai Virar,2019,At pedestrian crossing,0,0,0
+city,Vijayawada,2019,Near school / college,43,10,53
+city,Vijayawada,2019,Near homes,105,15,120
+city,Vijayawada,2019,Near religious place,53,10,63
+city,Vijayawada,2019,Near recreation place / cinema,69,9,78
+city,Vijayawada,2019,Near factory / industrial area,12,4,16
+city,Vijayawada,2019,Other,20,5,25
+city,Vijayawada,2019,At pedestrian crossing,0,0,0
+city,Visakhapatnam,2019,Near school / college,20,6,26
+city,Visakhapatnam,2019,Near homes,102,27,129
+city,Visakhapatnam,2019,Near religious place,96,24,120
+city,Visakhapatnam,2019,Near recreation place / cinema,20,5,25
+city,Visakhapatnam,2019,Near factory / industrial area,14,1,15
+city,Visakhapatnam,2019,Other,0,0,0
+city,Visakhapatnam,2019,At pedestrian crossing,5,0,5
+city,All 53 cities,2019,Near school / college,1246,324,1570
+city,All 53 cities,2019,Near homes,3953,685,4638
+city,All 53 cities,2019,Near religious place,855,198,1053
+city,All 53 cities,2019,Near recreation place / cinema,945,161,1106
+city,All 53 cities,2019,Near factory / industrial area,978,150,1128
+city,All 53 cities,2019,Other,4027,588,4615
+city,All 53 cities,2019,At pedestrian crossing,554,117,672

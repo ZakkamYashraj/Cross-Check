@@ -1,0 +1,667 @@
+state,year,victim,hit_by,killed
+Andhra Pradesh,2019,Pedestrian,Bicycle,0
+Andhra Pradesh,2019,Pedestrian,Two-wheeler,534
+Andhra Pradesh,2019,Pedestrian,Auto-rickshaw,164
+Andhra Pradesh,2019,Pedestrian,"Car, taxi, van or LMV",322
+Andhra Pradesh,2019,Pedestrian,Truck or lorry,288
+Andhra Pradesh,2019,Pedestrian,Bus,126
+Andhra Pradesh,2019,Pedestrian,E-rickshaw / other,0
+Andhra Pradesh,2019,Pedestrian,Other,289
+Andhra Pradesh,2019,Pedestrian,Total,1723
+Arunachal Pradesh,2019,Pedestrian,Bicycle,8
+Arunachal Pradesh,2019,Pedestrian,Two-wheeler,0
+Arunachal Pradesh,2019,Pedestrian,Auto-rickshaw,0
+Arunachal Pradesh,2019,Pedestrian,"Car, taxi, van or LMV",0
+Arunachal Pradesh,2019,Pedestrian,Truck or lorry,0
+Arunachal Pradesh,2019,Pedestrian,Bus,0
+Arunachal Pradesh,2019,Pedestrian,E-rickshaw / other,0
+Arunachal Pradesh,2019,Pedestrian,Other,0
+Arunachal Pradesh,2019,Pedestrian,Total,8
+Assam,2019,Pedestrian,Bicycle,0
+Assam,2019,Pedestrian,Two-wheeler,269
+Assam,2019,Pedestrian,Auto-rickshaw,43
+Assam,2019,Pedestrian,"Car, taxi, van or LMV",212
+Assam,2019,Pedestrian,Truck or lorry,75
+Assam,2019,Pedestrian,Bus,47
+Assam,2019,Pedestrian,E-rickshaw / other,2
+Assam,2019,Pedestrian,Other,70
+Assam,2019,Pedestrian,Total,718
+Bihar,2019,Pedestrian,Bicycle,0
+Bihar,2019,Pedestrian,Two-wheeler,296
+Bihar,2019,Pedestrian,Auto-rickshaw,45
+Bihar,2019,Pedestrian,"Car, taxi, van or LMV",345
+Bihar,2019,Pedestrian,Truck or lorry,296
+Bihar,2019,Pedestrian,Bus,67
+Bihar,2019,Pedestrian,E-rickshaw / other,2
+Bihar,2019,Pedestrian,Other,208
+Bihar,2019,Pedestrian,Total,1259
+Chhattisgarh,2019,Pedestrian,Bicycle,1
+Chhattisgarh,2019,Pedestrian,Two-wheeler,160
+Chhattisgarh,2019,Pedestrian,Auto-rickshaw,7
+Chhattisgarh,2019,Pedestrian,"Car, taxi, van or LMV",85
+Chhattisgarh,2019,Pedestrian,Truck or lorry,88
+Chhattisgarh,2019,Pedestrian,Bus,9
+Chhattisgarh,2019,Pedestrian,E-rickshaw / other,2
+Chhattisgarh,2019,Pedestrian,Other,226
+Chhattisgarh,2019,Pedestrian,Total,578
+Goa,2019,Pedestrian,Bicycle,0
+Goa,2019,Pedestrian,Two-wheeler,12
+Goa,2019,Pedestrian,Auto-rickshaw,1
+Goa,2019,Pedestrian,"Car, taxi, van or LMV",22
+Goa,2019,Pedestrian,Truck or lorry,8
+Goa,2019,Pedestrian,Bus,7
+Goa,2019,Pedestrian,E-rickshaw / other,0
+Goa,2019,Pedestrian,Other,0
+Goa,2019,Pedestrian,Total,50
+Gujarat,2019,Pedestrian,Bicycle,1
+Gujarat,2019,Pedestrian,Two-wheeler,246
+Gujarat,2019,Pedestrian,Auto-rickshaw,74
+Gujarat,2019,Pedestrian,"Car, taxi, van or LMV",359
+Gujarat,2019,Pedestrian,Truck or lorry,271
+Gujarat,2019,Pedestrian,Bus,78
+Gujarat,2019,Pedestrian,E-rickshaw / other,14
+Gujarat,2019,Pedestrian,Other,248
+Gujarat,2019,Pedestrian,Total,1291
+Haryana,2019,Pedestrian,Bicycle,0
+Haryana,2019,Pedestrian,Two-wheeler,254
+Haryana,2019,Pedestrian,Auto-rickshaw,76
+Haryana,2019,Pedestrian,"Car, taxi, van or LMV",484
+Haryana,2019,Pedestrian,Truck or lorry,215
+Haryana,2019,Pedestrian,Bus,97
+Haryana,2019,Pedestrian,E-rickshaw / other,113
+Haryana,2019,Pedestrian,Other,434
+Haryana,2019,Pedestrian,Total,1673
+Himachal Pradesh,2019,Pedestrian,Bicycle,0
+Himachal Pradesh,2019,Pedestrian,Two-wheeler,27
+Himachal Pradesh,2019,Pedestrian,Auto-rickshaw,1
+Himachal Pradesh,2019,Pedestrian,"Car, taxi, van or LMV",59
+Himachal Pradesh,2019,Pedestrian,Truck or lorry,29
+Himachal Pradesh,2019,Pedestrian,Bus,16
+Himachal Pradesh,2019,Pedestrian,E-rickshaw / other,0
+Himachal Pradesh,2019,Pedestrian,Other,60
+Himachal Pradesh,2019,Pedestrian,Total,192
+Jammu & Kashmir,2019,Pedestrian,Bicycle,0
+Jammu & Kashmir,2019,Pedestrian,Two-wheeler,20
+Jammu & Kashmir,2019,Pedestrian,Auto-rickshaw,0
+Jammu & Kashmir,2019,Pedestrian,"Car, taxi, van or LMV",40
+Jammu & Kashmir,2019,Pedestrian,Truck or lorry,2
+Jammu & Kashmir,2019,Pedestrian,Bus,3
+Jammu & Kashmir,2019,Pedestrian,E-rickshaw / other,0
+Jammu & Kashmir,2019,Pedestrian,Other,23
+Jammu & Kashmir,2019,Pedestrian,Total,88
+Jharkhand,2019,Pedestrian,Bicycle,48
+Jharkhand,2019,Pedestrian,Two-wheeler,61
+Jharkhand,2019,Pedestrian,Auto-rickshaw,86
+Jharkhand,2019,Pedestrian,"Car, taxi, van or LMV",61
+Jharkhand,2019,Pedestrian,Truck or lorry,36
+Jharkhand,2019,Pedestrian,Bus,90
+Jharkhand,2019,Pedestrian,E-rickshaw / other,4
+Jharkhand,2019,Pedestrian,Other,0
+Jharkhand,2019,Pedestrian,Total,386
+Karnataka,2019,Pedestrian,Bicycle,0
+Karnataka,2019,Pedestrian,Two-wheeler,595
+Karnataka,2019,Pedestrian,Auto-rickshaw,99
+Karnataka,2019,Pedestrian,"Car, taxi, van or LMV",463
+Karnataka,2019,Pedestrian,Truck or lorry,304
+Karnataka,2019,Pedestrian,Bus,211
+Karnataka,2019,Pedestrian,E-rickshaw / other,3
+Karnataka,2019,Pedestrian,Other,205
+Karnataka,2019,Pedestrian,Total,1880
+Kerala,2019,Pedestrian,Bicycle,0
+Kerala,2019,Pedestrian,Two-wheeler,560
+Kerala,2019,Pedestrian,Auto-rickshaw,73
+Kerala,2019,Pedestrian,"Car, taxi, van or LMV",379
+Kerala,2019,Pedestrian,Truck or lorry,54
+Kerala,2019,Pedestrian,Bus,131
+Kerala,2019,Pedestrian,E-rickshaw / other,0
+Kerala,2019,Pedestrian,Other,60
+Kerala,2019,Pedestrian,Total,1257
+Madhya Pradesh,2019,Pedestrian,Bicycle,23
+Madhya Pradesh,2019,Pedestrian,Two-wheeler,389
+Madhya Pradesh,2019,Pedestrian,Auto-rickshaw,50
+Madhya Pradesh,2019,Pedestrian,"Car, taxi, van or LMV",363
+Madhya Pradesh,2019,Pedestrian,Truck or lorry,312
+Madhya Pradesh,2019,Pedestrian,Bus,109
+Madhya Pradesh,2019,Pedestrian,E-rickshaw / other,73
+Madhya Pradesh,2019,Pedestrian,Other,250
+Madhya Pradesh,2019,Pedestrian,Total,1569
+Maharashtra,2019,Pedestrian,Bicycle,0
+Maharashtra,2019,Pedestrian,Two-wheeler,685
+Maharashtra,2019,Pedestrian,Auto-rickshaw,168
+Maharashtra,2019,Pedestrian,"Car, taxi, van or LMV",665
+Maharashtra,2019,Pedestrian,Truck or lorry,460
+Maharashtra,2019,Pedestrian,Bus,129
+Maharashtra,2019,Pedestrian,E-rickshaw / other,1
+Maharashtra,2019,Pedestrian,Other,741
+Maharashtra,2019,Pedestrian,Total,2849
+Manipur,2019,Pedestrian,Bicycle,0
+Manipur,2019,Pedestrian,Two-wheeler,4
+Manipur,2019,Pedestrian,Auto-rickshaw,0
+Manipur,2019,Pedestrian,"Car, taxi, van or LMV",15
+Manipur,2019,Pedestrian,Truck or lorry,9
+Manipur,2019,Pedestrian,Bus,2
+Manipur,2019,Pedestrian,E-rickshaw / other,0
+Manipur,2019,Pedestrian,Other,2
+Manipur,2019,Pedestrian,Total,32
+Meghalaya,2019,Pedestrian,Bicycle,0
+Meghalaya,2019,Pedestrian,Two-wheeler,2
+Meghalaya,2019,Pedestrian,Auto-rickshaw,1
+Meghalaya,2019,Pedestrian,"Car, taxi, van or LMV",7
+Meghalaya,2019,Pedestrian,Truck or lorry,6
+Meghalaya,2019,Pedestrian,Bus,3
+Meghalaya,2019,Pedestrian,E-rickshaw / other,0
+Meghalaya,2019,Pedestrian,Other,0
+Meghalaya,2019,Pedestrian,Total,19
+Mizoram,2019,Pedestrian,Bicycle,0
+Mizoram,2019,Pedestrian,Two-wheeler,7
+Mizoram,2019,Pedestrian,Auto-rickshaw,0
+Mizoram,2019,Pedestrian,"Car, taxi, van or LMV",6
+Mizoram,2019,Pedestrian,Truck or lorry,0
+Mizoram,2019,Pedestrian,Bus,0
+Mizoram,2019,Pedestrian,E-rickshaw / other,0
+Mizoram,2019,Pedestrian,Other,0
+Mizoram,2019,Pedestrian,Total,13
+Nagaland,2019,Pedestrian,Bicycle,0
+Nagaland,2019,Pedestrian,Two-wheeler,0
+Nagaland,2019,Pedestrian,Auto-rickshaw,0
+Nagaland,2019,Pedestrian,"Car, taxi, van or LMV",0
+Nagaland,2019,Pedestrian,Truck or lorry,2
+Nagaland,2019,Pedestrian,Bus,0
+Nagaland,2019,Pedestrian,E-rickshaw / other,0
+Nagaland,2019,Pedestrian,Other,0
+Nagaland,2019,Pedestrian,Total,2
+Odisha,2019,Pedestrian,Bicycle,0
+Odisha,2019,Pedestrian,Two-wheeler,195
+Odisha,2019,Pedestrian,Auto-rickshaw,26
+Odisha,2019,Pedestrian,"Car, taxi, van or LMV",145
+Odisha,2019,Pedestrian,Truck or lorry,103
+Odisha,2019,Pedestrian,Bus,37
+Odisha,2019,Pedestrian,E-rickshaw / other,2
+Odisha,2019,Pedestrian,Other,116
+Odisha,2019,Pedestrian,Total,624
+Punjab,2019,Pedestrian,Bicycle,46
+Punjab,2019,Pedestrian,Two-wheeler,76
+Punjab,2019,Pedestrian,Auto-rickshaw,32
+Punjab,2019,Pedestrian,"Car, taxi, van or LMV",75
+Punjab,2019,Pedestrian,Truck or lorry,81
+Punjab,2019,Pedestrian,Bus,76
+Punjab,2019,Pedestrian,E-rickshaw / other,28
+Punjab,2019,Pedestrian,Other,37
+Punjab,2019,Pedestrian,Total,451
+Rajasthan,2019,Pedestrian,Bicycle,0
+Rajasthan,2019,Pedestrian,Two-wheeler,662
+Rajasthan,2019,Pedestrian,Auto-rickshaw,2
+Rajasthan,2019,Pedestrian,"Car, taxi, van or LMV",475
+Rajasthan,2019,Pedestrian,Truck or lorry,94
+Rajasthan,2019,Pedestrian,Bus,177
+Rajasthan,2019,Pedestrian,E-rickshaw / other,0
+Rajasthan,2019,Pedestrian,Other,33
+Rajasthan,2019,Pedestrian,Total,1443
+Sikkim,2019,Pedestrian,Bicycle,0
+Sikkim,2019,Pedestrian,Two-wheeler,1
+Sikkim,2019,Pedestrian,Auto-rickshaw,0
+Sikkim,2019,Pedestrian,"Car, taxi, van or LMV",2
+Sikkim,2019,Pedestrian,Truck or lorry,1
+Sikkim,2019,Pedestrian,Bus,0
+Sikkim,2019,Pedestrian,E-rickshaw / other,0
+Sikkim,2019,Pedestrian,Other,0
+Sikkim,2019,Pedestrian,Total,4
+Tamil Nadu,2019,Pedestrian,Bicycle,1
+Tamil Nadu,2019,Pedestrian,Two-wheeler,327
+Tamil Nadu,2019,Pedestrian,Auto-rickshaw,74
+Tamil Nadu,2019,Pedestrian,"Car, taxi, van or LMV",394
+Tamil Nadu,2019,Pedestrian,Truck or lorry,156
+Tamil Nadu,2019,Pedestrian,Bus,92
+Tamil Nadu,2019,Pedestrian,E-rickshaw / other,0
+Tamil Nadu,2019,Pedestrian,Other,0
+Tamil Nadu,2019,Pedestrian,Total,1044
+Telangana,2019,Pedestrian,Bicycle,0
+Telangana,2019,Pedestrian,Two-wheeler,290
+Telangana,2019,Pedestrian,Auto-rickshaw,66
+Telangana,2019,Pedestrian,"Car, taxi, van or LMV",263
+Telangana,2019,Pedestrian,Truck or lorry,192
+Telangana,2019,Pedestrian,Bus,112
+Telangana,2019,Pedestrian,E-rickshaw / other,0
+Telangana,2019,Pedestrian,Other,326
+Telangana,2019,Pedestrian,Total,1249
+Tripura,2019,Pedestrian,Bicycle,0
+Tripura,2019,Pedestrian,Two-wheeler,25
+Tripura,2019,Pedestrian,Auto-rickshaw,9
+Tripura,2019,Pedestrian,"Car, taxi, van or LMV",18
+Tripura,2019,Pedestrian,Truck or lorry,9
+Tripura,2019,Pedestrian,Bus,4
+Tripura,2019,Pedestrian,E-rickshaw / other,0
+Tripura,2019,Pedestrian,Other,0
+Tripura,2019,Pedestrian,Total,65
+Uttarakhand,2019,Pedestrian,Bicycle,0
+Uttarakhand,2019,Pedestrian,Two-wheeler,34
+Uttarakhand,2019,Pedestrian,Auto-rickshaw,4
+Uttarakhand,2019,Pedestrian,"Car, taxi, van or LMV",54
+Uttarakhand,2019,Pedestrian,Truck or lorry,46
+Uttarakhand,2019,Pedestrian,Bus,32
+Uttarakhand,2019,Pedestrian,E-rickshaw / other,1
+Uttarakhand,2019,Pedestrian,Other,35
+Uttarakhand,2019,Pedestrian,Total,206
+Uttar Pradesh,2019,Pedestrian,Bicycle,67
+Uttar Pradesh,2019,Pedestrian,Two-wheeler,406
+Uttar Pradesh,2019,Pedestrian,Auto-rickshaw,162
+Uttar Pradesh,2019,Pedestrian,"Car, taxi, van or LMV",389
+Uttar Pradesh,2019,Pedestrian,Truck or lorry,296
+Uttar Pradesh,2019,Pedestrian,Bus,164
+Uttar Pradesh,2019,Pedestrian,E-rickshaw / other,229
+Uttar Pradesh,2019,Pedestrian,Other,59
+Uttar Pradesh,2019,Pedestrian,Total,1772
+West Bengal,2019,Pedestrian,Bicycle,0
+West Bengal,2019,Pedestrian,Two-wheeler,705
+West Bengal,2019,Pedestrian,Auto-rickshaw,25
+West Bengal,2019,Pedestrian,"Car, taxi, van or LMV",634
+West Bengal,2019,Pedestrian,Truck or lorry,783
+West Bengal,2019,Pedestrian,Bus,147
+West Bengal,2019,Pedestrian,E-rickshaw / other,11
+West Bengal,2019,Pedestrian,Other,628
+West Bengal,2019,Pedestrian,Total,2933
+Andaman & Nicobar Islands,2019,Pedestrian,Bicycle,0
+Andaman & Nicobar Islands,2019,Pedestrian,Two-wheeler,3
+Andaman & Nicobar Islands,2019,Pedestrian,Auto-rickshaw,0
+Andaman & Nicobar Islands,2019,Pedestrian,"Car, taxi, van or LMV",1
+Andaman & Nicobar Islands,2019,Pedestrian,Truck or lorry,1
+Andaman & Nicobar Islands,2019,Pedestrian,Bus,0
+Andaman & Nicobar Islands,2019,Pedestrian,E-rickshaw / other,1
+Andaman & Nicobar Islands,2019,Pedestrian,Other,0
+Andaman & Nicobar Islands,2019,Pedestrian,Total,6
+Chandigarh,2019,Pedestrian,Bicycle,0
+Chandigarh,2019,Pedestrian,Two-wheeler,9
+Chandigarh,2019,Pedestrian,Auto-rickshaw,0
+Chandigarh,2019,Pedestrian,"Car, taxi, van or LMV",14
+Chandigarh,2019,Pedestrian,Truck or lorry,5
+Chandigarh,2019,Pedestrian,Bus,2
+Chandigarh,2019,Pedestrian,E-rickshaw / other,0
+Chandigarh,2019,Pedestrian,Other,6
+Chandigarh,2019,Pedestrian,Total,36
+Dadra & Nagar Haveli,2019,Pedestrian,Bicycle,0
+Dadra & Nagar Haveli,2019,Pedestrian,Two-wheeler,7
+Dadra & Nagar Haveli,2019,Pedestrian,Auto-rickshaw,3
+Dadra & Nagar Haveli,2019,Pedestrian,"Car, taxi, van or LMV",2
+Dadra & Nagar Haveli,2019,Pedestrian,Truck or lorry,2
+Dadra & Nagar Haveli,2019,Pedestrian,Bus,0
+Dadra & Nagar Haveli,2019,Pedestrian,E-rickshaw / other,0
+Dadra & Nagar Haveli,2019,Pedestrian,Other,1
+Dadra & Nagar Haveli,2019,Pedestrian,Total,15
+Daman & Diu,2019,Pedestrian,Bicycle,0
+Daman & Diu,2019,Pedestrian,Two-wheeler,2
+Daman & Diu,2019,Pedestrian,Auto-rickshaw,0
+Daman & Diu,2019,Pedestrian,"Car, taxi, van or LMV",3
+Daman & Diu,2019,Pedestrian,Truck or lorry,2
+Daman & Diu,2019,Pedestrian,Bus,0
+Daman & Diu,2019,Pedestrian,E-rickshaw / other,0
+Daman & Diu,2019,Pedestrian,Other,3
+Daman & Diu,2019,Pedestrian,Total,10
+Delhi,2019,Pedestrian,Bicycle,0
+Delhi,2019,Pedestrian,Two-wheeler,46
+Delhi,2019,Pedestrian,Auto-rickshaw,21
+Delhi,2019,Pedestrian,"Car, taxi, van or LMV",87
+Delhi,2019,Pedestrian,Truck or lorry,86
+Delhi,2019,Pedestrian,Bus,79
+Delhi,2019,Pedestrian,E-rickshaw / other,1
+Delhi,2019,Pedestrian,Other,44
+Delhi,2019,Pedestrian,Total,364
+Lakshadweep,2019,Pedestrian,Bicycle,0
+Lakshadweep,2019,Pedestrian,Two-wheeler,0
+Lakshadweep,2019,Pedestrian,Auto-rickshaw,0
+Lakshadweep,2019,Pedestrian,"Car, taxi, van or LMV",0
+Lakshadweep,2019,Pedestrian,Truck or lorry,0
+Lakshadweep,2019,Pedestrian,Bus,0
+Lakshadweep,2019,Pedestrian,E-rickshaw / other,0
+Lakshadweep,2019,Pedestrian,Other,0
+Lakshadweep,2019,Pedestrian,Total,0
+Puducherry,2019,Pedestrian,Bicycle,0
+Puducherry,2019,Pedestrian,Two-wheeler,25
+Puducherry,2019,Pedestrian,Auto-rickshaw,0
+Puducherry,2019,Pedestrian,"Car, taxi, van or LMV",15
+Puducherry,2019,Pedestrian,Truck or lorry,6
+Puducherry,2019,Pedestrian,Bus,3
+Puducherry,2019,Pedestrian,E-rickshaw / other,0
+Puducherry,2019,Pedestrian,Other,0
+Puducherry,2019,Pedestrian,Total,49
+All India,2019,Pedestrian,Bicycle,195
+All India,2019,Pedestrian,Two-wheeler,6934
+All India,2019,Pedestrian,Auto-rickshaw,1312
+All India,2019,Pedestrian,"Car, taxi, van or LMV",6458
+All India,2019,Pedestrian,Truck or lorry,4318
+All India,2019,Pedestrian,Bus,2050
+All India,2019,Pedestrian,E-rickshaw / other,487
+All India,2019,Pedestrian,Other,4104
+All India,2019,Pedestrian,Total,25858
+Andhra Pradesh,2019,Two-wheeler rider,Bicycle,0
+Andhra Pradesh,2019,Two-wheeler rider,Two-wheeler,1190
+Andhra Pradesh,2019,Two-wheeler rider,Auto-rickshaw,313
+Andhra Pradesh,2019,Two-wheeler rider,"Car, taxi, van or LMV",581
+Andhra Pradesh,2019,Two-wheeler rider,Truck or lorry,669
+Andhra Pradesh,2019,Two-wheeler rider,Bus,252
+Andhra Pradesh,2019,Two-wheeler rider,E-rickshaw / other,4
+Andhra Pradesh,2019,Two-wheeler rider,Other,343
+Andhra Pradesh,2019,Two-wheeler rider,Total,3352
+Arunachal Pradesh,2019,Two-wheeler rider,Bicycle,0
+Arunachal Pradesh,2019,Two-wheeler rider,Two-wheeler,26
+Arunachal Pradesh,2019,Two-wheeler rider,Auto-rickshaw,0
+Arunachal Pradesh,2019,Two-wheeler rider,"Car, taxi, van or LMV",0
+Arunachal Pradesh,2019,Two-wheeler rider,Truck or lorry,0
+Arunachal Pradesh,2019,Two-wheeler rider,Bus,0
+Arunachal Pradesh,2019,Two-wheeler rider,E-rickshaw / other,0
+Arunachal Pradesh,2019,Two-wheeler rider,Other,0
+Arunachal Pradesh,2019,Two-wheeler rider,Total,26
+Assam,2019,Two-wheeler rider,Bicycle,0
+Assam,2019,Two-wheeler rider,Two-wheeler,225
+Assam,2019,Two-wheeler rider,Auto-rickshaw,50
+Assam,2019,Two-wheeler rider,"Car, taxi, van or LMV",408
+Assam,2019,Two-wheeler rider,Truck or lorry,153
+Assam,2019,Two-wheeler rider,Bus,105
+Assam,2019,Two-wheeler rider,E-rickshaw / other,1
+Assam,2019,Two-wheeler rider,Other,89
+Assam,2019,Two-wheeler rider,Total,1031
+Bihar,2019,Two-wheeler rider,Bicycle,0
+Bihar,2019,Two-wheeler rider,Two-wheeler,557
+Bihar,2019,Two-wheeler rider,Auto-rickshaw,108
+Bihar,2019,Two-wheeler rider,"Car, taxi, van or LMV",784
+Bihar,2019,Two-wheeler rider,Truck or lorry,1106
+Bihar,2019,Two-wheeler rider,Bus,181
+Bihar,2019,Two-wheeler rider,E-rickshaw / other,0
+Bihar,2019,Two-wheeler rider,Other,399
+Bihar,2019,Two-wheeler rider,Total,3135
+Chhattisgarh,2019,Two-wheeler rider,Bicycle,1
+Chhattisgarh,2019,Two-wheeler rider,Two-wheeler,1024
+Chhattisgarh,2019,Two-wheeler rider,Auto-rickshaw,9
+Chhattisgarh,2019,Two-wheeler rider,"Car, taxi, van or LMV",371
+Chhattisgarh,2019,Two-wheeler rider,Truck or lorry,697
+Chhattisgarh,2019,Two-wheeler rider,Bus,99
+Chhattisgarh,2019,Two-wheeler rider,E-rickshaw / other,28
+Chhattisgarh,2019,Two-wheeler rider,Other,665
+Chhattisgarh,2019,Two-wheeler rider,Total,2894
+Goa,2019,Two-wheeler rider,Bicycle,0
+Goa,2019,Two-wheeler rider,Two-wheeler,131
+Goa,2019,Two-wheeler rider,Auto-rickshaw,1
+Goa,2019,Two-wheeler rider,"Car, taxi, van or LMV",23
+Goa,2019,Two-wheeler rider,Truck or lorry,16
+Goa,2019,Two-wheeler rider,Bus,11
+Goa,2019,Two-wheeler rider,E-rickshaw / other,0
+Goa,2019,Two-wheeler rider,Other,4
+Goa,2019,Two-wheeler rider,Total,186
+Gujarat,2019,Two-wheeler rider,Bicycle,2
+Gujarat,2019,Two-wheeler rider,Two-wheeler,1012
+Gujarat,2019,Two-wheeler rider,Auto-rickshaw,141
+Gujarat,2019,Two-wheeler rider,"Car, taxi, van or LMV",663
+Gujarat,2019,Two-wheeler rider,Truck or lorry,564
+Gujarat,2019,Two-wheeler rider,Bus,135
+Gujarat,2019,Two-wheeler rider,E-rickshaw / other,13
+Gujarat,2019,Two-wheeler rider,Other,225
+Gujarat,2019,Two-wheeler rider,Total,2755
+Haryana,2019,Two-wheeler rider,Bicycle,3
+Haryana,2019,Two-wheeler rider,Two-wheeler,235
+Haryana,2019,Two-wheeler rider,Auto-rickshaw,37
+Haryana,2019,Two-wheeler rider,"Car, taxi, van or LMV",581
+Haryana,2019,Two-wheeler rider,Truck or lorry,319
+Haryana,2019,Two-wheeler rider,Bus,84
+Haryana,2019,Two-wheeler rider,E-rickshaw / other,144
+Haryana,2019,Two-wheeler rider,Other,211
+Haryana,2019,Two-wheeler rider,Total,1614
+Himachal Pradesh,2019,Two-wheeler rider,Bicycle,0
+Himachal Pradesh,2019,Two-wheeler rider,Two-wheeler,167
+Himachal Pradesh,2019,Two-wheeler rider,Auto-rickshaw,0
+Himachal Pradesh,2019,Two-wheeler rider,"Car, taxi, van or LMV",42
+Himachal Pradesh,2019,Two-wheeler rider,Truck or lorry,45
+Himachal Pradesh,2019,Two-wheeler rider,Bus,12
+Himachal Pradesh,2019,Two-wheeler rider,E-rickshaw / other,0
+Himachal Pradesh,2019,Two-wheeler rider,Other,22
+Himachal Pradesh,2019,Two-wheeler rider,Total,288
+Jammu & Kashmir,2019,Two-wheeler rider,Bicycle,0
+Jammu & Kashmir,2019,Two-wheeler rider,Two-wheeler,70
+Jammu & Kashmir,2019,Two-wheeler rider,Auto-rickshaw,11
+Jammu & Kashmir,2019,Two-wheeler rider,"Car, taxi, van or LMV",45
+Jammu & Kashmir,2019,Two-wheeler rider,Truck or lorry,2
+Jammu & Kashmir,2019,Two-wheeler rider,Bus,22
+Jammu & Kashmir,2019,Two-wheeler rider,E-rickshaw / other,0
+Jammu & Kashmir,2019,Two-wheeler rider,Other,21
+Jammu & Kashmir,2019,Two-wheeler rider,Total,171
+Jharkhand,2019,Two-wheeler rider,Bicycle,602
+Jharkhand,2019,Two-wheeler rider,Two-wheeler,22
+Jharkhand,2019,Two-wheeler rider,Auto-rickshaw,319
+Jharkhand,2019,Two-wheeler rider,"Car, taxi, van or LMV",56
+Jharkhand,2019,Two-wheeler rider,Truck or lorry,38
+Jharkhand,2019,Two-wheeler rider,Bus,59
+Jharkhand,2019,Two-wheeler rider,E-rickshaw / other,18
+Jharkhand,2019,Two-wheeler rider,Other,0
+Jharkhand,2019,Two-wheeler rider,Total,1114
+Karnataka,2019,Two-wheeler rider,Bicycle,0
+Karnataka,2019,Two-wheeler rider,Two-wheeler,1665
+Karnataka,2019,Two-wheeler rider,Auto-rickshaw,175
+Karnataka,2019,Two-wheeler rider,"Car, taxi, van or LMV",1024
+Karnataka,2019,Two-wheeler rider,Truck or lorry,797
+Karnataka,2019,Two-wheeler rider,Bus,499
+Karnataka,2019,Two-wheeler rider,E-rickshaw / other,9
+Karnataka,2019,Two-wheeler rider,Other,297
+Karnataka,2019,Two-wheeler rider,Total,4466
+Kerala,2019,Two-wheeler rider,Bicycle,0
+Kerala,2019,Two-wheeler rider,Two-wheeler,1178
+Kerala,2019,Two-wheeler rider,Auto-rickshaw,67
+Kerala,2019,Two-wheeler rider,"Car, taxi, van or LMV",426
+Kerala,2019,Two-wheeler rider,Truck or lorry,293
+Kerala,2019,Two-wheeler rider,Bus,320
+Kerala,2019,Two-wheeler rider,E-rickshaw / other,0
+Kerala,2019,Two-wheeler rider,Other,78
+Kerala,2019,Two-wheeler rider,Total,2362
+Madhya Pradesh,2019,Two-wheeler rider,Bicycle,32
+Madhya Pradesh,2019,Two-wheeler rider,Two-wheeler,1823
+Madhya Pradesh,2019,Two-wheeler rider,Auto-rickshaw,185
+Madhya Pradesh,2019,Two-wheeler rider,"Car, taxi, van or LMV",859
+Madhya Pradesh,2019,Two-wheeler rider,Truck or lorry,748
+Madhya Pradesh,2019,Two-wheeler rider,Bus,239
+Madhya Pradesh,2019,Two-wheeler rider,E-rickshaw / other,250
+Madhya Pradesh,2019,Two-wheeler rider,Other,338
+Madhya Pradesh,2019,Two-wheeler rider,Total,4474
+Maharashtra,2019,Two-wheeler rider,Bicycle,0
+Maharashtra,2019,Two-wheeler rider,Two-wheeler,1768
+Maharashtra,2019,Two-wheeler rider,Auto-rickshaw,208
+Maharashtra,2019,Two-wheeler rider,"Car, taxi, van or LMV",1381
+Maharashtra,2019,Two-wheeler rider,Truck or lorry,1067
+Maharashtra,2019,Two-wheeler rider,Bus,206
+Maharashtra,2019,Two-wheeler rider,E-rickshaw / other,40
+Maharashtra,2019,Two-wheeler rider,Other,1224
+Maharashtra,2019,Two-wheeler rider,Total,5894
+Manipur,2019,Two-wheeler rider,Bicycle,0
+Manipur,2019,Two-wheeler rider,Two-wheeler,10
+Manipur,2019,Two-wheeler rider,Auto-rickshaw,2
+Manipur,2019,Two-wheeler rider,"Car, taxi, van or LMV",11
+Manipur,2019,Two-wheeler rider,Truck or lorry,15
+Manipur,2019,Two-wheeler rider,Bus,1
+Manipur,2019,Two-wheeler rider,E-rickshaw / other,0
+Manipur,2019,Two-wheeler rider,Other,3
+Manipur,2019,Two-wheeler rider,Total,42
+Meghalaya,2019,Two-wheeler rider,Bicycle,0
+Meghalaya,2019,Two-wheeler rider,Two-wheeler,12
+Meghalaya,2019,Two-wheeler rider,Auto-rickshaw,0
+Meghalaya,2019,Two-wheeler rider,"Car, taxi, van or LMV",0
+Meghalaya,2019,Two-wheeler rider,Truck or lorry,0
+Meghalaya,2019,Two-wheeler rider,Bus,0
+Meghalaya,2019,Two-wheeler rider,E-rickshaw / other,0
+Meghalaya,2019,Two-wheeler rider,Other,0
+Meghalaya,2019,Two-wheeler rider,Total,12
+Mizoram,2019,Two-wheeler rider,Bicycle,0
+Mizoram,2019,Two-wheeler rider,Two-wheeler,4
+Mizoram,2019,Two-wheeler rider,Auto-rickshaw,0
+Mizoram,2019,Two-wheeler rider,"Car, taxi, van or LMV",1
+Mizoram,2019,Two-wheeler rider,Truck or lorry,4
+Mizoram,2019,Two-wheeler rider,Bus,2
+Mizoram,2019,Two-wheeler rider,E-rickshaw / other,0
+Mizoram,2019,Two-wheeler rider,Other,0
+Mizoram,2019,Two-wheeler rider,Total,11
+Nagaland,2019,Two-wheeler rider,Bicycle,0
+Nagaland,2019,Two-wheeler rider,Two-wheeler,0
+Nagaland,2019,Two-wheeler rider,Auto-rickshaw,0
+Nagaland,2019,Two-wheeler rider,"Car, taxi, van or LMV",3
+Nagaland,2019,Two-wheeler rider,Truck or lorry,1
+Nagaland,2019,Two-wheeler rider,Bus,1
+Nagaland,2019,Two-wheeler rider,E-rickshaw / other,0
+Nagaland,2019,Two-wheeler rider,Other,0
+Nagaland,2019,Two-wheeler rider,Total,5
+Odisha,2019,Two-wheeler rider,Bicycle,8
+Odisha,2019,Two-wheeler rider,Two-wheeler,965
+Odisha,2019,Two-wheeler rider,Auto-rickshaw,125
+Odisha,2019,Two-wheeler rider,"Car, taxi, van or LMV",441
+Odisha,2019,Two-wheeler rider,Truck or lorry,496
+Odisha,2019,Two-wheeler rider,Bus,150
+Odisha,2019,Two-wheeler rider,E-rickshaw / other,25
+Odisha,2019,Two-wheeler rider,Other,188
+Odisha,2019,Two-wheeler rider,Total,2398
+Punjab,2019,Two-wheeler rider,Bicycle,93
+Punjab,2019,Two-wheeler rider,Two-wheeler,217
+Punjab,2019,Two-wheeler rider,Auto-rickshaw,18
+Punjab,2019,Two-wheeler rider,"Car, taxi, van or LMV",695
+Punjab,2019,Two-wheeler rider,Truck or lorry,277
+Punjab,2019,Two-wheeler rider,Bus,158
+Punjab,2019,Two-wheeler rider,E-rickshaw / other,147
+Punjab,2019,Two-wheeler rider,Other,170
+Punjab,2019,Two-wheeler rider,Total,1775
+Rajasthan,2019,Two-wheeler rider,Bicycle,0
+Rajasthan,2019,Two-wheeler rider,Two-wheeler,1409
+Rajasthan,2019,Two-wheeler rider,Auto-rickshaw,9
+Rajasthan,2019,Two-wheeler rider,"Car, taxi, van or LMV",740
+Rajasthan,2019,Two-wheeler rider,Truck or lorry,192
+Rajasthan,2019,Two-wheeler rider,Bus,180
+Rajasthan,2019,Two-wheeler rider,E-rickshaw / other,0
+Rajasthan,2019,Two-wheeler rider,Other,22
+Rajasthan,2019,Two-wheeler rider,Total,2552
+Sikkim,2019,Two-wheeler rider,Bicycle,0
+Sikkim,2019,Two-wheeler rider,Two-wheeler,0
+Sikkim,2019,Two-wheeler rider,Auto-rickshaw,0
+Sikkim,2019,Two-wheeler rider,"Car, taxi, van or LMV",0
+Sikkim,2019,Two-wheeler rider,Truck or lorry,0
+Sikkim,2019,Two-wheeler rider,Bus,0
+Sikkim,2019,Two-wheeler rider,E-rickshaw / other,0
+Sikkim,2019,Two-wheeler rider,Other,0
+Sikkim,2019,Two-wheeler rider,Total,0
+Tamil Nadu,2019,Two-wheeler rider,Bicycle,38
+Tamil Nadu,2019,Two-wheeler rider,Two-wheeler,1449
+Tamil Nadu,2019,Two-wheeler rider,Auto-rickshaw,120
+Tamil Nadu,2019,Two-wheeler rider,"Car, taxi, van or LMV",1010
+Tamil Nadu,2019,Two-wheeler rider,Truck or lorry,566
+Tamil Nadu,2019,Two-wheeler rider,Bus,354
+Tamil Nadu,2019,Two-wheeler rider,E-rickshaw / other,0
+Tamil Nadu,2019,Two-wheeler rider,Other,0
+Tamil Nadu,2019,Two-wheeler rider,Total,3537
+Telangana,2019,Two-wheeler rider,Bicycle,3
+Telangana,2019,Two-wheeler rider,Two-wheeler,1443
+Telangana,2019,Two-wheeler rider,Auto-rickshaw,109
+Telangana,2019,Two-wheeler rider,"Car, taxi, van or LMV",502
+Telangana,2019,Two-wheeler rider,Truck or lorry,749
+Telangana,2019,Two-wheeler rider,Bus,201
+Telangana,2019,Two-wheeler rider,E-rickshaw / other,0
+Telangana,2019,Two-wheeler rider,Other,10
+Telangana,2019,Two-wheeler rider,Total,3017
+Tripura,2019,Two-wheeler rider,Bicycle,0
+Tripura,2019,Two-wheeler rider,Two-wheeler,50
+Tripura,2019,Two-wheeler rider,Auto-rickshaw,11
+Tripura,2019,Two-wheeler rider,"Car, taxi, van or LMV",13
+Tripura,2019,Two-wheeler rider,Truck or lorry,12
+Tripura,2019,Two-wheeler rider,Bus,0
+Tripura,2019,Two-wheeler rider,E-rickshaw / other,0
+Tripura,2019,Two-wheeler rider,Other,3
+Tripura,2019,Two-wheeler rider,Total,89
+Uttarakhand,2019,Two-wheeler rider,Bicycle,0
+Uttarakhand,2019,Two-wheeler rider,Two-wheeler,43
+Uttarakhand,2019,Two-wheeler rider,Auto-rickshaw,3
+Uttarakhand,2019,Two-wheeler rider,"Car, taxi, van or LMV",70
+Uttarakhand,2019,Two-wheeler rider,Truck or lorry,123
+Uttarakhand,2019,Two-wheeler rider,Bus,41
+Uttarakhand,2019,Two-wheeler rider,E-rickshaw / other,0
+Uttarakhand,2019,Two-wheeler rider,Other,62
+Uttarakhand,2019,Two-wheeler rider,Total,342
+Uttar Pradesh,2019,Two-wheeler rider,Bicycle,186
+Uttar Pradesh,2019,Two-wheeler rider,Two-wheeler,2207
+Uttar Pradesh,2019,Two-wheeler rider,Auto-rickshaw,459
+Uttar Pradesh,2019,Two-wheeler rider,"Car, taxi, van or LMV",1320
+Uttar Pradesh,2019,Two-wheeler rider,Truck or lorry,1312
+Uttar Pradesh,2019,Two-wheeler rider,Bus,608
+Uttar Pradesh,2019,Two-wheeler rider,E-rickshaw / other,703
+Uttar Pradesh,2019,Two-wheeler rider,Other,136
+Uttar Pradesh,2019,Two-wheeler rider,Total,6931
+West Bengal,2019,Two-wheeler rider,Bicycle,0
+West Bengal,2019,Two-wheeler rider,Two-wheeler,141
+West Bengal,2019,Two-wheeler rider,Auto-rickshaw,12
+West Bengal,2019,Two-wheeler rider,"Car, taxi, van or LMV",236
+West Bengal,2019,Two-wheeler rider,Truck or lorry,340
+West Bengal,2019,Two-wheeler rider,Bus,81
+West Bengal,2019,Two-wheeler rider,E-rickshaw / other,1
+West Bengal,2019,Two-wheeler rider,Other,219
+West Bengal,2019,Two-wheeler rider,Total,1030
+Andaman & Nicobar Islands,2019,Two-wheeler rider,Bicycle,0
+Andaman & Nicobar Islands,2019,Two-wheeler rider,Two-wheeler,4
+Andaman & Nicobar Islands,2019,Two-wheeler rider,Auto-rickshaw,0
+Andaman & Nicobar Islands,2019,Two-wheeler rider,"Car, taxi, van or LMV",1
+Andaman & Nicobar Islands,2019,Two-wheeler rider,Truck or lorry,4
+Andaman & Nicobar Islands,2019,Two-wheeler rider,Bus,2
+Andaman & Nicobar Islands,2019,Two-wheeler rider,E-rickshaw / other,2
+Andaman & Nicobar Islands,2019,Two-wheeler rider,Other,0
+Andaman & Nicobar Islands,2019,Two-wheeler rider,Total,13
+Chandigarh,2019,Two-wheeler rider,Bicycle,0
+Chandigarh,2019,Two-wheeler rider,Two-wheeler,4
+Chandigarh,2019,Two-wheeler rider,Auto-rickshaw,1
+Chandigarh,2019,Two-wheeler rider,"Car, taxi, van or LMV",16
+Chandigarh,2019,Two-wheeler rider,Truck or lorry,9
+Chandigarh,2019,Two-wheeler rider,Bus,5
+Chandigarh,2019,Two-wheeler rider,E-rickshaw / other,1
+Chandigarh,2019,Two-wheeler rider,Other,10
+Chandigarh,2019,Two-wheeler rider,Total,46
+Dadra & Nagar Haveli,2019,Two-wheeler rider,Bicycle,0
+Dadra & Nagar Haveli,2019,Two-wheeler rider,Two-wheeler,4
+Dadra & Nagar Haveli,2019,Two-wheeler rider,Auto-rickshaw,0
+Dadra & Nagar Haveli,2019,Two-wheeler rider,"Car, taxi, van or LMV",12
+Dadra & Nagar Haveli,2019,Two-wheeler rider,Truck or lorry,8
+Dadra & Nagar Haveli,2019,Two-wheeler rider,Bus,1
+Dadra & Nagar Haveli,2019,Two-wheeler rider,E-rickshaw / other,0
+Dadra & Nagar Haveli,2019,Two-wheeler rider,Other,0
+Dadra & Nagar Haveli,2019,Two-wheeler rider,Total,25
+Daman & Diu,2019,Two-wheeler rider,Bicycle,0
+Daman & Diu,2019,Two-wheeler rider,Two-wheeler,7
+Daman & Diu,2019,Two-wheeler rider,Auto-rickshaw,0
+Daman & Diu,2019,Two-wheeler rider,"Car, taxi, van or LMV",1
+Daman & Diu,2019,Two-wheeler rider,Truck or lorry,2
+Daman & Diu,2019,Two-wheeler rider,Bus,0
+Daman & Diu,2019,Two-wheeler rider,E-rickshaw / other,0
+Daman & Diu,2019,Two-wheeler rider,Other,1
+Daman & Diu,2019,Two-wheeler rider,Total,11
+Delhi,2019,Two-wheeler rider,Bicycle,0
+Delhi,2019,Two-wheeler rider,Two-wheeler,107
+Delhi,2019,Two-wheeler rider,Auto-rickshaw,27
+Delhi,2019,Two-wheeler rider,"Car, taxi, van or LMV",146
+Delhi,2019,Two-wheeler rider,Truck or lorry,93
+Delhi,2019,Two-wheeler rider,Bus,68
+Delhi,2019,Two-wheeler rider,E-rickshaw / other,0
+Delhi,2019,Two-wheeler rider,Other,49
+Delhi,2019,Two-wheeler rider,Total,490
+Lakshadweep,2019,Two-wheeler rider,Bicycle,0
+Lakshadweep,2019,Two-wheeler rider,Two-wheeler,0
+Lakshadweep,2019,Two-wheeler rider,Auto-rickshaw,0
+Lakshadweep,2019,Two-wheeler rider,"Car, taxi, van or LMV",0
+Lakshadweep,2019,Two-wheeler rider,Truck or lorry,0
+Lakshadweep,2019,Two-wheeler rider,Bus,0
+Lakshadweep,2019,Two-wheeler rider,E-rickshaw / other,0
+Lakshadweep,2019,Two-wheeler rider,Other,0
+Lakshadweep,2019,Two-wheeler rider,Total,0
+Puducherry,2019,Two-wheeler rider,Bicycle,0
+Puducherry,2019,Two-wheeler rider,Two-wheeler,21
+Puducherry,2019,Two-wheeler rider,Auto-rickshaw,0
+Puducherry,2019,Two-wheeler rider,"Car, taxi, van or LMV",18
+Puducherry,2019,Two-wheeler rider,Truck or lorry,6
+Puducherry,2019,Two-wheeler rider,Bus,3
+Puducherry,2019,Two-wheeler rider,E-rickshaw / other,0
+Puducherry,2019,Two-wheeler rider,Other,0
+Puducherry,2019,Two-wheeler rider,Total,48
+All India,2019,Two-wheeler rider,Bicycle,968
+All India,2019,Two-wheeler rider,Two-wheeler,19190
+All India,2019,Two-wheeler rider,Auto-rickshaw,2520
+All India,2019,Two-wheeler rider,"Car, taxi, van or LMV",12480
+All India,2019,Two-wheeler rider,Truck or lorry,10723
+All India,2019,Two-wheeler rider,Bus,4080
+All India,2019,Two-wheeler rider,E-rickshaw / other,1386
+All India,2019,Two-wheeler rider,Other,4789
+All India,2019,Two-wheeler rider,Total,56136
