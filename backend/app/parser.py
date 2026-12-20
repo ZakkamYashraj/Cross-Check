@@ -4,9 +4,12 @@ The LLM ONLY parses. It never produces numbers or verdicts.
 If no API key is set (or the call fails, e.g. no signal on a train),
 a rule-based parser takes over so the tool keeps working offline.
 """
+import hashlib
 import json
 import os
 import re
+import time
+from pathlib import Path
 
 from .data import ALIASES, known_places
 
@@ -196,21 +199,62 @@ def _heuristic(text: str) -> list[dict]:
     return claims
 
 
-def _llm(text: str) -> list[dict] | None:
+# ---------------------------------------------------------------------------
+# Snowball twist: "slow internet only (2G)". The LLM is the ONLY step that needs
+# the internet, so it is optional, time-boxed, cached, and kept small.
+# ---------------------------------------------------------------------------
+CACHE_FILE = Path(__file__).resolve().parents[1] / ".cache" / "claims.json"
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "4"))      # seconds; on 2G a slow call is worse than none
+BACKOFF_SECONDS = 120                                   # after a slow/failed call, stay offline this long
+_state = {"llm_down_until": 0.0}
+
+
+def _cache_load() -> dict:
+    try:
+        return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _cache_save(key: str, claims: list[dict]) -> None:
+    try:
+        data = _cache_load()
+        data[key] = claims
+        CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_FILE.write_text(json.dumps(data), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _places_in(text: str) -> list[str]:
+    """Only the place names that actually appear in the text: keeps the request tiny."""
+    t = text.lower()
+    names = {p.lower(): p for p in known_places()} | {a: c for a, c in ALIASES.items()}
+    return sorted({c for k, c in names.items() if re.search(rf"\b{re.escape(k)}\b", t)})
+
+
+def _llm(text: str) -> tuple[list[dict] | None, dict]:
+    """Returns (claims or None, network info)."""
+    info = {"bytes_sent": 0, "bytes_received": 0, "ms": 0}
     key = os.getenv("ANTHROPIC_API_KEY")
-    if not key:
-        return None
+    if not key or time.time() < _state["llm_down_until"]:
+        return None, info
+    content = f"Places: {', '.join(_places_in(text)) or 'none'}\n\nText: {text}"
+    info["bytes_sent"] = len((SYSTEM + content).encode("utf-8")) + 200  # + request overhead
+    start = time.time()
     try:
         import anthropic
 
-        client = anthropic.Anthropic(api_key=key, timeout=20)
+        client = anthropic.Anthropic(api_key=key, timeout=LLM_TIMEOUT, max_retries=0)
         msg = client.messages.create(
             model=os.getenv("CLAIM_MODEL", "claude-haiku-5-5"),
-            max_tokens=1200,
+            max_tokens=700,
             system=SYSTEM,
-            messages=[{"role": "user", "content": f"Places: {', '.join(known_places())}\n\nText: {text}"}],
+            messages=[{"role": "user", "content": content}],
         )
         raw = msg.content[0].text
+        info["bytes_received"] = len(raw.encode("utf-8")) + 300
+        info["ms"] = int((time.time() - start) * 1000)
         data = json.loads(raw[raw.index("["): raw.rindex("]") + 1])
         keys = ("clause", "place", "metric", "year", "compare_year", "direction", "claimed_number",
                 "claimed_percent", "superlative", "dimension", "category")
@@ -219,9 +263,11 @@ def _llm(text: str) -> list[dict] | None:
             item = {k: c.get(k) for k in keys} | {"direction": c.get("direction") or "none"}
             item["parent_hint"] = _parent_hint(str(item.get("clause") or "").lower())
             out.append(item)
-        return out
+        return out, info
     except Exception:
-        return None
+        info["ms"] = int((time.time() - start) * 1000)
+        _state["llm_down_until"] = time.time() + BACKOFF_SECONDS  # slow or offline: stop trying for a while
+        return None, info
 
 
 def _apply_default_place(claims: list[dict], default_place: str | None) -> list[dict]:
@@ -234,9 +280,20 @@ def _apply_default_place(claims: list[dict], default_place: str | None) -> list[
     return claims
 
 
-def parse_claims(text: str, default_place: str | None = None) -> tuple[list[dict], str]:
-    """Returns (claims, parser_used). default_place fills in claims that name no place."""
-    claims = _llm(text)
-    if claims:
-        return _apply_default_place(claims, default_place), "llm"
-    return _apply_default_place(_heuristic(text), default_place), "rules"
+def parse_claims(text: str, default_place: str | None = None, mode: str = "auto") -> tuple[list[dict], str, dict]:
+    """Returns (claims, parser_used, network).
+
+    mode="low_bandwidth": never touch the internet; rules parser on this machine.
+    mode="auto"/"full":   cache first, then the LLM within LLM_TIMEOUT, else rules.
+    """
+    net = {"bytes_sent": 0, "bytes_received": 0, "ms": 0}
+    if mode != "low_bandwidth" and text.strip():
+        key = hashlib.sha1(text.strip().encode("utf-8")).hexdigest()
+        cached = _cache_load().get(key)
+        if cached:
+            return _apply_default_place([dict(c) for c in cached], default_place), "cache", net
+        claims, net = _llm(text)
+        if claims:
+            _cache_save(key, claims)
+            return _apply_default_place([dict(c) for c in claims], default_place), "llm", net
+    return _apply_default_place(_heuristic(text), default_place), "rules", net

@@ -69,13 +69,13 @@ EXPERT = (
 
 def test_opinion_sentence_is_not_a_claim():
     from app.parser import parse_claims
-    claims, _ = parse_claims(EXPERT, "Chennai")
+    claims, _, _ = parse_claims(EXPERT, "Chennai")
     assert all("Sumana" not in c["clause"] for c in claims)
 
 
 def test_city_count_claim_without_city_data_is_not_covered():
     from app.parser import parse_claims
-    claims, _ = parse_claims(EXPERT, "Chennai")
+    claims, _, _ = parse_claims(EXPERT, "Chennai")
     r = check(claims[0])
     assert r["verdict"] == "not_covered"      # no road-user table for cities
     assert "Chennai" in r["headline"]
@@ -95,7 +95,7 @@ CHENNAI_CAUSES = (
 
 def test_missing_city_breakdown_gives_state_context_and_splits_while():
     from app.parser import parse_claims
-    claims, _ = parse_claims(CHENNAI_CAUSES, "Chennai")
+    claims, _, _ = parse_claims(CHENNAI_CAUSES, "Chennai")
     assert len(claims) == 3
     results = [check(c) for c in claims]
     assert all(r["verdict"] == "not_covered" for r in results)
@@ -118,5 +118,92 @@ def test_percent_change_is_a_trend_claim():
 
 def test_the_city_without_beat_is_never_all_india():
     from app.parser import parse_claims
-    claims, _ = parse_claims(CHENNAI_CAUSES, None)
+    claims, _, _ = parse_claims(CHENNAI_CAUSES, None)
     assert all(check(c)["verdict"] == "not_covered" for c in claims)
+
+
+def test_speak_falls_back_without_key(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app.main import app
+    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
+    r = run("Chennai recorded 1,252 road deaths in 2019")
+    res = TestClient(app).post("/speak", json={"result": r})
+    assert res.status_code == 204
+    assert res.headers["X-Voice"] == "browser"
+    assert "Supported" in res.headers["X-Script"]
+
+
+def test_speak_uses_elevenlabs_when_available(monkeypatch):
+    from fastapi.testclient import TestClient
+    import app.main as m
+    monkeypatch.setattr(m, "synthesize", lambda text: b"ID3fake-mp3")
+    res = TestClient(m.app).post("/speak", json={"result": run("Chennai recorded 1,252 road deaths in 2019")})
+    assert res.status_code == 200 and res.headers["content-type"] == "audio/mpeg"
+
+
+# ---- Snowball twist: slow internet only (2G) ----------------------------------------------
+
+def test_low_bandwidth_mode_never_calls_the_internet(monkeypatch):
+    import app.parser as P
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setattr(P, "_llm", lambda text: (_ for _ in ()).throw(AssertionError("network used")))
+    claims, used, net = P.parse_claims("Chennai recorded 1,252 road deaths in 2019", None, "low_bandwidth")
+    assert used == "rules" and net["bytes_sent"] == 0
+    assert check(claims[0])["verdict"] == "supported"
+
+
+def test_slow_llm_falls_back_and_backs_off(monkeypatch):
+    import app.parser as P
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setattr(P, "CACHE_FILE", P.Path("/tmp/cc-test-cache.json"))
+    P.CACHE_FILE.unlink(missing_ok=True)
+    P._state["llm_down_until"] = 0
+    calls = []
+
+    class Boom:
+        def __init__(self, **kw): calls.append(kw)
+        @property
+        def messages(self): raise TimeoutError("2G")
+
+    import anthropic
+    monkeypatch.setattr(anthropic, "Anthropic", Boom)
+    claims, used, _ = P.parse_claims("Chennai recorded 1,252 road deaths in 2019")
+    assert used == "rules" and check(claims[0])["verdict"] == "supported"
+    assert calls[0]["timeout"] <= 5 and calls[0]["max_retries"] == 0
+    P.parse_claims("Tamil Nadu had 57,228 road accidents in 2019")
+    assert len(calls) == 1  # backed off: second claim did not wait on the network again
+    P._state["llm_down_until"] = 0
+
+
+def test_llm_result_is_cached(monkeypatch):
+    import app.parser as P
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setattr(P, "CACHE_FILE", P.Path("/tmp/cc-test-cache2.json"))
+    P.CACHE_FILE.unlink(missing_ok=True)
+    P._state["llm_down_until"] = 0
+    n = {"calls": 0}
+    fake = [{"clause": "x", "place": "Chennai", "metric": "killed", "year": 2019, "compare_year": None,
+             "direction": "none", "claimed_number": 1252, "parent_hint": None}]
+
+    def fake_llm(text):
+        n["calls"] += 1
+        return fake, {"bytes_sent": 900, "bytes_received": 300, "ms": 800}
+
+    monkeypatch.setattr(P, "_llm", fake_llm)
+    assert P.parse_claims("same text")[1] == "llm"
+    claims, used, net = P.parse_claims("same text")
+    assert used == "cache" and net["bytes_sent"] == 0 and n["calls"] == 1
+
+
+def test_llm_request_only_lists_places_in_the_text():
+    from app.parser import _places_in
+    assert _places_in("Chennai and Delhi had crashes") == ["Chennai", "Delhi"]
+
+
+def test_speak_in_low_bandwidth_mode_uses_offline_voice(monkeypatch):
+    from fastapi.testclient import TestClient
+    import app.main as m
+    monkeypatch.setattr(m, "synthesize", lambda text: b"should-not-be-used")
+    res = TestClient(m.app).post("/speak", json={"result": run("Chennai recorded 1,252 road deaths in 2019"),
+                                                 "mode": "low_bandwidth"})
+    assert res.status_code == 204
