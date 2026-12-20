@@ -30,6 +30,17 @@ DIM_LABEL = {
 }
 
 
+DIM_COVERAGE = {
+    "road_user": "Road-user tables exist for states, UTs and all-India only, not for cities.",
+    "violation": "Violation tables exist for states, UTs and all-India only, not for cities.",
+    "weather": "Weather tables exist for states, UTs and all-India only, not for cities.",
+    "traffic_control": "Traffic-control tables exist for states, UTs and all-India only, not for cities.",
+    "junction": "Junction-type tables exist for about 50 big cities only.",
+    "place": "Deaths-by-place tables exist for states, UTs and 53 cities.",
+    "cause": "Cause tables exist for all-India only.",
+}
+
+
 def _share_tolerance(claimed: float):
     return 0.6, 2.0  # percentage points: 'supported' within rounding, 'partly' within 2 points
 
@@ -58,14 +69,16 @@ def check_share(claim: dict) -> dict:
     # ---- A. share of a breakdown (by cause, road user, junction...) -------------------------
     if dim:
         bd = load_breakdown()
-        place = place or "All India"
+        if not place and (claim.get("parent_hint") == "All India" or dim == "cause"):
+            place = "All India"
+        if not place:
+            return _result("not_covered", "No place recognised, so the claim cannot be checked.", claim,
+                           caveats=["Name the place in the text, or set your default place in the panel."])
+        assumed = [f"Place not named in the text; assumed {place} (your default place)."] if claim.get("place_assumed") else []
         sub = bd[(bd.place == place) & (bd.dimension == dim)]
-        if sub.empty and dim == "cause":
-            return _result("not_covered", f"No breakdown by {DIM_LABEL.get(dim, dim)} for {place}.", claim)
         if sub.empty:
-            where = "cities" if dim == "junction" else "states, UTs and cities"
             return _result("not_covered", f"No breakdown by {DIM_LABEL.get(dim, dim)} for {place} in our data.",
-                           claim, caveats=[f"This breakdown exists for {where} only."])
+                           claim, caveats=assumed + [DIM_COVERAGE.get(dim, "")])
         if metric not in ("accidents", "killed"):
             metric = "killed" if sub["accidents"].isna().all() else "accidents"
         if sub[metric].isna().all():
@@ -88,10 +101,20 @@ def check_share(claim: dict) -> dict:
         top = ", ".join(f"{k} {v / total * 100:.1f}%" for k, v in totals.head(3).items())
         nums = [{"year": f"{cat} ({year})", "value": int(val)}, {"year": "All categories", "value": int(total)}]
         quote = f"In {place}, {cat.lower()} accounted for {share:.1f}% of road {what} in {year} ({int(val):,} of {int(total):,}; {src})."
-        cav = [f"Largest categories: {top}."]
+        cav = assumed + [f"Largest categories: {top}."]
         if dim == "place":
             cav.append("'Other' covers most deaths, so place-based shares are small by construction.")
         head = f"{cat}: {share:.1f}% of {what} in {place}, {year}"
+        count = claim.get("claimed_number")
+        if count and pct is None and not claim.get("superlative"):
+            gap = abs(count - val) / val * 100 if val else 100
+            if gap <= 2:
+                v, h = "supported", f"Supported: {cat} {what} in {place} were {int(val):,} (claim: {int(count):,})"
+            elif gap <= 10:
+                v, h = "partly_supported", f"Close: data says {int(val):,} {cat} {what}, claim says {int(count):,}"
+            else:
+                v, h = "not_supported", f"Not supported: data says {int(val):,} {cat} {what}, claim says {int(count):,}"
+            return _result(v, h, claim, numbers=nums, source=src, quotable=quote, caveats=cav)
         if pct is not None:
             return _grade(pct, share, claim, head.split(":")[0] + f" share of {what}", nums, src, quote, cav)
         if claim.get("superlative"):
@@ -138,6 +161,7 @@ def check(claim: dict) -> dict:
     direction = claim.get("direction") or "none"
     claimed = claim.get("claimed_number")
     claim = {**claim, "place": place}
+    assumed_note = [f"Place not named in the text; assumed {place} (your default place)."] if claim.get("place_assumed") else []
 
     if not place:
         return _result("not_covered", "No place recognised",

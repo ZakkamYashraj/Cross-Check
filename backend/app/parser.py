@@ -15,8 +15,8 @@ METRIC_WORDS = {
     "injured": ["injur", "hurt", "wounded"],
     "accidents": ["accident", "crash", "collision", "mishap", "cases"],
 }
-UP = ["rose", "rise", "risen", "increase", "went up", "up by", "jump", "surge", "spike", "higher", "grew"]
-DOWN = ["fell", "fall", "drop", "decline", "decrease", "went down", "down by", "lower", "reduc", "fewer"]
+UP = ["rose", "rise", "risen", "increase", "went up", "jump", "surge", "spike", "higher", "grew"]
+DOWN = ["fell", "fall", "drop", "decline", "decrease", "went down", "lower", "reduc", "fewer"]
 
 # (regex, dimension, category) - first match wins, so specific phrases come first.
 CATEGORY_PATTERNS = [
@@ -163,7 +163,8 @@ def _heuristic(text: str) -> list[dict]:
         ctx_year = c["year"] or ctx_year
         ctx_metric = c["metric"] or ctx_metric
         # keep only clauses that actually say something checkable
-        if c["place"] or c["claimed_number"] or c["direction"] != "none" or c["dimension"] or c["claimed_percent"]:
+        checkable = c["claimed_number"] or c["claimed_percent"] or c["dimension"] or (c["place"] and c["direction"] != "none")
+        if checkable:
             claims.append(c)
     return claims
 
@@ -196,9 +197,19 @@ def _llm(text: str) -> list[dict] | None:
         return None
 
 
-def parse_claims(text: str) -> tuple[list[dict], str]:
-    """Returns (claims, parser_used)."""
+def _apply_default_place(claims: list[dict], default_place: str | None) -> list[dict]:
+    if not default_place:
+        return claims
+    for c in claims:
+        if not c.get("place"):
+            c["place"] = default_place
+            c["place_assumed"] = True
+    return claims
+
+
+def parse_claims(text: str, default_place: str | None = None) -> tuple[list[dict], str]:
+    """Returns (claims, parser_used). default_place fills in claims that name no place."""
     claims = _llm(text)
     if claims:
-        return claims, "llm"
-    return _heuristic(text), "rules"
+        return _apply_default_place(claims, default_place), "llm"
+    return _apply_default_place(_heuristic(text), default_place), "rules"

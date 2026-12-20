@@ -8,6 +8,9 @@
 <body>
   <header><h1>Cross-Check</h1><p>Road-accident claims vs official MoRTH / NCRB data</p></header>
   <section>
+    <label for="place">Your beat (used when the text does not name a place)</label>
+    <input id="place" type="text" value="Chennai" />
+    <button id="grab" class="alt">Use highlighted text from the page</button>
     <label for="claim">Claim (highlight text on a page, right-click, or type here)</label>
     <textarea id="claim" rows="3" placeholder="e.g. Chennai recorded 1,252 road deaths in 2019"></textarea>
     <button id="go">Check claim</button>

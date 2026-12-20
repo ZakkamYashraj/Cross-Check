@@ -5,7 +5,7 @@ const LABEL = { supported: "SUPPORTED", partly_supported: "PARTLY SUPPORTED", no
 async function check(text) {
   $("err").hidden = true;
   try {
-    const res = await fetch(`${API}/check`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+    const res = await fetch(`${API}/check`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, default_place: $("place").value.trim() || null }) });
     render(await res.json());
   } catch (e) {
     $("out").hidden = true;
@@ -50,6 +50,31 @@ function render(data) {
   });
   out.replaceChildren(summary, ...results.map(card));
 }
+
+function showErr(msg) {
+  $("err").hidden = false;
+  $("err").textContent = msg;
+}
+
+$("grab").onclick = async () => {
+  $("err").hidden = true;
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    const [{ result }] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: () => String(window.getSelection() || ""),
+    });
+    const text = (result || "").trim();
+    if (!text) return showErr("Nothing is highlighted on the page. Highlight some text first.");
+    $("claim").value = text;
+    check(text);
+  } catch (e) {
+    showErr("Chrome will not let the extension read this page. Copy the text and paste it in the box instead.");
+  }
+};
+
+chrome.storage.local.get("place").then(({ place }) => { if (place) $("place").value = place; });
+$("place").addEventListener("change", () => chrome.storage.local.set({ place: $("place").value.trim() }));
 
 $("go").onclick = () => $("claim").value.trim() && check($("claim").value.trim());
 

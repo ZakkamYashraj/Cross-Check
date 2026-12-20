@@ -58,3 +58,29 @@ def test_breakdown_share_and_superlative():
     assert r2["verdict"] == "supported"
     r3 = check(_heuristic_one("Most road accident deaths in Tamil Nadu in 2019 were drunk driving"))
     assert r3["verdict"] == "not_supported"
+
+
+EXPERT = (
+    "As many as 514 persons riding two-wheeler were killed in road accidents in the city while 222 and 101 "
+    "persons were killed in the accidents involving truck and bus respectively. Road safety expert N Sumana said "
+    "accidents could be brought down by the strict enforcement of the traffic rules"
+)
+
+
+def test_opinion_sentence_is_not_a_claim():
+    from app.parser import parse_claims
+    claims, _ = parse_claims(EXPERT, "Chennai")
+    assert all("Sumana" not in c["clause"] for c in claims)
+
+
+def test_city_count_claim_without_city_data_is_not_covered():
+    from app.parser import parse_claims
+    claims, _ = parse_claims(EXPERT, "Chennai")
+    r = check(claims[0])
+    assert r["verdict"] == "not_covered"      # no road-user table for cities
+    assert "Chennai" in r["headline"]
+
+
+def test_no_place_never_falls_back_to_india():
+    r = check(_heuristic_one("Two-wheeler riders made up 37 per cent of deaths in 2019"))
+    assert r["verdict"] == "not_covered"

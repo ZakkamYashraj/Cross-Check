@@ -3,9 +3,24 @@
   "name": "Cross-Check: Road Accident Fact-Checker",
   "version": "0.1.0",
   "description": "Highlight a road-accident claim on any page and check it against official MoRTH and NCRB data.",
-  "permissions": ["contextMenus", "sidePanel", "storage"],
-  "host_permissions": ["http://localhost:8000/*"],
-  "background": { "service_worker": "background.js" },
-  "side_panel": { "default_path": "sidepanel.html" },
-  "action": { "default_title": "Open Cross-Check" }
+  "permissions": [
+    "contextMenus",
+    "sidePanel",
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Cross-Check"
+  }
 }
